@@ -3,14 +3,15 @@
 	margin: 40px auto;
 	padding: 32px;
 	background: var(--paper);
-	border: 2px solid var(--line);
-	border-radius: 22px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-md);
 	box-sizing: border-box;
 }
 
 .rewards__title {
-	font-size: 30px;
-	margin: 0 0 8px;
+	font-size: 28px;
+	margin: 0 0 12px;
 }
 
 .rewards__chips {
@@ -21,10 +22,11 @@
 }
 
 .rewards__chip {
-	padding: 6px 14px;
-	border: 2px solid;
+	padding: 5px 12px;
+	border: 1px solid;
 	border-radius: 999px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 }
 
 .rewards__chip--stars {
@@ -33,33 +35,34 @@
 }
 
 .rewards__chip--shells {
-	border-color: #e59a3c;
-	background: #fdeedd;
+	border-color: var(--sun);
+	background: var(--sun-soft);
 }
 
 .rewards__tabs {
 	display: flex;
 	gap: 24px;
 	margin-bottom: 24px;
-	border-bottom: 2px solid var(--line);
+	border-bottom: 1px solid var(--line);
 }
 
 .rewards__tab {
-	margin-bottom: -2px;
+	margin-bottom: -1px;
 	padding: 10px 4px;
 	border: 0;
-	border-bottom: 4px solid transparent;
+	border-bottom: 2px solid transparent;
 	background: none;
 	color: var(--muted);
 	font-family: inherit;
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 500;
 	cursor: pointer;
 }
 
 .rewards__tab[aria-selected="true"] {
 	border-bottom-color: var(--sea);
 	color: var(--ink);
+	font-weight: 600;
 }
 
 .rewards__next {
@@ -68,8 +71,8 @@
 	gap: 16px;
 	margin-bottom: 24px;
 	padding: 16px;
-	border: 2px solid var(--sun);
-	border-radius: 14px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--sun-soft);
 }
 
@@ -92,32 +95,34 @@
 }
 
 .rewards__next-name {
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .rewards__progress {
-	height: 12px;
-	border-radius: 6px;
+	height: 8px;
+	border-radius: 999px;
 	background: var(--line);
 	overflow: hidden;
 }
 
 .rewards__bar {
 	height: 100%;
+	border-radius: inherit;
 	background: var(--sun);
 }
 
 .rewards__next-missing {
 	color: var(--muted);
+	font-size: 14px;
 }
 
 .rewards__done {
 	margin: 0 0 24px;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .rewards__subtitle {
-	font-size: 22px;
+	font-size: 20px;
 	margin: 0 0 12px;
 }
 
@@ -136,8 +141,8 @@
 	align-items: center;
 	gap: 2px;
 	padding: 10px 6px;
-	border: 2px solid var(--line);
-	border-radius: 12px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	text-align: center;
 }
 
@@ -156,17 +161,18 @@
 }
 
 .rewards__name {
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .rewards__status {
-	font-size: 14px;
+	font-size: 13px;
 	color: var(--muted);
 }
 
 .rewards__description {
 	margin: -8px 0 12px;
 	color: var(--muted);
+	font-size: 14px;
 }
 
 /* Trgovina */
@@ -185,24 +191,26 @@
 	align-items: center;
 	gap: 8px;
 	padding: 12px;
-	border: 2px solid var(--line);
-	border-radius: 14px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	text-align: center;
 }
 
 .rewards__item--active {
 	border-color: var(--sea);
+	background: var(--sea-soft);
 }
 
 .rewards__item-name {
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* Mali predogled teme: vrstica zgoraj, krog in pravokotnik */
 .rewards__preview {
 	width: 100%;
 	height: 80px;
-	border-radius: 10px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
 	background: var(--bg);
 	overflow: hidden;
 }
@@ -212,13 +220,12 @@
 	align-items: center;
 	height: 18px;
 	padding: 0 8px;
-	/* Kot navigacija, tudi v temni temi */
-	background: var(--nav, var(--ink));
+	background: var(--night);
 }
 
 .rewards__preview-dash {
 	width: 20px;
-	height: 4px;
+	height: 3px;
 	border-radius: 2px;
 	background: var(--sun);
 }
@@ -232,15 +239,15 @@
 }
 
 .rewards__preview-circle {
-	width: 28px;
-	height: 28px;
+	width: 26px;
+	height: 26px;
 	border-radius: 50%;
 	background: var(--sea);
 }
 
 .rewards__preview-rect {
 	width: 40px;
-	height: 18px;
+	height: 16px;
 	border-radius: 4px;
 	background: var(--sun);
 }
@@ -272,11 +279,11 @@
 .rewards__buy {
 	width: 100%;
 	padding: 8px 12px;
-	border: 2px solid transparent;
-	border-radius: 12px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
 	font-family: inherit;
-	font-size: 16px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 	cursor: pointer;
 }
 
@@ -287,15 +294,18 @@
 }
 
 .rewards__buy--use {
-	border-color: var(--line);
+	border-color: var(--control-border);
 	background: var(--paper);
 	color: var(--ink);
 }
 
 .rewards__buy--buy {
-	background: var(--leaf);
-	color: #fff;
-	box-shadow: 0 3px 0 #1f6b2f;
+	background: var(--sea);
+	color: var(--on-sea);
+}
+
+.rewards__buy--buy:hover {
+	filter: brightness(0.95);
 }
 
 .rewards__buy--locked {
@@ -307,13 +317,13 @@
 .rewards__tab:focus-visible,
 .rewards__buy:focus-visible {
 	outline: 3px solid var(--sun);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
 
 .rewards__missing {
 	min-height: 18px;
 	color: var(--muted);
-	font-size: 13px;
+	font-size: 12px;
 }
 
 .rewards__missing--error {
@@ -329,7 +339,7 @@
 	display: grid;
 	place-items: center;
 	padding: 16px;
-	background: rgb(23 48 66 / 0.5);
+	background: var(--overlay);
 }
 
 .buy-dialog {
@@ -338,16 +348,18 @@
 	max-height: calc(100vh - 32px);
 	overflow-y: auto;
 	padding: 28px;
-	border-radius: 22px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
 	background: var(--paper);
 	color: var(--ink);
+	box-shadow: var(--shadow-md);
 	text-align: center;
 	box-sizing: border-box;
 }
 
 .buy-dialog h2 {
 	margin: 0 0 16px;
-	font-size: 24px;
+	font-size: 22px;
 }
 
 .buy-dialog__preview {
@@ -362,8 +374,8 @@
 }
 
 .buy-dialog__price {
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 }
 
 .buy-dialog__rest {
@@ -374,7 +386,7 @@
 .buy-dialog .buy-dialog__error {
 	margin-top: 12px;
 	color: var(--berry);
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .buy-dialog__actions {
@@ -385,30 +397,29 @@
 }
 
 .buy-dialog__actions button {
-	padding: 12px 24px;
-	border: 2px solid transparent;
-	border-radius: 14px;
+	padding: 10px 22px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-md);
 	font-family: inherit;
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 	cursor: pointer;
 }
 
 .buy-dialog__yes {
-	background: var(--leaf);
-	color: #fff;
-	box-shadow: 0 4px 0 #1f6b2f;
+	background: var(--sea);
+	color: var(--on-sea);
 }
 
 .buy-dialog__no {
-	border-color: var(--line);
+	border-color: var(--control-border);
 	background: var(--paper);
 	color: var(--ink);
 }
 
 .buy-dialog__actions button:focus-visible {
 	outline: 3px solid var(--sun);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
 
 @media (max-width: 560px) {

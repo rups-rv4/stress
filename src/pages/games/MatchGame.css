@@ -16,14 +16,17 @@
 	min-height: 56px;
 	padding: 14px;
 	overflow-wrap: anywhere;
-	box-shadow: 0 4px 0 var(--line);
-	border: 2px solid var(--line);
-	border-radius: 14px;
+	border: 1px solid var(--control-border);
+	border-radius: var(--radius-md);
 	background: var(--paper);
 	color: var(--ink);
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 17px;
+	font-weight: 600;
 	cursor: pointer;
+	box-shadow: var(--shadow-sm);
+	transition:
+		border-color 0.15s,
+		background-color 0.15s;
 }
 
 .match__item:hover:not(:disabled) {
@@ -33,21 +36,18 @@
 .match__item--selected {
 	border-color: var(--sea);
 	background: var(--sea-soft);
-	box-shadow: 0 4px 0 var(--sea);
 }
 
 .match__item--solved,
 .match__item--solved:hover {
 	border-color: var(--leaf);
 	background: var(--leaf-soft);
-	box-shadow: 0 4px 0 var(--leaf);
 	cursor: default;
 }
 
 .match__item--wrong {
 	border-color: var(--berry);
 	background: var(--berry-soft);
-	box-shadow: 0 4px 0 var(--berry);
 	animation: match-shake 0.4s;
 }
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import AchievementList from "../../components/achievements/AchievementList";
 import ReviewList from "../../components/review/ReviewList";
-import { RewardIcon } from "../../components/RewardIcon";
+import { RewardIcon } from "../../components/icons";
 import { getAuthErrorMessage, logOut } from "../../auth/auth";
 import { lessons } from "../../data/lessons";
 import { getAvatar } from "../../data/avatars";

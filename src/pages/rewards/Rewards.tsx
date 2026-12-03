@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import Tobi from "../../components/mascot/Tobi";
-import { RewardIcon } from "../../components/RewardIcon";
+import { RewardIcon } from "../../components/icons";
 import {
 	AVATARS,
 	getAvatar,

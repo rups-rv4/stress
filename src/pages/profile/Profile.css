@@ -1,15 +1,15 @@
 .profile {
-	max-width: 400px;
+	max-width: 480px;
 	margin: 40px auto;
-	padding: 24px;
+	padding: 24px 16px 48px;
 	text-align: center;
 }
 
 /* Ovoj za okvir ima stalno velikost, okvir je znotraj */
 .profile__avatar-frame {
 	display: block;
-	width: 96px;
-	height: 96px;
+	width: 104px;
+	height: 104px;
 	margin: 0 auto 16px;
 	border-radius: 50%;
 	box-sizing: border-box;
@@ -27,45 +27,52 @@
 
 .profile__name {
 	margin: 0 0 24px;
+	font-size: 28px;
 }
 
 .profile__stats {
 	display: flex;
-	gap: 16px;
-	margin-bottom: 24px;
+	gap: 12px;
+	margin-bottom: 20px;
 }
 
 .profile__stat {
 	flex: 1;
 	/* Brez tega dolga vrednost raztegne stolpec čez rob */
 	min-width: 0;
-	padding: 16px;
-	border-radius: 12px;
+	padding: 14px 10px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--paper);
-	box-shadow: 0 4px 0 var(--line);
+	box-shadow: var(--shadow-sm);
 	display: flex;
 	flex-direction: column;
+	gap: 2px;
 }
 
 .profile__value {
-	font-size: 24px;
-	font-weight: 700;
+	font-size: 22px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
 }
 
 .profile__label {
 	color: var(--muted);
+	font-size: 14px;
 }
 
 .profile__shop-link {
 	display: inline-block;
 	margin-bottom: 24px;
 	color: var(--sea);
-	font-weight: 700;
+	font-size: 15px;
+	font-weight: 600;
 	text-decoration: none;
 }
 
 .profile__shop-link:hover {
 	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
 .profile__shop-link:focus-visible {
@@ -74,28 +81,37 @@
 }
 
 .profile__progress {
-	height: 12px;
-	border-radius: 6px;
+	height: 8px;
+	border-radius: 999px;
 	background: var(--line);
 	overflow: hidden;
 }
 
 .profile__bar {
 	height: 100%;
-	background: var(--leaf);
+	border-radius: inherit;
+	background: var(--sea);
+}
+
+.profile__percent {
+	margin: 6px 0 0;
+	color: var(--muted);
+	font-size: 13px;
 }
 
 .profile__info {
-	padding: 16px;
-	border-radius: 12px;
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--paper);
-	box-shadow: 0 4px 0 var(--line);
+	box-shadow: var(--shadow-sm);
 	text-align: left;
 }
 
 .profile__info-title {
-	margin: 32px 0 12px;
-	font-size: 20px;
+	margin: 32px 0 10px;
+	font-size: 18px;
+	text-align: left;
 }
 
 .profile__info dl {
@@ -104,40 +120,60 @@
 
 .profile__info dt {
 	color: var(--muted);
-	font-size: 14px;
+	font-size: 13px;
 }
 
 .profile__info dd {
 	margin: 0 0 12px;
 }
 
+.profile__info dd:last-child {
+	margin-bottom: 0;
+}
+
+/* ---------- Dejanja ---------- */
+
 .profile__edit {
 	margin-top: 24px;
 	padding: 12px 24px;
-	border: none;
-	border-radius: 8px;
-	background: var(--leaf);
-	color: #fff;
-	font-size: 18px;
-	font-weight: 700;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: var(--sea);
+	color: var(--on-sea);
+	font-size: 16px;
+	font-weight: 600;
 	cursor: pointer;
+}
+
+.profile__edit:hover {
+	filter: brightness(0.95);
 }
 
 .profile__logout {
 	display: block;
-	margin: 24px auto 0;
+	margin: 12px auto 0;
 	padding: 12px 24px;
-	border: 2px solid var(--line);
-	border-radius: 8px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--paper);
 	color: var(--ink);
-	font-size: 18px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 	cursor: pointer;
+}
+
+.profile__edit:focus-visible,
+.profile__logout:focus-visible {
+	outline: 3px solid var(--sun);
+	outline-offset: 2px;
 }
 
 /* Na telefonu tri statistike ostanejo v eni vrsti */
 @media (max-width: 560px) {
+	.profile {
+		margin-top: 24px;
+	}
+
 	.profile__stats {
 		gap: 8px;
 	}
@@ -147,10 +183,14 @@
 	}
 
 	.profile__value {
-		font-size: 20px;
+		font-size: 19px;
 	}
 
 	.profile__label {
-		font-size: 14px;
+		font-size: 13px;
+	}
+
+	.profile__mode-button {
+		font-size: 13px;
 	}
 }

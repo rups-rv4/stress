@@ -14,10 +14,10 @@ export interface ShopItem {
 export const THEMES: ShopItem[] = [
 	{ id: "ocean", type: "theme", name: "Ocean", price: 0 },
 	{ id: "lagoon", type: "theme", name: "Lagoon", price: 80 },
-	{ id: "tropical", type: "theme", name: "Tropical", price: 100 },
-	{ id: "coral", type: "theme", name: "Coral", price: 100 },
-	{ id: "sunset", type: "theme", name: "Sunset", price: 120 },
-	{ id: "deep", type: "theme", name: "Deep", price: 150 },
+	{ id: "tropical", type: "theme", name: "Forest", price: 100 },
+	{ id: "coral", type: "theme", name: "Clay", price: 100 },
+	{ id: "sunset", type: "theme", name: "Ember", price: 120 },
+	{ id: "deep", type: "theme", name: "Indigo", price: 150 },
 ];
 
 // Videz okvirjev je v styles/frames.css
