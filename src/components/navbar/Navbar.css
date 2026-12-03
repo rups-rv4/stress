@@ -1,119 +1,169 @@
-.navbar {
-	/* ostane na vrhu tudi med pomikanjem */
+/* Mobilno: tanek zgornji trak + spodnja navigacija.
+   Namizje (>= 1200 px): leva stranska navigacija. */
+
+.app-topbar {
 	position: sticky;
 	top: 0;
-	z-index: 10;
+	z-index: 30;
 	display: flex;
 	align-items: center;
-	gap: 48px;
-	padding: 0 32px;
-	/* --nav ima le temna tema, drugje je navigacija v barvi --ink */
-	background: var(--nav, var(--ink));
+	height: 56px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--line);
+	background: var(--paper);
+	box-sizing: border-box;
 }
 
-.navbar__brand {
-	padding: 14px 0;
-	color: var(--sun);
-	font-size: 26px;
-	font-weight: bold;
+.app-topbar__brand {
+	color: var(--ink);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
 	text-decoration: none;
 }
 
-/* Zavihki enakomerno razporejeni po preostali širini */
-.navbar__links {
-	flex: 1;
+/* Na telefonu je nivo v zgornjem traku, na namizju v stranski navigaciji. */
+.app-topbar__level {
+	width: 112px;
+	margin-left: auto;
+}
+
+.app-topbar__level .level-badge {
+	width: 100%;
+	column-gap: 6px;
+}
+
+.app-topbar__level .level-badge__level {
+	font-size: 13px;
+}
+
+.app-topbar__level .level-badge__xp {
+	display: none;
+}
+
+.app-nav__level {
+	display: none;
+}
+
+.app-nav {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 30;
 	display: flex;
-	justify-content: space-evenly;
-	font-size: 20px;
+	padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--line);
+	background: var(--paper);
+	box-sizing: border-box;
 }
 
-.navbar__link {
-	padding: 18px 0 14px;
-	border-bottom: 4px solid transparent;
-	color: var(--bg);
-	font-weight: bold;
+.app-nav__brand,
+.app-nav__tagline {
+	display: none;
+}
+
+.app-nav__links {
+	display: flex;
+	flex: 1;
+}
+
+.app-nav__link {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	min-height: 52px;
+	padding: 4px 6px;
+	border-radius: var(--radius-sm);
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 500;
 	text-decoration: none;
-	opacity: 0.75;
 }
 
-.navbar__link:hover {
-	opacity: 1;
+.app-nav__link.active {
+	color: var(--sea);
+	font-weight: 600;
 }
 
-/* NavLink sam doda razred "active" */
-.navbar__link.active {
-	border-bottom-color: var(--sun);
-	color: var(--sun);
-	opacity: 1;
+.app-nav__icon {
+	width: 22px;
+	height: 22px;
 }
 
-.navbar__avatar {
-	flex-shrink: 0;
-	margin-left: -32px;
-	width: 40px;
-	height: 40px;
-	border: 3px solid transparent;
+.app-nav__link:focus-visible {
+	outline: 2px solid var(--sea);
+	outline-offset: -2px;
+}
+
+.app-nav__avatar-frame {
+	display: block;
+	width: 28px;
+	height: 28px;
 	border-radius: 50%;
 	background: var(--sea-soft);
 	box-sizing: border-box;
 }
 
-/* Okvir je znotraj kroga, zato krog ostane enako velik */
-.navbar__avatar-frame {
-	display: block;
-	width: 100%;
-	height: 100%;
-	padding: 3px;
-	border-radius: 50%;
-	box-sizing: border-box;
-}
-
 /* Okraski okvirja so za majhen krog manjši */
-.navbar__avatar .navbar__avatar-frame::before,
-.navbar__avatar .navbar__avatar-frame::after {
-	font-size: 12px;
+.app-nav__avatar-frame::before,
+.app-nav__avatar-frame::after {
+	font-size: 10px;
 }
 
-.navbar__avatar img {
+.app-nav__avatar-frame img {
 	display: block;
 	width: 100%;
 	height: 100%;
 }
 
-.navbar__avatar:hover {
-	border-color: rgb(255 255 255 / 0.5);
+.app-nav__profile-text {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 }
 
-.navbar__avatar.active {
-	border-color: var(--sun);
+.app-nav__profile-name {
+	display: none;
 }
 
-.navbar a:focus-visible {
-	outline: 3px solid var(--sun);
-	outline-offset: 3px;
+.app-nav__profile-label {
+	display: block;
+}
+
+.app-nav__profile.active .app-nav__avatar-frame {
+	box-shadow: 0 0 0 2px var(--sea);
 }
 
 .leave-dialog__backdrop {
 	position: fixed;
 	inset: 0;
+	z-index: 100;
 	display: grid;
 	place-items: center;
 	padding: 16px;
-	background: rgb(23 48 66 / 0.5);
+	background: var(--overlay);
 }
 
 .leave-dialog {
+	width: 100%;
 	max-width: 400px;
 	padding: 28px;
-	border-radius: 22px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
 	background: var(--paper);
 	color: var(--ink);
+	box-shadow: var(--shadow-md);
 	text-align: center;
 }
 
 .leave-dialog h2 {
 	margin: 0 0 8px;
-	font-size: 24px;
+	font-size: 22px;
 }
 
 .leave-dialog p {
@@ -129,56 +179,152 @@
 
 .leave-dialog__actions button {
 	padding: 12px 24px;
-	border-radius: 14px;
-	font-size: 18px;
-	font-weight: bold;
+	border-radius: var(--radius-md);
+	font-size: 16px;
+	font-weight: 600;
 	cursor: pointer;
 }
 
 /* Glavni gumb, ker je varnejša izbira */
 .leave-dialog__stay {
-	border: none;
-	background: var(--leaf);
-	color: #fff;
+	border: 1px solid var(--sea);
+	background: var(--sea);
+	color: var(--on-sea);
 }
 
 .leave-dialog__leave {
-	border: 2px solid var(--line);
+	border: 1px solid var(--control-border);
 	background: var(--paper);
 	color: var(--ink);
 }
 
 .leave-dialog button:focus-visible {
-	outline: 3px solid var(--sun);
-	outline-offset: 3px;
+	outline: 2px solid var(--sun);
+	outline-offset: 2px;
 }
 
-@media (max-width: 620px) {
-	.navbar {
+@media (min-width: 1200px) {
+	.app-topbar {
+		display: none;
+	}
+
+	.app-nav {
+		position: sticky;
+		top: 0;
+		right: auto;
+		bottom: auto;
+		left: auto;
+		width: 248px;
+		height: 100vh;
+		height: 100dvh;
 		flex-direction: column;
-		gap: 0;
-		padding: 0 16px;
+		align-items: stretch;
+		padding: 24px 14px 16px;
+		border-top: 0;
+		border-right: 1px solid var(--line);
+		overflow-y: auto;
 	}
 
-	.navbar__brand {
-		padding: 10px 0 0;
-		font-size: 22px;
+	.app-nav__brand {
+		display: block;
+		padding: 4px 10px 0;
+		color: var(--ink);
+		font-size: 21px;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		text-decoration: none;
 	}
 
-	.navbar__links {
-		align-self: stretch;
-		font-size: 17px;
+	.app-nav__tagline {
+		display: block;
+		margin: 2px 10px 0;
+		color: var(--muted);
+		font-size: 12px;
 	}
 
-	.navbar__link {
-		padding-top: 8px;
+	.app-nav__links {
+		flex: 1;
+		flex-direction: column;
+		gap: 4px;
+		margin-top: 24px;
 	}
 
-	.navbar__avatar {
-		position: absolute;
-		top: 6px;
-		right: 16px;
-		width: 34px;
-		height: 34px;
+	.app-nav__link {
+		flex: none;
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: 12px;
+		min-height: 44px;
+		padding: 10px 12px;
+		border-radius: var(--radius-sm);
+		font-size: 15px;
+	}
+
+	.app-nav__link:hover {
+		background: var(--sea-soft);
+		color: var(--ink);
+	}
+
+	.app-nav__link.active {
+		background: var(--sea-soft);
+		color: var(--ink);
+	}
+
+	.app-nav__icon {
+		width: 20px;
+		height: 20px;
+	}
+
+	.app-nav__level {
+		display: block;
+		padding: 8px 12px 12px;
+		border-top: 1px solid var(--line);
+	}
+
+	.app-nav__level .level-badge {
+		width: 100%;
+	}
+
+	.app-nav__profile {
+		margin-top: 0;
+		padding-top: 12px;
+		border-top: 1px solid var(--line);
+		border-radius: 0;
+	}
+
+	.app-nav__profile:hover {
+		background: transparent;
+	}
+
+	.app-nav__profile.active {
+		background: transparent;
+	}
+
+	.app-nav__avatar-frame {
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+	}
+
+	.app-nav__profile-text {
+		align-items: flex-start;
+		gap: 1px;
+	}
+
+	.app-nav__profile-name {
+		display: block;
+		max-width: 150px;
+		overflow: hidden;
+		color: var(--ink);
+		font-size: 14px;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.app-nav__profile-label {
+		color: var(--muted);
+		font-size: 12px;
+		font-weight: 400;
 	}
 }

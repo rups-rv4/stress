@@ -181,8 +181,28 @@ button {
 	flex-direction: column;
 }
 
+.app-layout__main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
 .app-layout__content {
 	flex: 1;
+}
+
+/* Spodnja navigacija je na telefonu fiksna, zato pustimo prostor zanjo. */
+@media (max-width: 1199px) {
+	.app-layout__main {
+		padding-bottom: calc(64px + env(safe-area-inset-bottom));
+	}
+}
+
+@media (min-width: 1200px) {
+	.app-layout {
+		flex-direction: row;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
