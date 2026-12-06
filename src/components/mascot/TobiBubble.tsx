@@ -12,6 +12,21 @@ interface TobiBubbleProps {
 // Tobi in zraven oblaček s sporočilom
 function TobiBubble({ mood = "happy", message, size = 96 }: TobiBubbleProps) {
 	const { user } = useProgress();
+
+	if (user?.hideMascot) {
+		return (
+			<div className="tobi-bubble tobi-bubble--notice">
+				<p
+					className="tobi-bubble__notice"
+					role="status"
+					aria-live="polite"
+				>
+					{message}
+				</p>
+			</div>
+		);
+	}
+
 	const outfit = getTobiOutfit(user?.activeOutfit);
 
 	return (

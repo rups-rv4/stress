@@ -196,6 +196,44 @@
 	cursor: pointer;
 }
 
+.edit-profile__settings {
+	display: grid;
+	gap: 8px;
+	border: 2px solid var(--line);
+	border-radius: 14px;
+	padding: 16px;
+	margin: 0;
+	min-width: 0;
+}
+
+.edit-profile__settings legend {
+	font-weight: 700;
+	padding: 0 6px;
+}
+
+.edit-profile__toggle {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.edit-profile__toggle input {
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	accent-color: var(--leaf);
+	cursor: pointer;
+}
+
+.edit-profile__hint {
+	margin: 0;
+	color: var(--muted);
+	font-size: 16px;
+}
+
 .edit-profile__email {
 	color: var(--muted);
 	font-size: 16px;

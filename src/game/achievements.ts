@@ -55,7 +55,10 @@ export function getLongestCompletionStreak(user: AchievementUser): number {
 		const date = new Date(progress.completedAt);
 		if (Number.isNaN(date.getTime())) continue;
 		// Lokalni dan, da se dan ne zamakne zaradi časovnega pasu
-		days.add(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
+		days.add(
+			Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) /
+				86_400_000,
+		);
 	}
 	let longest = 0;
 	for (const day of days) {

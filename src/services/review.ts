@@ -33,7 +33,8 @@ export async function loadReviewItems(uid: string): Promise<ReviewItem[]> {
 			data.step <= LAST_REVIEW_STEP
 				? (data.step as number)
 				: 0;
-		const dueAt = data.dueAt instanceof Timestamp ? data.dueAt.toDate() : new Date(0);
+		const dueAt =
+			data.dueAt instanceof Timestamp ? data.dueAt.toDate() : new Date(0);
 		const lessonId = typeof data.lessonId === "string" ? data.lessonId : "";
 		return [{ wordId: document.id, lessonId, step, dueAt }];
 	});

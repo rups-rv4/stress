@@ -40,6 +40,7 @@ export async function ensureUserProfile(
 				lastName: (data.lastName as string | undefined) ?? "",
 				displayName: (data.displayName as string | undefined) ?? "",
 				avatar: (data.avatar as string | undefined) ?? AVATARS[0].id,
+				hideMascot: data.hideMascot === true,
 			};
 		}
 
@@ -48,6 +49,7 @@ export async function ensureUserProfile(
 			lastName: "",
 			displayName: user.displayName || "",
 			avatar: AVATARS[0].id,
+			hideMascot: false,
 		};
 		transaction.set(reference, {
 			...profile,
@@ -76,7 +78,7 @@ export async function loadUser(user: User): Promise<AppUser> {
 }
 
 export async function register(
-	profile: UserProfile,
+	profile: Omit<UserProfile, "hideMascot">,
 	email: string,
 	password: string,
 ) {
@@ -86,7 +88,7 @@ export async function register(
 		password,
 	);
 	await updateProfile(user, { displayName: profile.displayName });
-	await ensureUserProfile(user, profile);
+	await ensureUserProfile(user, { ...profile, hideMascot: false });
 	// uvod se prikaže samo novim računom
 	await setOnboardingStatus(user.uid, "pending");
 }

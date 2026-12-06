@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { wordsById } from "../../data";
 import { useProgress } from "../../hooks/useProgress";
 import type { GameMistake } from "../../models/mistake";
@@ -30,7 +30,7 @@ function MistakeReview({ mistakes, lessonId }: MistakeReviewProps) {
 	const wordKey = wordIds.join(",");
 	const canSchedule = Boolean(user && lessonId && wordIds.length > 0);
 
-	async function schedule() {
+	const schedule = useCallback(async () => {
 		if (!user || !lessonId) return;
 		setStatus("saving");
 		try {
@@ -39,13 +39,13 @@ function MistakeReview({ mistakes, lessonId }: MistakeReviewProps) {
 		} catch {
 			setStatus("error");
 		}
-	}
+	}, [user, lessonId, wordKey]);
 
 	useEffect(() => {
 		if (!canSchedule || scheduled.current) return;
 		scheduled.current = true;
 		void schedule();
-	}, [canSchedule, wordKey]);
+	}, [canSchedule, schedule]);
 
 	if (mistakes.length === 0) {
 		return (
