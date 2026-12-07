@@ -96,18 +96,100 @@ service cloud.firestore {
         && (!('onboarding' in data) || data.onboarding in ['pending', 'completed', 'skipped']);
     }
 
+    // Seznami spodaj morajo biti usklajeni s src/data (lessons, avatars, shop, outfits)
+    function isLesson(lessonId) {
+      return lessonId in ['colours', 'numbers', 'school-things', 'clothes', 'my-family', 'my-body',
+        'food', 'free-time', 'school-day', 'meal-times', 'wild-animals', 'months-and-festivals',
+        'travel', 'media', 'health', 'technology', 'environment', 'work-and-careers'];
+    }
+
+    function isAvatar(id) {
+      return id in ['owl', 'dog', 'cat', 'rabbit', 'frog', 'fox', 'panda', 'lion', 'chick', 'koala',
+        'otter', 'bat', 'parrot', 'jellyfish', 'peacock', 'orca', 'trex', 'dragon', 'unicorn'];
+    }
+
+    function prices() {
+      return {
+        'lagoon': 80, 'tropical': 100, 'coral': 100, 'sunset': 120, 'deep': 150,
+        'bubbles': 30, 'shells': 40, 'pearls': 50, 'treasure': 60, 'rainbow': 80,
+        'summer': 60, 'winter': 60, 'christmas': 80, 'pirate': 80, 'ninja': 100,
+        'captain': 100, 'astronaut': 120, 'wizard': 150
+      };
+    }
+
+    // Največja nagrada za eno igro, glej src/game/rewards.ts
+    function maxGameShells() {
+      return 15;
+    }
+
+    function isText(value) {
+      return value is string && value.size() <= 40;
+    }
+
+    function canUse(data, field, freeItem) {
+      let item = data.get(field, freeItem);
+      return item == freeItem || item in data.get('ownedItems', []);
+    }
+
+    function validUser(data) {
+      return data.keys().hasOnly(['firstName', 'lastName', 'displayName', 'avatar', 'createdAt',
+          'shells', 'ownedItems', 'activeTheme', 'activeFrame', 'activeOutfit',
+          'learningLevel', 'dailyGoal', 'onboarding', 'colorMode', 'hideMascot'])
+        && isText(data.get('firstName', ''))
+        && isText(data.get('lastName', ''))
+        && isText(data.get('displayName', ''))
+        && isAvatar(data.get('avatar', 'owl'))
+        && data.get('shells', 0) is int && data.get('shells', 0) >= 0
+        && data.get('ownedItems', []) is list
+        && data.get('ownedItems', []).toSet().hasOnly(prices().keys())
+        && canUse(data, 'activeTheme', 'ocean')
+        && canUse(data, 'activeFrame', 'none')
+        && canUse(data, 'activeOutfit', 'no-outfit')
+        && (!('colorMode' in data) || data.colorMode in ['light', 'dark', 'system'])
+        && (!('hideMascot' in data) || data.hideMascot is bool)
+        && validLearning(data);
+    }
+
+    // Brez nakupa se školjke lahko le povečajo za nagrado ene igre,
+    // nakup doda en izdelek na konec seznama in odšteje njegovo ceno
+    function validShells(before, after) {
+      let oldShells = before.get('shells', 0);
+      let newShells = after.get('shells', 0);
+      let oldItems = before.get('ownedItems', []);
+      let newItems = after.get('ownedItems', []);
+      let bought = newItems.size() > 0 ? newItems[newItems.size() - 1] : '';
+      return newItems == oldItems
+        ? newShells >= oldShells && newShells - oldShells <= maxGameShells()
+        : newItems == oldItems.concat([bought])
+          && !(bought in oldItems)
+          && newShells == oldShells - prices()[bought];
+    }
+
     match /users/{userId} {
-      allow read, delete: if isOwner(userId);
-      allow create, update: if isOwner(userId) && validLearning(request.resource.data);
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && validUser(request.resource.data)
+        && request.resource.data.get('shells', 0) == 0
+        && request.resource.data.get('ownedItems', []).size() == 0;
+      allow update: if isOwner(userId)
+        && validUser(request.resource.data)
+        && validShells(resource.data, request.resource.data)
+        && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
+      allow delete: if false;
 
       match /attempts/{attemptId} {
-        allow read, create: if isOwner(userId);
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['lessonId', 'result'])
+          && isLesson(request.resource.data.lessonId)
+          && request.resource.data.result is map;
         allow update, delete: if false;
       }
 
       match /progress/{lessonId} {
         allow read: if isOwner(userId);
         allow create: if isOwner(userId)
+          && isLesson(lessonId)
           && validProgress(request.resource.data, 0, {})
           && (request.resource.data.stars == 0 || request.resource.data.completedAt == request.time);
         allow update: if isOwner(userId) && validUpdate();
