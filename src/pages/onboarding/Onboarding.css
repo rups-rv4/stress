@@ -1,0 +1,68 @@
+.auth-card.onboarding {
+	max-width: 520px;
+}
+
+.onboarding__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 10px;
+}
+
+.onboarding__step {
+	color: var(--muted);
+	font-size: 15px;
+	margin: 0;
+}
+
+.onboarding__dots {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 6px;
+	margin-bottom: 24px;
+}
+
+.onboarding__dot {
+	height: 6px;
+	border-radius: 3px;
+	background: var(--line);
+}
+
+.onboarding__dot--done {
+	background: var(--sea);
+}
+
+.onboarding h1 {
+	margin-bottom: 20px;
+}
+
+.onboarding h1:focus {
+	outline: none;
+}
+
+.onboarding__intro {
+	display: grid;
+	justify-items: center;
+	gap: 16px;
+	text-align: center;
+}
+
+.onboarding__intro .auth-description {
+	margin: 0;
+}
+
+.onboarding__error {
+	margin: 18px 0 0;
+}
+
+.onboarding__actions {
+	display: flex;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.onboarding__actions .auth-button {
+	flex: 1;
+	margin: 0;
+}

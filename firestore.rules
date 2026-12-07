@@ -89,8 +89,16 @@ service cloud.firestore {
           : after.stars == 0 || after.completedAt == request.time);
     }
 
+    // Dovoljene vrednosti so usklajene s src/data/learning.ts
+    function validLearning(data) {
+      return (!('learningLevel' in data) || data.learningLevel in ['B1', 'B2'])
+        && (!('dailyGoal' in data) || data.dailyGoal in [2, 4, 8])
+        && (!('onboarding' in data) || data.onboarding in ['pending', 'completed', 'skipped']);
+    }
+
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validLearning(request.resource.data);
 
       match /attempts/{attemptId} {
         allow read, create: if isOwner(userId);

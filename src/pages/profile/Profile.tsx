@@ -5,6 +5,7 @@ import { getAuthErrorMessage, logOut } from "../../auth/auth";
 import { lessons } from "../../data/lessons";
 import { getAvatar } from "../../data/avatars";
 import { getCompletedCount, getTotalStars, type User } from "../../models/user";
+import LearningSettings from "./LearningSettings";
 import "./Profile.css";
 
 interface ProfileProps {
@@ -117,6 +118,8 @@ function Profile({ user, onEdit }: ProfileProps) {
 					<dd>{user.email}</dd>
 				</dl>
 			</section>
+
+			<LearningSettings user={user} />
 
 			{onEdit && (
 				<button

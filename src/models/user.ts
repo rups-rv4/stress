@@ -27,7 +27,17 @@ export interface ShopState {
 	activeOutfit: string; // Tobijevo oblačilo
 }
 
-export interface User extends UserProfile, ShopState {
+export type LearningLevel = "B1" | "B2";
+export type OnboardingStatus = "pending" | "completed" | "skipped";
+
+// Izbira iz uvoda, tudi shranjeno v users/{uid}
+export interface LearningPreferences {
+	learningLevel: LearningLevel | null;
+	dailyGoal: number | null; // število aktivnosti na dan
+	onboarding: OnboardingStatus | null; // null za račune, starejše od uvoda
+}
+
+export interface User extends UserProfile, ShopState, LearningPreferences {
 	id: string;
 	email: string;
 	lessonProgress: Record<string, LessonProgress>;

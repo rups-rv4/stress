@@ -19,6 +19,10 @@ import {
 	type User as AppUser,
 	type UserProfile,
 } from "../models/user";
+import {
+	loadLearningPreferences,
+	setOnboardingStatus,
+} from "../services/learning";
 import { loadLessonProgress } from "../services/progress";
 import { loadShop } from "../services/shop";
 
@@ -59,10 +63,12 @@ export async function loadUser(user: User): Promise<AppUser> {
 	const profile = await ensureUserProfile(user);
 	const lessonProgress = await loadLessonProgress(db, user.uid);
 	const shop = await loadShop(user.uid);
+	const learning = await loadLearningPreferences(user.uid);
 
 	return {
 		...profile,
 		...shop,
+		...learning,
 		id: user.uid,
 		email: user.email ?? "",
 		lessonProgress,
@@ -81,6 +87,8 @@ export async function register(
 	);
 	await updateProfile(user, { displayName: profile.displayName });
 	await ensureUserProfile(user, profile);
+	// uvod se prikaže samo novim računom
+	await setOnboardingStatus(user.uid, "pending");
 }
 
 export async function updateUser(user: User, profile: UserProfile) {
