@@ -22,6 +22,7 @@ import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
 import Roadmap from "./pages/home/Roadmap";
 import LessonPage from "./pages/lesson/LessonPage";
+import Onboarding from "./pages/onboarding/Onboarding";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
@@ -86,6 +87,11 @@ function App() {
 function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 	const navigate = useNavigate();
 	const { user } = useProgress();
+
+	if (user?.onboarding === "pending") {
+		return <Onboarding user={user} />;
+	}
+
 	return (
 		<Routes>
 			<Route element={<AppLayout />}>
