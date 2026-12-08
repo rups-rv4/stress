@@ -1,0 +1,144 @@
+.sentences__task {
+	margin: 8px 0 16px;
+	text-align: center;
+	color: var(--muted);
+	font-size: 18px;
+}
+
+.sentences__task b {
+	color: var(--sea);
+}
+
+.sentences__answer,
+.sentences__pool {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	min-height: 76px;
+	padding: 12px;
+	border-radius: 16px;
+}
+
+.sentences__answer {
+	border: 2px dashed var(--line);
+	background: var(--paper);
+}
+
+.sentences__answer--wrong {
+	border-color: var(--berry);
+}
+
+.sentences__answer--correct {
+	border-style: solid;
+	border-color: var(--leaf);
+	background: var(--leaf-soft);
+}
+
+.sentences__pool {
+	justify-content: center;
+	margin-top: 16px;
+}
+
+.sentences__placeholder {
+	width: 100%;
+	color: var(--muted);
+	text-align: center;
+}
+
+.sentences__token,
+.sentences__ghost {
+	padding: 10px 16px;
+	border: 2px solid var(--line);
+	border-radius: 12px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 20px;
+	font-weight: 700;
+	box-shadow: 0 4px 0 var(--line);
+}
+
+.sentences__token {
+	cursor: grab;
+	/* Brez tega brskalnik na telefonu ob vlečenju premika stran */
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.sentences__token:hover:not(:disabled) {
+	border-color: var(--sea);
+}
+
+.sentences__token:disabled {
+	cursor: default;
+}
+
+.sentences__token--dragging {
+	opacity: 0.35;
+}
+
+.sentences__token--correct {
+	border-color: var(--leaf);
+	color: var(--leaf);
+	box-shadow: 0 4px 0 var(--leaf);
+}
+
+.sentences__ending {
+	margin-left: -6px;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.sentences__ghost {
+	position: fixed;
+	z-index: 10;
+	transform: translate(-50%, -50%) rotate(-3deg);
+	border-color: var(--sea);
+	pointer-events: none;
+}
+
+.sentences__solution {
+	margin-top: 16px;
+	padding: 12px 16px;
+	border-radius: 14px;
+	background: var(--berry-soft);
+	color: var(--ink);
+	text-align: center;
+}
+
+.sentences__solution p {
+	margin: 4px 0;
+}
+
+.sentences__solution-text {
+	color: var(--berry);
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.sentences__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.sentences__actions .game-retry {
+	margin: 0;
+}
+
+.sentences__actions button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+@media (max-width: 480px) {
+	.sentences__token,
+	.sentences__ghost {
+		padding: 8px 12px;
+		font-size: 18px;
+	}
+}

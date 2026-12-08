@@ -1,7 +1,9 @@
-export type GameType = "memory" | "matching" | "grammar" | "listening";
+export type GameType =
+	"memory" | "matching" | "grammar" | "listening" | "sentences";
 export type ScoredGameType = Exclude<GameType, "memory">;
 export type LessonStars = 1 | 2 | 3;
 
+// Sentence Builder ni obvezen, ker nimajo vse lekcije primerov povedi
 export const REQUIRED_GAMES: readonly GameType[] = [
 	"memory",
 	"matching",

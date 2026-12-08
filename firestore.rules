@@ -29,11 +29,12 @@ service cloud.firestore {
 
     function validGames(games, oldGames) {
       return games is map && games.size() > 0
-        && games.keys().hasOnly(['memory', 'matching', 'grammar', 'listening'])
+        && games.keys().hasOnly(['memory', 'matching', 'grammar', 'listening', 'sentences'])
         && (!('memory' in games) || games.memory == oldGames.get('memory', null) || validGame(games.memory, 'memory'))
         && (!('matching' in games) || games.matching == oldGames.get('matching', null) || validGame(games.matching, 'matching'))
         && (!('grammar' in games) || games.grammar == oldGames.get('grammar', null) || validGame(games.grammar, 'grammar'))
-        && (!('listening' in games) || games.listening == oldGames.get('listening', null) || validGame(games.listening, 'listening'));
+        && (!('listening' in games) || games.listening == oldGames.get('listening', null) || validGame(games.listening, 'listening'))
+        && (!('sentences' in games) || games.sentences == oldGames.get('sentences', null) || validGame(games.sentences, 'sentences'));
     }
 
     function earnedStars(games) {
@@ -75,7 +76,8 @@ service cloud.firestore {
       return keepsGame(before, after, 'memory')
         && keepsGame(before, after, 'matching')
         && keepsGame(before, after, 'grammar')
-        && keepsGame(before, after, 'listening');
+        && keepsGame(before, after, 'listening')
+        && keepsGame(before, after, 'sentences');
     }
 
     function validUpdate() {
