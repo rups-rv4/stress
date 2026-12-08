@@ -37,7 +37,26 @@ export interface LearningPreferences {
 	onboarding: OnboardingStatus | null; // null za račune, starejše od uvoda
 }
 
-export interface User extends UserProfile, ShopState, LearningPreferences {
+// Datumi so v obliki YYYY-MM-DD po lokalnem času naprave
+export interface DailyActivity {
+	date: string;
+	count: number; // odigrane igre na ta dan
+}
+
+export interface Streak {
+	count: number; // zaporedni dnevi z doseženim ciljem
+	best: number;
+	lastDate: string; // zadnji dan z doseženim ciljem
+}
+
+// Dnevni cilj in niz, tudi shranjeno v users/{uid}
+export interface DailyProgress {
+	dailyActivity: DailyActivity | null;
+	streak: Streak | null;
+}
+
+export interface User
+	extends UserProfile, ShopState, LearningPreferences, DailyProgress {
 	id: string;
 	email: string;
 	lessonProgress: Record<string, LessonProgress>;

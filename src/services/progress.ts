@@ -15,8 +15,11 @@ import { lessonsById } from "../data/lessons";
 import { getLessonGrade } from "../game/progression";
 import { getBestGameResult } from "../game/scoring";
 import { getGameShells } from "../game/rewards";
+import { DEFAULT_DAILY_GOAL, recordActivity, toDateKey } from "../game/streak";
+import { isDailyGoal } from "../data/learning";
 import type { GameResult, GameResults } from "../models/game";
 import type { LessonProgress } from "../models/user";
+import { parseDailyProgress } from "./learning";
 import { parseGameResult, parseLessonProgress } from "./progressValidation";
 
 export interface SaveGameResult {
@@ -26,6 +29,8 @@ export interface SaveGameResult {
 	lessonCompleted: boolean;
 	newlyCompleted: boolean;
 	shellsGained: number;
+	dailyGoalReached?: boolean; // manjka v potrdilih, shranjenih pred dnevnim ciljem
+	streak?: number;
 }
 
 export async function loadLessonProgress(
@@ -49,6 +54,7 @@ export async function saveFinishedGame(
 	lessonId: string,
 	result: GameResult,
 	attemptId: string,
+	now: Date = new Date(),
 ): Promise<SaveGameResult> {
 	if (!lessonsById.has(lessonId)) throw new Error("Unknown lesson.");
 	if (!attemptId || attemptId.includes("/"))
@@ -104,6 +110,16 @@ export async function saveFinishedGame(
 					transaction.set(reference, data);
 				}
 				const shellsGained = getGameShells(attemptResult, previousBest);
+				const userData = userSnapshot.data() ?? {};
+				const { dailyActivity, streak } = parseDailyProgress(userData);
+				const daily = recordActivity(
+					dailyActivity,
+					streak,
+					isDailyGoal(userData.dailyGoal)
+						? userData.dailyGoal
+						: DEFAULT_DAILY_GOAL,
+					toDateKey(now),
+				);
 				const savedResult: SaveGameResult = {
 					attemptResult,
 					bestResult,
@@ -111,12 +127,15 @@ export async function saveFinishedGame(
 					lessonCompleted: grade.isComplete,
 					newlyCompleted: grade.newlyCompleted,
 					shellsGained,
+					dailyGoalReached: daily.goalReached,
+					streak: daily.streak?.count ?? 0,
 				};
 				transaction.set(
 					userReference,
 					{
-						shells:
-							(userSnapshot.data()?.shells ?? 0) + shellsGained,
+						shells: (userData.shells ?? 0) + shellsGained,
+						dailyActivity: daily.dailyActivity,
+						...(daily.streak && { streak: daily.streak }),
 					},
 					{ merge: true },
 				);

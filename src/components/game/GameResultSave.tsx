@@ -4,6 +4,7 @@ import { getGameStars } from "../../game/scoring";
 import { useGameResultSave } from "../../hooks/useGameResultSave";
 import type { GameResult as GameResultData } from "../../models/game";
 import { useProgress } from "../../hooks/useProgress";
+import DailyGoalReached from "../daily/DailyGoalReached";
 import GameResult from "./GameResult";
 
 interface GameResultSaveProps {
@@ -48,6 +49,9 @@ function GameResultSave({
 				onReplay={onReplay}
 				onBack={() => navigate(`/lekcija/${lessonId}`)}
 			/>
+			{savedResult?.dailyGoalReached && (
+				<DailyGoalReached streak={savedResult.streak ?? 1} />
+			)}
 			{status === "saving" && (
 				<p className="game-save-status" role="status">
 					Shranjevanje rezultata…

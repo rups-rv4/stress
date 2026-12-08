@@ -1,0 +1,64 @@
+.daily-goal__count {
+	font-size: 20px;
+	font-weight: 700;
+	margin: 4px 0 10px;
+}
+
+.daily-goal__hint {
+	color: var(--muted);
+	font-size: 15px;
+	margin: 10px 0 0;
+}
+
+.daily-goal__streak {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 16px;
+	padding: 12px;
+	border-radius: 16px;
+	background: var(--sun-soft);
+}
+
+.daily-goal__streak p {
+	margin: 0;
+}
+
+.daily-goal__streak-value {
+	font-weight: 700;
+}
+
+.daily-goal__streak-best {
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.daily-goal__link {
+	display: inline-block;
+	margin-top: 12px;
+	color: var(--sea);
+	font-weight: 700;
+}
+
+.daily-goal__link:focus-visible {
+	outline: 3px solid var(--sun);
+	outline-offset: 3px;
+}
+
+.daily-reached {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	max-width: 420px;
+	margin: 16px auto 0;
+	padding: 12px 16px;
+	border-radius: 16px;
+	background: var(--sun-soft);
+	font-weight: 700;
+	text-align: left;
+}
+
+.daily-reached p {
+	margin: 0;
+}

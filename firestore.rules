@@ -136,7 +136,8 @@ service cloud.firestore {
     function validUser(data) {
       return data.keys().hasOnly(['firstName', 'lastName', 'displayName', 'avatar', 'createdAt',
           'shells', 'ownedItems', 'activeTheme', 'activeFrame', 'activeOutfit',
-          'learningLevel', 'dailyGoal', 'onboarding', 'colorMode', 'hideMascot'])
+          'learningLevel', 'dailyGoal', 'onboarding', 'colorMode', 'hideMascot',
+          'dailyActivity', 'streak'])
         && isText(data.get('firstName', ''))
         && isText(data.get('lastName', ''))
         && isText(data.get('displayName', ''))
@@ -149,7 +150,35 @@ service cloud.firestore {
         && canUse(data, 'activeOutfit', 'no-outfit')
         && (!('colorMode' in data) || data.colorMode in ['light', 'dark', 'system'])
         && (!('hideMascot' in data) || data.hideMascot is bool)
-        && validLearning(data);
+        && validLearning(data)
+        && validDaily(data);
+    }
+
+    function isDateKey(value) {
+      return value is string && value.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+    }
+
+    function validDaily(data) {
+      let activity = data.get('dailyActivity', {'date': '2000-01-01', 'count': 0});
+      let streak = data.get('streak', {'count': 0, 'best': 0, 'lastDate': '2000-01-01'});
+      return activity is map && activity.keys().hasOnly(['date', 'count'])
+        && isDateKey(activity.date) && activity.count is int && activity.count >= 0
+        && streak is map && streak.keys().hasOnly(['count', 'best', 'lastDate'])
+        && isDateKey(streak.lastDate) && streak.count is int && streak.count >= 0
+        && streak.best is int && streak.best >= streak.count;
+    }
+
+    // Vsaka igra poveča dnevni števec in niz največ za ena
+    function validDailyChange(before, after) {
+      let oldCount = before.get(['dailyActivity', 'count'], 0);
+      let newCount = after.get(['dailyActivity', 'count'], 0);
+      let sameDay = before.get(['dailyActivity', 'date'], '') == after.get(['dailyActivity', 'date'], '');
+      let oldStreak = before.get(['streak', 'count'], 0);
+      let newStreak = after.get(['streak', 'count'], 0);
+      let oldBest = before.get(['streak', 'best'], 0);
+      return (sameDay ? newCount == oldCount || newCount == oldCount + 1 : newCount <= 1)
+        && (newStreak == oldStreak || newStreak == oldStreak + 1 || newStreak == 1)
+        && after.get(['streak', 'best'], 0) <= oldBest + 1;
     }
 
     // Brez nakupa se školjke lahko le povečajo za nagrado ene igre,
@@ -176,6 +205,7 @@ service cloud.firestore {
       allow update: if isOwner(userId)
         && validUser(request.resource.data)
         && validShells(resource.data, request.resource.data)
+        && validDailyChange(resource.data, request.resource.data)
         && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
       allow delete: if false;
 
