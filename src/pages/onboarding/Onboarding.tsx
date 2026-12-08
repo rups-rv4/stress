@@ -4,6 +4,7 @@ import {
 	LevelChoice,
 } from "../../components/learning/LearningChoices";
 import Tobi from "../../components/mascot/Tobi";
+import PlacementTest from "../../components/placement/PlacementTest";
 import { useProgress } from "../../hooks/useProgress";
 import type { LearningLevel, User } from "../../models/user";
 import {
@@ -23,12 +24,13 @@ function Onboarding({ user }: { user: User }) {
 	const [goal, setGoal] = useState<number | null>(user.dailyGoal);
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState("");
+	const [testing, setTesting] = useState(false);
 	const titleRef = useRef<HTMLHeadingElement>(null);
 
 	// Bralnik zaslona ob menjavi koraka začne pri naslovu
 	useEffect(() => {
 		titleRef.current?.focus();
-	}, [step]);
+	}, [step, testing]);
 
 	async function finish(save: () => Promise<void>) {
 		setSaving(true);
@@ -73,6 +75,23 @@ function Onboarding({ user }: { user: User }) {
 		"Kakšno je tvoje znanje angleščine?",
 		"Koliko želiš vaditi na dan?",
 	];
+
+	if (testing) {
+		return (
+			<main className="auth-layout">
+				<section className="auth-card onboarding">
+					<PlacementTest
+						onFinish={(suggested) => {
+							setLevel(suggested);
+							setError("");
+							setTesting(false);
+						}}
+						onCancel={() => setTesting(false)}
+					/>
+				</section>
+			</main>
+		);
+	}
 
 	return (
 		<main className="auth-layout">
@@ -121,14 +140,27 @@ function Onboarding({ user }: { user: User }) {
 				)}
 
 				{step === 1 && (
-					<LevelChoice
-						legend="Izberi raven"
-						value={level}
-						onChange={(next) => {
-							setLevel(next);
-							setError("");
-						}}
-					/>
+					<>
+						<LevelChoice
+							legend="Izberi raven"
+							value={level}
+							onChange={(next) => {
+								setLevel(next);
+								setError("");
+							}}
+						/>
+						<p className="onboarding__test">
+							Ne veš, katero raven izbrati?{" "}
+							<button
+								data-ui-sound
+								type="button"
+								className="auth-link"
+								onClick={() => setTesting(true)}
+							>
+								Reši kratek test
+							</button>
+						</p>
+					</>
 				)}
 
 				{step === 2 && (
