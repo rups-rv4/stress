@@ -21,12 +21,15 @@ import FillGame from "./pages/games/FillGame";
 import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
 import Roadmap from "./pages/home/Roadmap";
+import MaturaPage from "./pages/matura/MaturaPage";
+import MaturaTopicPage from "./pages/matura/MaturaTopicPage";
 import LessonPage from "./pages/lesson/LessonPage";
 import Onboarding from "./pages/onboarding/Onboarding";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
 import { lessons } from "./data";
+import { maturaTopicsById } from "./data/matura";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
@@ -107,6 +110,12 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					}
 				/>
 				<Route path="/nagrade" element={<Rewards />} />
+				<Route path="/matura" element={<MaturaPage />} />
+				<Route path="/matura/:topicId" element={<MaturaTopicRoute />} />
+				<Route
+					path="/matura/:topicId/vaje"
+					element={<MaturaGameRoute />}
+				/>
 				<Route
 					path="/profil"
 					element={
@@ -195,8 +204,8 @@ function AppLayout() {
 						{error && (
 							<section>
 								<p className="auth-error" role="alert">
-									Napredka ni bilo mogoče osvežiti. Prikazani so
-									zadnji naloženi podatki.
+									Napredka ni bilo mogoče osvežiti. Prikazani
+									so zadnji naloženi podatki.
 								</p>
 								<button
 									data-ui-sound
@@ -250,7 +259,13 @@ function GameRoute() {
 	}
 
 	if (gameId === "grammar") {
-		return <FillGame key={lesson.id} lesson={lesson} />;
+		return (
+			<FillGame
+				key={lesson.id}
+				source={{ kind: "lesson", lessonId: lesson.id }}
+				questions={lesson.content.grammar}
+			/>
+		);
 	}
 
 	if (gameId === "listening") {
@@ -262,6 +277,27 @@ function GameRoute() {
 	}
 
 	return <Navigate to={`/lekcija/${lesson.id}`} replace />;
+}
+
+// Slovnična tema za maturo, neznan id vrne na seznam tem
+function MaturaTopicRoute() {
+	const { topicId } = useParams();
+	const topic = maturaTopicsById.get(topicId ?? "");
+	if (!topic) return <Navigate to="/matura" replace />;
+	return <MaturaTopicPage key={topic.id} topic={topic} />;
+}
+
+function MaturaGameRoute() {
+	const { topicId } = useParams();
+	const topic = maturaTopicsById.get(topicId ?? "");
+	if (!topic) return <Navigate to="/matura" replace />;
+	return (
+		<FillGame
+			key={topic.id}
+			source={{ kind: "matura", topicId: topic.id }}
+			questions={topic.practice}
+		/>
+	);
 }
 
 export default App;

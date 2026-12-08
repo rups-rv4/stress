@@ -539,6 +539,198 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"grammar/matura-conditionals/conditionals-1": {
+		"text": "If you heat ice, it melts.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-2": {
+		"text": "If it rains tomorrow, we will stay at home.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-3": {
+		"text": "If I were you, I would apply for the scholarship.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-4": {
+		"text": "If she had studied harder, she would have passed the exam last June.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-5": {
+		"text": "Unless you leave now, you will miss the bus.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-6": {
+		"text": "If I had more free time, I would learn a new language.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-7": {
+		"text": "If I had taken the job in London, I would live there now.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-8": {
+		"text": "We would have gone to the beach if the weather had been better.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-1": {
+		"text": "English is spoken in many countries.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-2": {
+		"text": "The Eiffel Tower was built in 1889.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-3": {
+		"text": "The results of the competition will be announced next week.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-4": {
+		"text": "A new bridge is being built over the river at the moment.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-5": {
+		"text": "The thief hasn't been caught yet.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-6": {
+		"text": "The application must be sent by Friday.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-7": {
+		"text": "I was given a new phone for my birthday.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-8": {
+		"text": "We had our house painted last summer.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-1": {
+		"text": "Eva said that she was tired that day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-2": {
+		"text": "They said that they would help us the next day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-3": {
+		"text": "Ana said that she had lost her keys the day before.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-4": {
+		"text": "He asked me where I lived.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-5": {
+		"text": "The teacher told us not to be late.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-6": {
+		"text": "She told me that she was moving to Berlin.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-7": {
+		"text": "He asked whether I liked jazz.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-8": {
+		"text": "Luka said that he was leaving the next day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-1": {
+		"text": "I have lived in Ljubljana since 2019.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-2": {
+		"text": "We saw that film last Saturday.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-3": {
+		"text": "When we arrived at the station, the train had already left.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-4": {
+		"text": "I was studying for the exam when my phone rang.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-5": {
+		"text": "Have you ever been to London?",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-6": {
+		"text": "According to the timetable, the train leaves at 7.45 tomorrow morning.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-7": {
+		"text": "She had been studying English for six years before she moved to London.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-8": {
+		"text": "By the time you get home, I will have cooked dinner.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"grammar/meal-times/meal-times-1": {
 		"text": "What do you have for breakfast?",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",

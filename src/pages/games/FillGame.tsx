@@ -1,38 +1,45 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
+import GameResult from "../../components/game/GameResult";
 import GameResultSave from "../../components/game/GameResultSave";
 import TobiBubble from "../../components/mascot/TobiBubble";
 import { useTobiReaction } from "../../game/useTobiReaction";
+import { getGameStars } from "../../game/scoring";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useRecordedAudio } from "../../hooks/useRecordedAudio";
-import type { Lesson } from "../../models/lesson";
+import type { GrammarPractice } from "../../models/grammar";
 import { getGrammarAudioId } from "../../utils/audio";
 import "./FillGame.css";
 
+export type FillGameSource = { kind: "lesson"; lessonId: string } | { kind: "matura"; topicId: string };
+
 interface FillGameProps {
-	lesson: Lesson;
+	source: FillGameSource;
+	questions: GrammarPractice[];
 }
 
-interface FillRoundProps {
-	lesson: Lesson;
+interface FillRoundProps extends FillGameProps {
 	onReplay: () => void;
 }
 
-function FillGame({ lesson }: FillGameProps) {
+function FillGame({ source, questions }: FillGameProps) {
 	const [round, setRound] = useState(0);
 
 	return (
 		<FillRound
 			key={round}
-			lesson={lesson}
+			source={source}
+			questions={questions}
 			onReplay={() => setRound((r) => r + 1)}
 		/>
 	);
 }
 
-function FillRound({ lesson, onReplay }: FillRoundProps) {
-	const questions = lesson.content.grammar;
+function FillRound({ source, questions, onReplay }: FillRoundProps) {
+	const navigate = useNavigate();
+	const audioSetId = source.kind === "lesson" ? source.lessonId : source.topicId;
 	const { play, stop, error } = useRecordedAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
 
@@ -48,14 +55,29 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 	const [wrong, setWrong] = useState<string[]>([]);
 
 	if (result !== null && index === questions.length) {
+		if (source.kind === "lesson") {
+			return (
+				<GameResultSave
+					title="Dopolni stavek"
+					className="fill"
+					lessonId={source.lessonId}
+					result={result}
+					onReplay={onReplay}
+				/>
+			);
+		}
 		return (
-			<GameResultSave
-				title="Dopolni stavek"
-				className="fill"
-				lessonId={lesson.id}
-				result={result}
-				onReplay={onReplay}
-			/>
+			<main className="game-screen fill">
+				<GameResult
+					title="Vaje za maturo"
+					stars={getGameStars(result)}
+					firstTryCorrect={result.firstTryCorrect}
+					total={result.totalItems}
+					onReplay={onReplay}
+					onBack={() => navigate(`/matura/${source.topicId}`)}
+					backLabel="Nazaj na temo"
+				/>
+			</main>
 		);
 	}
 
@@ -71,7 +93,7 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 		if (correct) {
 			setPicked(option);
 			playFeedback(true, () =>
-				play(getGrammarAudioId(lesson.id, question.id)),
+				play(getGrammarAudioId(audioSetId, question.id)),
 			);
 		} else {
 			playFeedback(false);
@@ -144,7 +166,7 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 						className="game-retry"
 						onClick={() => {
 							stopFeedback();
-							play(getGrammarAudioId(lesson.id, question.id));
+							play(getGrammarAudioId(audioSetId, question.id));
 						}}
 					>
 						Poslušaj znova

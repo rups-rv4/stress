@@ -13,6 +13,7 @@ interface GameResultProps {
 	turns?: number;
 	onReplay: () => void;
 	onBack: () => void;
+	backLabel?: string;
 }
 
 const MESSAGES: Record<LessonStars, string> = {
@@ -31,6 +32,7 @@ function GameResult({
 	turns,
 	onReplay,
 	onBack,
+	backLabel = "Nazaj na lekcijo",
 }: GameResultProps) {
 	const isMemory = turns !== undefined;
 
@@ -116,7 +118,7 @@ function GameResult({
 					data-ui-sound
 					onClick={onBack}
 				>
-					Nazaj na lekcijo
+					{backLabel}
 				</button>
 			</div>
 		</section>
