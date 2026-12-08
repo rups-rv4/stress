@@ -6,13 +6,16 @@ import "./Navbar.css";
 
 const LINKS = [
 	{ to: "/", label: "Učna pot" },
+	{ to: "/matura", label: "Matura" },
 	{ to: "/nagrade", label: "Nagrade" },
 ];
 
 function Navbar() {
 	const navigate = useNavigate();
 	const { user } = useProgress();
-	const inGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
+	const inLessonGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
+	const inMaturaGame = useMatch("/matura/:topicId/vaje") !== null;
+	const inGame = inLessonGame || inMaturaGame;
 	// Kam želi uporabnik, dokler ne potrdi odhoda iz igre
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
 
