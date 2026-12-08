@@ -7,6 +7,7 @@ import { getLessonProgression } from "../../game/progression";
 import RoadmapStop from "./RoadmapStop";
 import "./Roadmap.css";
 import WeeklyWordCard from "../../components/weekly-word/WeeklyWordCard";
+import DailyGoalCard from "../../components/daily/DailyGoalCard";
 import TobiBubble from "../../components/mascot/TobiBubble";
 import { pickRoadmapMessage } from "../../data/tobi-messages";
 
@@ -121,6 +122,8 @@ function Roadmap({
 						</button>
 					</div>
 				)}
+
+				<DailyGoalCard />
 
 				{/* Beseda tedna */}
 				<WeeklyWordCard />

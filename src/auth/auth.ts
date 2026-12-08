@@ -19,10 +19,7 @@ import {
 	type User as AppUser,
 	type UserProfile,
 } from "../models/user";
-import {
-	loadLearningPreferences,
-	setOnboardingStatus,
-} from "../services/learning";
+import { loadLearningState, setOnboardingStatus } from "../services/learning";
 import { loadLessonProgress } from "../services/progress";
 import { loadShop } from "../services/shop";
 
@@ -63,7 +60,7 @@ export async function loadUser(user: User): Promise<AppUser> {
 	const profile = await ensureUserProfile(user);
 	const lessonProgress = await loadLessonProgress(db, user.uid);
 	const shop = await loadShop(user.uid);
-	const learning = await loadLearningPreferences(user.uid);
+	const learning = await loadLearningState(user.uid);
 
 	return {
 		...profile,

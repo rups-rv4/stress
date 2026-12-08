@@ -2,9 +2,12 @@ import { doc, getDoc, updateDoc, type DocumentData } from "firebase/firestore";
 import { isDailyGoal, isLearningLevel } from "../data/learning";
 import { db } from "../firebase";
 import type {
+	DailyActivity,
+	DailyProgress,
 	LearningLevel,
 	LearningPreferences,
 	OnboardingStatus,
+	Streak,
 } from "../models/user";
 
 const ONBOARDING_STATUSES: OnboardingStatus[] = [
@@ -27,11 +30,43 @@ export function parseLearningPreferences(
 	};
 }
 
-export async function loadLearningPreferences(
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+function isCount(value: unknown): value is number {
+	return Number.isSafeInteger(value) && (value as number) >= 0;
+}
+
+function parseDailyActivity(value: unknown): DailyActivity | null {
+	const data = value as Partial<DailyActivity> | undefined;
+	return typeof data?.date === "string" &&
+		DATE_KEY.test(data.date) &&
+		isCount(data.count)
+		? { date: data.date, count: data.count }
+		: null;
+}
+
+function parseStreak(value: unknown): Streak | null {
+	const data = value as Partial<Streak> | undefined;
+	return typeof data?.lastDate === "string" &&
+		DATE_KEY.test(data.lastDate) &&
+		isCount(data.count) &&
+		isCount(data.best)
+		? { count: data.count, best: data.best, lastDate: data.lastDate }
+		: null;
+}
+
+export function parseDailyProgress(data: DocumentData): DailyProgress {
+	return {
+		dailyActivity: parseDailyActivity(data.dailyActivity),
+		streak: parseStreak(data.streak),
+	};
+}
+
+export async function loadLearningState(
 	uid: string,
-): Promise<LearningPreferences> {
-	const snapshot = await getDoc(doc(db, "users", uid));
-	return parseLearningPreferences(snapshot.data() ?? {});
+): Promise<LearningPreferences & DailyProgress> {
+	const data = (await getDoc(doc(db, "users", uid))).data() ?? {};
+	return { ...parseLearningPreferences(data), ...parseDailyProgress(data) };
 }
 
 export async function saveLearningPreferences(
