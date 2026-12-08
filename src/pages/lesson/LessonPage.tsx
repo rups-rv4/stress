@@ -5,6 +5,7 @@ import { wordsById } from "../../data";
 import { openmoji } from "../../data/images";
 import { getMaturaTopicsForLesson } from "../../data/matura";
 import { getGameStars } from "../../game/scoring";
+import { getSentenceWords } from "../../game/sentences";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { GameType } from "../../models/game";
 import type { Lesson } from "../../models/lesson";
@@ -54,6 +55,13 @@ const GAMES: {
 		icon: openmoji("1F0CF"),
 		color: "var(--sun-soft)",
 	},
+	{
+		id: "sentences",
+		title: "Sestavi poved",
+		description: "Razvrsti besede v pravilno poved",
+		icon: openmoji("1F9E9"),
+		color: "var(--leaf-soft)",
+	},
 ];
 
 // Največ kartic besed v eni vrsti
@@ -70,6 +78,11 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 
 	const { play, playingWordId, error } = useWordAudio();
 	const maturaTopics = getMaturaTopicsForLesson(lesson.id);
+	// Sestavi poved je na voljo samo, če imajo besede primere povedi
+	const games = GAMES.filter(
+		(game) =>
+			game.id !== "sentences" || getSentenceWords(lesson).length > 0,
+	);
 
 	// Čim manj vrst, kartice pa enakomerno razdelimo (8 → 4 + 4, 10 → 5 + 5)
 	const rows = Math.ceil(words.length / MAX_COLUMNS);
@@ -162,7 +175,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 			</div>
 
 			<section className="lesson__games">
-				{GAMES.map((game) => {
+				{games.map((game) => {
 					const result = progress?.games?.[game.id];
 					const stars =
 						game.id === "memory"

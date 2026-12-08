@@ -20,6 +20,7 @@ import "./pages/auth/AuthPage.css";
 import FillGame from "./pages/games/FillGame";
 import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
+import SentenceGame from "./pages/games/SentenceGame";
 import Roadmap from "./pages/home/Roadmap";
 import MaturaPage from "./pages/matura/MaturaPage";
 import MaturaTopicPage from "./pages/matura/MaturaTopicPage";
@@ -270,6 +271,10 @@ function GameRoute() {
 
 	if (gameId === "listening") {
 		return <ListeningGame key={lesson.id} lesson={lesson} />;
+	}
+
+	if (gameId === "sentences") {
+		return <SentenceGame key={lesson.id} lesson={lesson} />;
 	}
 
 	if (gameId === "memory") {
