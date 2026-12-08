@@ -29,3 +29,7 @@
 	outline: 3px solid var(--sun);
 	outline-offset: 3px;
 }
+
+.learning-settings__change + .learning-settings__change {
+	margin-left: 16px;
+}

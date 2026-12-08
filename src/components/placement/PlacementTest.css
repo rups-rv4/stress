@@ -1,0 +1,132 @@
+.placement__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.placement__step {
+	color: var(--muted);
+	font-size: 15px;
+	margin: 0;
+}
+
+.placement__bar {
+	height: 8px;
+	margin: 10px 0 24px;
+	border-radius: 4px;
+	background: var(--line);
+	overflow: hidden;
+}
+
+.placement__bar-fill {
+	height: 100%;
+	background: var(--sea);
+	transition: width 0.2s;
+}
+
+.placement__title {
+	font-size: 24px;
+	line-height: 1.25;
+	margin: 0 0 12px;
+}
+
+.placement__title:focus {
+	outline: none;
+}
+
+.placement__sentence {
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: var(--sea-soft);
+	font-size: 20px;
+	line-height: 1.4;
+	margin: 0 0 16px;
+}
+
+.placement__text {
+	color: var(--muted);
+	line-height: 1.5;
+	margin: 0 0 20px;
+}
+
+.placement__options {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.placement__option {
+	min-height: 56px;
+	padding: 12px;
+	border: 2px solid var(--line);
+	border-radius: 14px;
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.placement__option:hover {
+	border-color: var(--sea);
+	background: var(--sea-soft);
+}
+
+.placement__option:focus-visible,
+.placement__skip:focus-visible {
+	outline: 3px solid var(--sun);
+	outline-offset: 3px;
+}
+
+.placement__skip {
+	display: block;
+	margin: 18px auto 0;
+}
+
+.placement__scores {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	margin: 0 0 24px;
+}
+
+.placement__score {
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--sea-soft);
+	text-align: center;
+}
+
+.placement__score dt {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.placement__score dd {
+	margin: 4px 0 0;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.placement__actions {
+	display: grid;
+	gap: 12px;
+}
+
+.placement__actions .auth-button {
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+	.placement__options {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.placement__bar-fill {
+		transition: none;
+	}
+}

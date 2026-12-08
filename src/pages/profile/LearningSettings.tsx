@@ -8,6 +8,7 @@ import {
 	getDailyGoal,
 	getLearningLevel,
 } from "../../data/learning";
+import PlacementTest from "../../components/placement/PlacementTest";
 import { useProgress } from "../../hooks/useProgress";
 import type { LearningLevel, User } from "../../models/user";
 import { saveLearningPreferences } from "../../services/learning";
@@ -16,6 +17,7 @@ import "./LearningSettings.css";
 function LearningSettings({ user }: { user: User }) {
 	const { refresh } = useProgress();
 	const [editing, setEditing] = useState(false);
+	const [testing, setTesting] = useState(false);
 	const [level, setLevel] = useState<LearningLevel | null>(
 		user.learningLevel,
 	);
@@ -31,6 +33,12 @@ function LearningSettings({ user }: { user: User }) {
 		setGoal(user.dailyGoal);
 		setError("");
 		setEditing(true);
+	}
+
+	function finishTest(suggested: LearningLevel) {
+		startEditing();
+		setLevel(suggested);
+		setTesting(false);
 	}
 
 	async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -57,7 +65,12 @@ function LearningSettings({ user }: { user: User }) {
 		<>
 			<h2 className="profile__info-title">Učenje</h2>
 			<section className="profile__info">
-				{editing ? (
+				{testing ? (
+					<PlacementTest
+						onFinish={finishTest}
+						onCancel={() => setTesting(false)}
+					/>
+				) : editing ? (
 					<form className="learning-settings" onSubmit={handleSubmit}>
 						<fieldset
 							disabled={saving}
@@ -124,6 +137,14 @@ function LearningSettings({ user }: { user: User }) {
 							{currentLevel && currentGoal
 								? "Spremeni raven in cilj"
 								: "Izberi raven in cilj"}
+						</button>
+						<button
+							data-ui-sound
+							type="button"
+							className="learning-settings__change auth-link"
+							onClick={() => setTesting(true)}
+						>
+							Reši uvrstitveni test
 						</button>
 					</>
 				)}
