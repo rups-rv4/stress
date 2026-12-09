@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import type { Achievement } from "../game/achievements";
 import type { GameResult } from "../models/game";
 import type { User } from "../models/user";
 import type { SaveGameResult } from "../services/progress";
@@ -13,6 +14,8 @@ export interface ProgressContextValue {
 		result: GameResult,
 		attemptId?: string,
 	) => Promise<SaveGameResult>;
+	newAchievements: Achievement[];
+	dismissAchievement: () => void;
 }
 
 export const ProgressContext = createContext<ProgressContextValue | null>(null);
