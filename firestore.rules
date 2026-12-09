@@ -218,6 +218,15 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
+      match /review/{wordId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && wordId.matches('[a-z0-9-]{1,60}')
+          && request.resource.data.keys().hasOnly(['lessonId', 'addedAt'])
+          && isLesson(request.resource.data.lessonId)
+          && request.resource.data.addedAt == request.time;
+      }
+
       match /progress/{lessonId} {
         allow read: if isOwner(userId);
         allow create: if isOwner(userId)

@@ -10,6 +10,7 @@ import {
 } from "../../game/listening";
 import { useTobiReaction } from "../../game/useTobiReaction";
 import { useGameSession } from "../../hooks/useGameSession";
+import { useMistakes } from "../../hooks/useMistakes";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { Lesson } from "../../models/lesson";
@@ -49,6 +50,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 		itemIds: questions.map((question) => question.word.id),
 	});
 	const tobi = useTobiReaction();
+	const { mistakes, addMistake } = useMistakes();
 	const [index, setIndex] = useState(0);
 	const [picked, setPicked] = useState<string | null>(null);
 	const [wrong, setWrong] = useState<string[]>([]);
@@ -63,6 +65,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 				className="listening"
 				lessonId={lesson.id}
 				result={result}
+				mistakes={mistakes}
 				onReplay={onReplay}
 			/>
 		);
@@ -85,6 +88,16 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 			setPicked(id);
 		} else {
 			setWrong((prev) => [...prev, id]);
+			const pickedWord = question.options.find(
+				(option) => option.id === id,
+			);
+			addMistake({
+				id: question.word.id,
+				wordId: question.word.id,
+				prompt: "Beseda, ki si jo slišal",
+				given: pickedWord ? `${pickedWord.en} (${pickedWord.sl})` : id,
+				correct: `${question.word.en} (${question.word.sl})`,
+			});
 		}
 	}
 

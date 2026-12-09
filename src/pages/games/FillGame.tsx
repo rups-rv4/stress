@@ -3,17 +3,20 @@ import { useNavigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
 import GameResult from "../../components/game/GameResult";
 import GameResultSave from "../../components/game/GameResultSave";
+import MistakeReview from "../../components/game/MistakeReview";
 import TobiBubble from "../../components/mascot/TobiBubble";
 import { useTobiReaction } from "../../game/useTobiReaction";
 import { getGameStars } from "../../game/scoring";
 import { useGameSession } from "../../hooks/useGameSession";
+import { useMistakes } from "../../hooks/useMistakes";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useRecordedAudio } from "../../hooks/useRecordedAudio";
 import type { GrammarPractice } from "../../models/grammar";
 import { getGrammarAudioId } from "../../utils/audio";
 import "./FillGame.css";
 
-export type FillGameSource = { kind: "lesson"; lessonId: string } | { kind: "matura"; topicId: string };
+export type FillGameSource =
+	{ kind: "lesson"; lessonId: string } | { kind: "matura"; topicId: string };
 
 interface FillGameProps {
 	source: FillGameSource;
@@ -39,7 +42,8 @@ function FillGame({ source, questions }: FillGameProps) {
 
 function FillRound({ source, questions, onReplay }: FillRoundProps) {
 	const navigate = useNavigate();
-	const audioSetId = source.kind === "lesson" ? source.lessonId : source.topicId;
+	const audioSetId =
+		source.kind === "lesson" ? source.lessonId : source.topicId;
 	const { play, stop, error } = useRecordedAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
 
@@ -49,6 +53,7 @@ function FillRound({ source, questions, onReplay }: FillRoundProps) {
 	});
 
 	const tobi = useTobiReaction();
+	const { mistakes, addMistake } = useMistakes();
 
 	const [index, setIndex] = useState(0);
 	const [picked, setPicked] = useState<string | null>(null);
@@ -62,6 +67,7 @@ function FillRound({ source, questions, onReplay }: FillRoundProps) {
 					className="fill"
 					lessonId={source.lessonId}
 					result={result}
+					mistakes={mistakes}
 					onReplay={onReplay}
 				/>
 			);
@@ -77,6 +83,7 @@ function FillRound({ source, questions, onReplay }: FillRoundProps) {
 					onBack={() => navigate(`/matura/${source.topicId}`)}
 					backLabel="Nazaj na temo"
 				/>
+				<MistakeReview mistakes={mistakes} />
 			</main>
 		);
 	}
@@ -98,6 +105,12 @@ function FillRound({ source, questions, onReplay }: FillRoundProps) {
 		} else {
 			playFeedback(false);
 			setWrong((prev) => [...prev, option]);
+			addMistake({
+				id: question.id,
+				prompt: question.sentence,
+				given: option,
+				correct: question.correctAnswer,
+			});
 		}
 	}
 
