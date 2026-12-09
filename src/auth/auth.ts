@@ -19,6 +19,7 @@ import {
 	type User as AppUser,
 	type UserProfile,
 } from "../models/user";
+import { loadChallengeRecords } from "../services/challenge";
 import { loadLearningState, setOnboardingStatus } from "../services/learning";
 import { loadLessonProgress } from "../services/progress";
 import { loadShop } from "../services/shop";
@@ -61,6 +62,7 @@ export async function loadUser(user: User): Promise<AppUser> {
 	const lessonProgress = await loadLessonProgress(db, user.uid);
 	const shop = await loadShop(user.uid);
 	const learning = await loadLearningState(user.uid);
+	const challengeRecords = await loadChallengeRecords(db, user.uid);
 
 	return {
 		...profile,
@@ -69,6 +71,7 @@ export async function loadUser(user: User): Promise<AppUser> {
 		id: user.uid,
 		email: user.email ?? "",
 		lessonProgress,
+		challengeRecords,
 	};
 }
 

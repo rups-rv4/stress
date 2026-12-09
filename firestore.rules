@@ -129,6 +129,11 @@ service cloud.firestore {
       return 40;
     }
 
+    // Največji rezultat izziva na čas, glej src/game/timedQuiz.ts
+    function maxTimedScore() {
+      return 100;
+    }
+
     function validXpChange(before, after) {
       let gained = after.get('xp', 0) - before.get('xp', 0);
       return gained >= 0 && gained <= maxGameXp();
@@ -254,6 +259,23 @@ service cloud.firestore {
           && validReview(request.resource.data)
           && (request.resource.data.addedAt == resource.data.addedAt
             || request.resource.data.addedAt == request.time);
+      }
+
+      // Rekord izziva na čas, lahko se samo izboljša
+      match /challenges/{lessonId} {
+        function validChallenge(data) {
+          return data.keys().hasOnly(['best'])
+            && isCount(data.best) && data.best > 0 && data.best <= maxTimedScore();
+        }
+
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isLesson(lessonId)
+          && validChallenge(request.resource.data);
+        allow update: if isOwner(userId)
+          && validChallenge(request.resource.data)
+          && request.resource.data.best > resource.data.best;
+        allow delete: if false;
       }
 
       match /progress/{lessonId} {

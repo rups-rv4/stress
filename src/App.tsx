@@ -22,6 +22,7 @@ import FillGame from "./pages/games/FillGame";
 import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
 import SentenceGame from "./pages/games/SentenceGame";
+import TimedQuiz from "./pages/games/TimedQuiz";
 import Overview from "./pages/home/Overview";
 import MaturaPage from "./pages/matura/MaturaPage";
 import MaturaTopicPage from "./pages/matura/MaturaTopicPage";
@@ -33,6 +34,7 @@ import Rewards from "./pages/rewards/Rewards";
 import ReviewPage from "./pages/review/ReviewPage";
 import { lessons } from "./data";
 import { maturaTopicsById } from "./data/matura";
+import { isLessonCompleted } from "./models/user";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
@@ -237,16 +239,31 @@ function LessonRoute() {
 			lesson={lessons[index]}
 			number={index + 1}
 			progress={user?.lessonProgress[lessons[index].id]}
+			record={user?.challengeRecords[lessons[index].id]}
 		/>
 	);
 }
 
 function GameRoute() {
 	const { lessonId, gameId } = useParams();
+	const { user } = useProgress();
 	const lesson = lessons.find((lesson) => lesson.id === lessonId);
 
 	if (!lesson) {
 		return <Navigate to="/" replace />;
+	}
+
+	// Izziv na čas je bonus, odklene se šele po končani lekciji
+	if (gameId === "izziv") {
+		return isLessonCompleted(user?.lessonProgress[lesson.id]) ? (
+			<TimedQuiz
+				key={lesson.id}
+				lesson={lesson}
+				record={user?.challengeRecords[lesson.id]}
+			/>
+		) : (
+			<Navigate to={`/lekcija/${lesson.id}`} replace />
+		);
 	}
 
 	if (gameId === "matching") {

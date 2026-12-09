@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
 import GrammarHintCard from "../../components/grammar/GrammarHintCard";
+import TimedQuizCard from "../../components/lesson/TimedQuizCard";
 import { wordsById } from "../../data";
 import { openmoji } from "../../data/images";
 import { getMaturaTopicsForLesson } from "../../data/matura";
@@ -9,7 +10,7 @@ import { getSentenceWords } from "../../game/sentences";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { GameType } from "../../models/game";
 import type { Lesson } from "../../models/lesson";
-import type { LessonProgress } from "../../models/user";
+import { isLessonCompleted, type LessonProgress } from "../../models/user";
 import type { Word } from "../../models/word";
 import "./LessonPage.css";
 
@@ -17,6 +18,7 @@ interface LessonPageProps {
 	lesson: Lesson;
 	number: number; // zaporedna številka lekcije na poti
 	progress?: LessonProgress;
+	record?: number; // rekord izziva na čas
 }
 
 // Štiri igre, ki so enake za vse lekcije
@@ -68,7 +70,7 @@ const GAMES: {
 const MAX_COLUMNS = 5;
 
 // Prva stran lekcije: besede, pravila in izbira igre
-function LessonPage({ lesson, number, progress }: LessonPageProps) {
+function LessonPage({ lesson, number, progress, record }: LessonPageProps) {
 	const navigate = useNavigate();
 
 	// Besede poiščemo po id-ju, neznane id-je izpustimo
@@ -240,6 +242,12 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 					);
 				})}
 			</section>
+
+			<TimedQuizCard
+				lessonId={lesson.id}
+				unlocked={isLessonCompleted(progress)}
+				record={record}
+			/>
 		</main>
 	);
 }

@@ -71,6 +71,7 @@ export interface User
 	id: string;
 	email: string;
 	lessonProgress: Record<string, LessonProgress>;
+	challengeRecords: Record<string, number>; // rekordi izziva na čas po lekcijah
 }
 
 export function getTotalStars(user: Pick<User, "lessonProgress">): number {

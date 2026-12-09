@@ -1,0 +1,115 @@
+.challenge-card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 18px;
+	margin-top: 24px;
+	padding: 18px 22px;
+	border: 2px solid var(--sun);
+	border-radius: 22px;
+	background: var(--sun-soft);
+}
+
+.challenge-card--locked {
+	border-color: var(--line);
+	background: var(--paper);
+}
+
+.challenge-card__icon {
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 18px;
+	background: var(--paper);
+}
+
+.challenge-card__icon img {
+	width: 44px;
+	height: 44px;
+}
+
+.challenge-card--locked .challenge-card__icon {
+	background: var(--bg);
+}
+
+.challenge-card--locked .challenge-card__icon img {
+	filter: grayscale(1);
+	opacity: 0.6;
+}
+
+.challenge-card__label {
+	margin: 0;
+	color: var(--muted);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.challenge-card__title {
+	margin: 2px 0 4px;
+	font-size: 22px;
+}
+
+.challenge-card__description {
+	margin: 0;
+	color: var(--muted);
+}
+
+.challenge-card__side {
+	display: grid;
+	justify-items: end;
+	gap: 8px;
+}
+
+.challenge-card__record,
+.challenge-card__lock {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.challenge-card__lock {
+	color: var(--muted);
+}
+
+.challenge-card__record img,
+.challenge-card__lock img {
+	width: 26px;
+	height: 26px;
+}
+
+.challenge-card__play {
+	padding: 10px 20px;
+	border: 2px solid var(--leaf);
+	border-radius: 999px;
+	background: var(--leaf-soft);
+	color: var(--ink);
+	font-size: 17px;
+	font-weight: 700;
+	box-shadow: 0 3px 0 var(--leaf);
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.challenge-card__play:active {
+	transform: translateY(3px);
+	box-shadow: none;
+}
+
+@media (max-width: 620px) {
+	.challenge-card {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.challenge-card__side {
+		grid-column: 1 / -1;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		justify-items: start;
+	}
+}
