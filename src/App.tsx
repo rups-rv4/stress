@@ -22,7 +22,7 @@ import FillGame from "./pages/games/FillGame";
 import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
 import SentenceGame from "./pages/games/SentenceGame";
-import Roadmap from "./pages/home/Roadmap";
+import Overview from "./pages/home/Overview";
 import MaturaPage from "./pages/matura/MaturaPage";
 import MaturaTopicPage from "./pages/matura/MaturaTopicPage";
 import LessonPage from "./pages/lesson/LessonPage";
@@ -101,17 +101,7 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 	return (
 		<Routes>
 			<Route element={<AppLayout />}>
-				<Route
-					path="/"
-					element={
-						<Roadmap
-							lessons={lessons}
-							progress={user?.lessonProgress ?? {}}
-							displayName={user?.displayName}
-							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
-						/>
-					}
-				/>
+				<Route path="/" element={<Overview />} />
 				<Route path="/nagrade" element={<Rewards />} />
 				<Route path="/ponovi" element={<ReviewPage />} />
 				<Route path="/matura" element={<MaturaPage />} />

@@ -1,0 +1,807 @@
+.overview {
+	display: grid;
+	gap: 20px;
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 20px 16px 40px;
+}
+
+/* Skupni gradniki kartic, uporabljajo jih tudi Beseda tedna in druge kartice */
+.card {
+	background: var(--paper);
+	border: 2px solid var(--line);
+	border-radius: 22px;
+	padding: 18px;
+	box-shadow: 0 5px 0 var(--sea-soft);
+}
+
+.card p {
+	margin: 0;
+}
+
+.card__label {
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+	margin: 0 0 8px;
+}
+
+.start-button {
+	display: block;
+	width: 100%;
+	padding: 14px;
+	border: 0;
+	border-radius: 18px;
+	background: var(--leaf);
+	color: var(--paper);
+	font-family: inherit;
+	font-size: 22px;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	box-shadow: 0 6px 0 #1f6b2f;
+	transition: transform 0.1s;
+	box-sizing: border-box;
+}
+
+.start-button:active {
+	transform: translateY(4px);
+	box-shadow: 0 2px 0 #1f6b2f;
+}
+
+.start-button:focus-visible,
+.overview button:focus-visible,
+.overview a:focus-visible {
+	outline: 3px solid var(--sun);
+	outline-offset: 3px;
+}
+
+.progress {
+	height: 10px;
+	background: var(--sea-soft);
+	border-radius: 999px;
+	overflow: hidden;
+	margin-top: 8px;
+}
+
+.progress__fill {
+	height: 100%;
+	background: var(--leaf);
+	border-radius: 999px;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ---------- Uvod ---------- */
+.overview__hero {
+	display: grid;
+	gap: 20px;
+}
+
+.overview__hero-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+	gap: 24px;
+	align-items: center;
+}
+
+.overview__title {
+	margin: 0 0 6px;
+	font-size: 32px;
+	line-height: 1.15;
+}
+
+.card .overview__next {
+	color: var(--muted);
+	font-size: 18px;
+}
+
+.overview__next strong {
+	color: var(--ink);
+}
+
+/* ---------- Zemljevid poti ---------- */
+.course-map {
+	display: grid;
+	gap: 16px;
+}
+
+.course-map__board {
+	position: relative;
+	width: 100%;
+}
+
+.course-map__art {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.course-map__art path {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Pot naprej je pikčasta, prehojeni del pa polna črta */
+.course-map__track {
+	stroke: var(--night-soft);
+	stroke-width: 9;
+	stroke-dasharray: 0 22;
+	opacity: 0.7;
+}
+
+.course-map__walked {
+	stroke: var(--leaf);
+	stroke-width: 14;
+}
+
+.course-map__milestone {
+	position: absolute;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border: 3px solid var(--paper);
+	border-radius: 10px;
+	background: var(--night);
+	color: var(--paper);
+	font-size: 15px;
+	font-weight: 700;
+	transform: translate(-50%, -50%) rotate(-6deg);
+	box-sizing: border-box;
+}
+
+.course-map__stops {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.map-stop {
+	--node: 64px;
+	position: absolute;
+	z-index: 1;
+	display: grid;
+	justify-items: center;
+	transform: translate(-50%, -50%);
+}
+
+.map-stop--current {
+	--node: 80px;
+}
+
+.map-stop__node {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: var(--node);
+	height: var(--node);
+	padding: 0;
+	border: 4px solid var(--line);
+	border-radius: 50%;
+	background: var(--paper);
+	--drop: 5px;
+	box-shadow: 0 var(--drop) 0 var(--line);
+	cursor: pointer;
+	transition: transform 0.12s;
+}
+
+.map-stop__node > img {
+	width: 58%;
+	height: 58%;
+}
+
+.map-stop__node:hover {
+	transform: translateY(-3px);
+}
+
+.map-stop__node:focus-visible {
+	outline: none;
+}
+
+/* Obroč izbrane postaje je zamaknjen za pol sence, da je razmik zgoraj in spodaj enak */
+.map-stop__node:focus-visible::before,
+.map-stop__node.is-selected::before {
+	content: "";
+	position: absolute;
+	inset: -11px;
+	border: 4px solid var(--sea);
+	border-radius: 50%;
+	transform: translateY(calc(var(--drop) / 2));
+}
+
+.map-stop--done .map-stop__node {
+	border-color: var(--leaf);
+	background: var(--leaf-soft);
+	box-shadow: 0 var(--drop) 0 #1f6b2f;
+}
+
+.map-stop--current .map-stop__node {
+	border-color: var(--sun);
+	background: var(--sun-soft);
+	--drop: 6px;
+	box-shadow: 0 var(--drop) 0 #c98d12;
+}
+
+/* Utripajoč obroč okoli trenutne lekcije */
+.map-stop--current .map-stop__node::after {
+	content: "";
+	position: absolute;
+	inset: -10px;
+	border: 4px solid var(--sun);
+	border-radius: 50%;
+	opacity: 0;
+	animation: map-pulse 2.2s ease-out infinite;
+}
+
+@keyframes map-pulse {
+	0% {
+		opacity: 0.7;
+		transform: scale(0.9);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1.25);
+	}
+}
+
+.map-stop--locked .map-stop__node {
+	background: var(--bg);
+}
+
+.map-stop--locked .map-stop__node > img {
+	filter: grayscale(1);
+	opacity: 0.5;
+}
+
+.map-stop__lock {
+	position: absolute;
+	right: -6px;
+	bottom: -6px;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border: 2px solid var(--line);
+	border-radius: 50%;
+	background: var(--paper);
+}
+
+.map-stop__lock img {
+	width: 16px;
+	height: 16px;
+}
+
+.map-stop__stars {
+	position: absolute;
+	top: calc(100% + 8px);
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--paper);
+	font-size: 14px;
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+
+.star {
+	color: var(--sun);
+}
+
+.star--off {
+	color: var(--line);
+}
+
+/* Avatar nad trenutno lekcijo */
+.map-pin {
+	position: absolute;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 12px 3px 3px;
+	border-radius: 999px;
+	background: var(--ink);
+	color: var(--paper);
+	font-size: 14px;
+	font-weight: 700;
+	white-space: nowrap;
+	pointer-events: none;
+	transform: translate(-50%, calc(-100% - 56px));
+}
+
+.map-pin::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	border: 8px solid transparent;
+	border-top-color: var(--ink);
+	transform: translateX(-50%);
+}
+
+.map-pin img {
+	width: 34px;
+	height: 34px;
+	border: 2px solid var(--sun);
+	border-radius: 50%;
+	background: var(--sea-soft);
+}
+
+/* Legenda sklopov pod zemljevidom */
+.course-map__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.course-map__legend li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 14px 5px 5px;
+	border-radius: 999px;
+	background: var(--bg);
+}
+
+.course-map__legend-number {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 8px;
+	background: var(--night);
+	color: var(--paper);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.course-map__legend-text {
+	display: flex;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.course-map__legend-count {
+	color: var(--muted);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Podrobnosti izbrane lekcije */
+.map-details {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 16px;
+	padding: 16px;
+	border: 2px solid var(--line);
+	border-radius: 18px;
+	background: var(--bg);
+}
+
+.map-details--current {
+	border-color: var(--sun);
+	background: var(--sun-soft);
+}
+
+.map-details--done {
+	border-color: var(--leaf);
+	background: var(--leaf-soft);
+}
+
+.map-details__icon {
+	display: grid;
+	place-items: center;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: var(--paper);
+}
+
+.map-details__icon img {
+	width: 46px;
+	height: 46px;
+}
+
+.map-details--locked .map-details__icon img {
+	filter: grayscale(1);
+	opacity: 0.6;
+}
+
+.card .map-details__level {
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.map-details__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 10px;
+	margin: 2px 0 4px;
+	font-size: 24px;
+}
+
+.map-details__subtitle {
+	color: var(--muted);
+	font-size: 17px;
+	font-weight: 400;
+}
+
+.map-details__state {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+}
+
+.map-details__stars {
+	font-size: 18px;
+}
+
+.card .map-details__words {
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.map-details__open {
+	width: auto;
+	min-width: 200px;
+	font-size: 20px;
+}
+
+/* ---------- Statistika ---------- */
+.stats {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+}
+
+.card .stat__value {
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.stat__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.stat__head .card__label {
+	margin: 0;
+}
+
+.stat__icon {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+}
+
+.stat__icon--xp {
+	background: var(--sun-soft);
+}
+
+.stat__icon--streak {
+	background: var(--berry-soft);
+}
+
+.stat__icon--goal {
+	background: var(--leaf-soft);
+}
+
+.stat__icon--lessons {
+	background: var(--sea-soft);
+}
+
+.card .stat__hint {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.card .stat__hint--tight {
+	margin-top: 2px;
+}
+
+.stat__link {
+	margin-top: 6px;
+	color: var(--sea);
+	font-size: 15px;
+	font-weight: 700;
+}
+
+/* ---------- Stolpca ---------- */
+.overview__columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 20px;
+	align-items: start;
+}
+
+.overview__main,
+.overview__side {
+	display: grid;
+	gap: 20px;
+}
+
+/* ---------- Graf tedna ---------- */
+.week__head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 4px 16px;
+}
+
+.week__summary {
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.week__chart {
+	position: relative;
+	height: 180px;
+	margin: 16px 0 48px;
+	border-bottom: 2px solid var(--line);
+}
+
+.week__goal {
+	position: absolute;
+	left: 0;
+	right: 0;
+	border-top: 2px dashed var(--sun);
+}
+
+/* Oznaka cilja je desno od stolpcev, da je ne prekrijejo */
+.week__goal span {
+	position: absolute;
+	right: 0;
+	bottom: -9px;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 16px;
+}
+
+.week__bars {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 10px;
+	height: 100%;
+	margin: 0;
+	padding: 0 48px 0 0;
+	list-style: none;
+}
+
+.week__day {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+}
+
+.week__bar-area {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+}
+
+.week__bar {
+	width: min(100%, 44px);
+	min-height: 2px;
+	border-radius: 8px 8px 0 0;
+	background: var(--sea);
+}
+
+.week__bar--goal {
+	background: var(--leaf);
+}
+
+.week__count,
+.week__label {
+	position: absolute;
+	top: calc(100% + 4px);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.week__count {
+	font-weight: 700;
+}
+
+.week__label {
+	top: calc(100% + 24px);
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+/* ---------- Šibke besede ---------- */
+.weak__list {
+	display: grid;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.weak__word {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--bg);
+}
+
+.weak__en {
+	display: block;
+	font-weight: 700;
+}
+
+.weak__sl {
+	display: block;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.weak__step {
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.weak__step--0 {
+	background: var(--berry-soft);
+	color: var(--berry);
+}
+
+.weak__step--1 {
+	background: var(--sun-soft);
+	color: var(--ink);
+}
+
+.weak__step--2 {
+	background: var(--leaf-soft);
+	color: var(--leaf);
+}
+
+.weak__more {
+	display: inline-block;
+	margin-bottom: 14px;
+	color: var(--sea);
+	font-weight: 700;
+}
+
+.weak__start {
+	font-size: 20px;
+}
+
+.card .weak__empty {
+	color: var(--muted);
+}
+
+/* ---------- Telefon ---------- */
+@media (max-width: 900px) {
+	.stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.overview__columns {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 620px) {
+	.overview {
+		gap: 16px;
+		padding: 12px 12px 32px;
+	}
+
+	.overview__hero-top {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.overview__title {
+		font-size: 26px;
+	}
+
+	.map-stop {
+		--node: 52px;
+	}
+
+	.map-stop--current {
+		--node: 64px;
+	}
+
+	.map-pin {
+		transform: translate(-50%, calc(-100% - 46px));
+	}
+
+	.map-details {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.map-details__icon {
+		width: 56px;
+		height: 56px;
+	}
+
+	.map-details__open {
+		grid-column: 1 / -1;
+		width: 100%;
+		min-width: 0;
+	}
+
+	.stats {
+		gap: 12px;
+	}
+
+	.stat {
+		padding: 14px;
+	}
+
+	.card .stat__value {
+		font-size: 24px;
+	}
+
+	.stat__icon {
+		width: 36px;
+		height: 36px;
+	}
+
+	.week__bars {
+		gap: 4px;
+	}
+
+	.week__label {
+		font-size: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.start-button,
+	.map-stop__node {
+		transition: none;
+	}
+
+	.map-stop--current .map-stop__node::after {
+		animation: none;
+	}
+}

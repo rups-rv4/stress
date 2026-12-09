@@ -53,6 +53,7 @@ export interface Streak {
 export interface DailyProgress {
 	dailyActivity: DailyActivity | null;
 	streak: Streak | null;
+	activityWeek: number[] | null; // igre za zadnjih 7 dni, glej game/streak.ts
 }
 
 // Točke izkušenj, tudi shranjeno v users/{uid}

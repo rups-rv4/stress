@@ -147,7 +147,7 @@ service cloud.firestore {
       return data.keys().hasOnly(['firstName', 'lastName', 'displayName', 'avatar', 'createdAt',
           'shells', 'ownedItems', 'activeTheme', 'activeFrame', 'activeOutfit',
           'learningLevel', 'dailyGoal', 'onboarding', 'colorMode', 'hideMascot',
-          'dailyActivity', 'streak', 'xp'])
+          'dailyActivity', 'streak', 'activityWeek', 'xp'])
         && isText(data.get('firstName', ''))
         && isText(data.get('lastName', ''))
         && isText(data.get('displayName', ''))
@@ -172,11 +172,15 @@ service cloud.firestore {
     function validDaily(data) {
       let activity = data.get('dailyActivity', {'date': '2000-01-01', 'count': 0});
       let streak = data.get('streak', {'count': 0, 'best': 0, 'lastDate': '2000-01-01'});
+      let week = data.get('activityWeek', [0, 0, 0, 0, 0, 0, 0]);
       return activity is map && activity.keys().hasOnly(['date', 'count'])
         && isDateKey(activity.date) && activity.count is int && activity.count >= 0
         && streak is map && streak.keys().hasOnly(['count', 'best', 'lastDate'])
         && isDateKey(streak.lastDate) && streak.count is int && streak.count >= 0
-        && streak.best is int && streak.best >= streak.count;
+        && streak.best is int && streak.best >= streak.count
+        && week is list && week.size() == 7
+        && isCount(week[0]) && isCount(week[1]) && isCount(week[2]) && isCount(week[3])
+        && isCount(week[4]) && isCount(week[5]) && isCount(week[6]);
     }
 
     // Vsaka igra poveča dnevni števec in niz največ za ena

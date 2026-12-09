@@ -15,7 +15,12 @@ import { lessonsById } from "../data/lessons";
 import { getLessonGrade } from "../game/progression";
 import { getBestGameResult } from "../game/scoring";
 import { getGameShells } from "../game/rewards";
-import { DEFAULT_DAILY_GOAL, recordActivity, toDateKey } from "../game/streak";
+import {
+	DEFAULT_DAILY_GOAL,
+	recordActivity,
+	recordWeek,
+	toDateKey,
+} from "../game/streak";
 import { getGameXp, getLevel } from "../game/xp";
 import { isDailyGoal } from "../data/learning";
 import type { GameResult, GameResults } from "../models/game";
@@ -119,7 +124,8 @@ export async function saveFinishedGame(
 				const xpGained = getGameXp(attemptResult, previousBest);
 				const oldXp = parseXp(userData);
 				const level = getLevel(oldXp + xpGained);
-				const { dailyActivity, streak } = parseDailyProgress(userData);
+				const { dailyActivity, streak, activityWeek } =
+					parseDailyProgress(userData);
 				const daily = recordActivity(
 					dailyActivity,
 					streak,
@@ -147,6 +153,11 @@ export async function saveFinishedGame(
 						shells: (userData.shells ?? 0) + shellsGained,
 						xp: oldXp + xpGained,
 						dailyActivity: daily.dailyActivity,
+						activityWeek: recordWeek(
+							activityWeek,
+							dailyActivity,
+							toDateKey(now),
+						),
 						...(daily.streak && { streak: daily.streak }),
 					},
 					{ merge: true },
