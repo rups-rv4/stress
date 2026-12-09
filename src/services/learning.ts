@@ -60,6 +60,12 @@ export function parseDailyProgress(data: DocumentData): DailyProgress {
 	return {
 		dailyActivity: parseDailyActivity(data.dailyActivity),
 		streak: parseStreak(data.streak),
+		activityWeek:
+			Array.isArray(data.activityWeek) &&
+			data.activityWeek.length === 7 &&
+			data.activityWeek.every(isCount)
+				? data.activityWeek
+				: null,
 	};
 }
 

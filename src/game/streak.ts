@@ -65,3 +65,54 @@ export function getCurrentStreak(streak: Streak | null, today: string): number {
 export function formatDays(days: number): string {
 	return plural(days, ["dan", "dneva", "dnevi", "dni"]);
 }
+
+// Število iger za zadnjih 7 dni. Zadnji element pripada dnevu iz dailyActivity.
+export const WEEK_DAYS = 7;
+
+function emptyWeek(): number[] {
+	return Array<number>(WEEK_DAYS).fill(0);
+}
+
+function daysBetween(from: string, to: string): number {
+	const toUtc = (key: string) => {
+		const [year, month, day] = key.split("-").map(Number);
+		return Date.UTC(year, month - 1, day);
+	};
+	return Math.round((toUtc(to) - toUtc(from)) / 86_400_000);
+}
+
+// Starejši računi nimajo zgodovine, zato zadnji dan dopolnimo iz dnevnega števca
+function alignWeek(
+	week: number[] | null,
+	activity: DailyActivity | null,
+	today: string,
+): number[] {
+	if (!activity) return emptyWeek();
+	const base = week?.length === WEEK_DAYS ? [...week] : emptyWeek();
+	base[WEEK_DAYS - 1] = Math.max(base[WEEK_DAYS - 1], activity.count);
+	const gap = daysBetween(activity.date, today);
+	if (gap <= 0) return base;
+	if (gap >= WEEK_DAYS) return emptyWeek();
+	return [...base.slice(gap), ...Array<number>(gap).fill(0)];
+}
+
+export function recordWeek(
+	week: number[] | null,
+	activity: DailyActivity | null,
+	today: string,
+): number[] {
+	const next = alignWeek(week, activity, today);
+	next[WEEK_DAYS - 1]++;
+	return next;
+}
+
+export function getWeekActivity(
+	week: number[] | null,
+	activity: DailyActivity | null,
+	today: string,
+): { date: string; count: number }[] {
+	return alignWeek(week, activity, today).map((count, index) => ({
+		date: addDays(today, index - (WEEK_DAYS - 1)),
+		count,
+	}));
+}
