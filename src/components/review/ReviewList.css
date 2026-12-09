@@ -51,3 +51,30 @@
 	font-weight: 700;
 	cursor: pointer;
 }
+
+.review__due {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+/* ---------- Kartica na začetni strani ---------- */
+.review-card__count {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 4px 0 14px;
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.review-card__start {
+	display: block;
+	box-sizing: border-box;
+	text-align: center;
+	text-decoration: none;
+}
+
+.review-card__empty {
+	margin: 4px 0 0;
+	color: var(--muted);
+}

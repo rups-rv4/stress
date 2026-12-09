@@ -1,0 +1,36 @@
+.review-page__prompt {
+	margin: 32px 0 8px;
+	text-align: center;
+	font-size: 24px;
+}
+
+.review-page__prompt b {
+	color: var(--sea);
+}
+
+.review-page__example {
+	margin: 0;
+	text-align: center;
+	color: var(--muted);
+	font-size: 20px;
+	font-style: italic;
+}
+
+.review-page__done {
+	box-sizing: border-box;
+	max-width: 440px;
+	margin: 40px auto;
+	padding: 32px 24px;
+	border-radius: 20px;
+	background: var(--paper);
+	box-shadow: 0 4px 0 var(--line);
+	text-align: center;
+}
+
+.review-page__done h1 {
+	margin: 0 0 12px;
+}
+
+.review-page__hint {
+	color: var(--muted);
+}
