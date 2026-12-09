@@ -2,6 +2,7 @@ import { useState, type MouseEvent } from "react";
 import { NavLink, useMatch, useNavigate } from "react-router";
 import { getAvatar } from "../../data/avatars";
 import { useProgress } from "../../hooks/useProgress";
+import LevelBadge from "../xp/LevelBadge";
 import "./Navbar.css";
 
 const LINKS = [
@@ -48,6 +49,7 @@ function Navbar() {
 					</NavLink>
 				))}
 			</nav>
+			{user && <LevelBadge xp={user.xp} />}
 			{user && (
 				<NavLink
 					to="/profil"

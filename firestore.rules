@@ -124,6 +124,16 @@ service cloud.firestore {
       return 15;
     }
 
+    // Največ XP za eno igro, glej src/game/xp.ts
+    function maxGameXp() {
+      return 40;
+    }
+
+    function validXpChange(before, after) {
+      let gained = after.get('xp', 0) - before.get('xp', 0);
+      return gained >= 0 && gained <= maxGameXp();
+    }
+
     function isText(value) {
       return value is string && value.size() <= 40;
     }
@@ -137,12 +147,13 @@ service cloud.firestore {
       return data.keys().hasOnly(['firstName', 'lastName', 'displayName', 'avatar', 'createdAt',
           'shells', 'ownedItems', 'activeTheme', 'activeFrame', 'activeOutfit',
           'learningLevel', 'dailyGoal', 'onboarding', 'colorMode', 'hideMascot',
-          'dailyActivity', 'streak'])
+          'dailyActivity', 'streak', 'xp'])
         && isText(data.get('firstName', ''))
         && isText(data.get('lastName', ''))
         && isText(data.get('displayName', ''))
         && isAvatar(data.get('avatar', 'owl'))
         && data.get('shells', 0) is int && data.get('shells', 0) >= 0
+        && data.get('xp', 0) is int && data.get('xp', 0) >= 0
         && data.get('ownedItems', []) is list
         && data.get('ownedItems', []).toSet().hasOnly(prices().keys())
         && canUse(data, 'activeTheme', 'ocean')
@@ -201,11 +212,13 @@ service cloud.firestore {
       allow create: if isOwner(userId)
         && validUser(request.resource.data)
         && request.resource.data.get('shells', 0) == 0
+        && request.resource.data.get('xp', 0) == 0
         && request.resource.data.get('ownedItems', []).size() == 0;
       allow update: if isOwner(userId)
         && validUser(request.resource.data)
         && validShells(resource.data, request.resource.data)
         && validDailyChange(resource.data, request.resource.data)
+        && validXpChange(resource.data, request.resource.data)
         && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
       allow delete: if false;
 

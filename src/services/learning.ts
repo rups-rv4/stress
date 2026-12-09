@@ -4,6 +4,7 @@ import { db } from "../firebase";
 import type {
 	DailyActivity,
 	DailyProgress,
+	Experience,
 	LearningLevel,
 	LearningPreferences,
 	OnboardingStatus,
@@ -62,11 +63,19 @@ export function parseDailyProgress(data: DocumentData): DailyProgress {
 	};
 }
 
+export function parseXp(data: DocumentData): number {
+	return isCount(data.xp) ? data.xp : 0;
+}
+
 export async function loadLearningState(
 	uid: string,
-): Promise<LearningPreferences & DailyProgress> {
+): Promise<LearningPreferences & DailyProgress & Experience> {
 	const data = (await getDoc(doc(db, "users", uid))).data() ?? {};
-	return { ...parseLearningPreferences(data), ...parseDailyProgress(data) };
+	return {
+		...parseLearningPreferences(data),
+		...parseDailyProgress(data),
+		xp: parseXp(data),
+	};
 }
 
 export async function saveLearningPreferences(

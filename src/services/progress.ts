@@ -16,10 +16,11 @@ import { getLessonGrade } from "../game/progression";
 import { getBestGameResult } from "../game/scoring";
 import { getGameShells } from "../game/rewards";
 import { DEFAULT_DAILY_GOAL, recordActivity, toDateKey } from "../game/streak";
+import { getGameXp, getLevel } from "../game/xp";
 import { isDailyGoal } from "../data/learning";
 import type { GameResult, GameResults } from "../models/game";
 import type { LessonProgress } from "../models/user";
-import { parseDailyProgress } from "./learning";
+import { parseDailyProgress, parseXp } from "./learning";
 import { parseGameResult, parseLessonProgress } from "./progressValidation";
 
 export interface SaveGameResult {
@@ -31,6 +32,10 @@ export interface SaveGameResult {
 	shellsGained: number;
 	dailyGoalReached?: boolean; // manjka v potrdilih, shranjenih pred dnevnim ciljem
 	streak?: number;
+	// manjkajo v potrdilih, shranjenih pred XP sistemom
+	xpGained?: number;
+	level?: number;
+	levelUp?: boolean;
 }
 
 export async function loadLessonProgress(
@@ -111,6 +116,9 @@ export async function saveFinishedGame(
 				}
 				const shellsGained = getGameShells(attemptResult, previousBest);
 				const userData = userSnapshot.data() ?? {};
+				const xpGained = getGameXp(attemptResult, previousBest);
+				const oldXp = parseXp(userData);
+				const level = getLevel(oldXp + xpGained);
 				const { dailyActivity, streak } = parseDailyProgress(userData);
 				const daily = recordActivity(
 					dailyActivity,
@@ -129,11 +137,15 @@ export async function saveFinishedGame(
 					shellsGained,
 					dailyGoalReached: daily.goalReached,
 					streak: daily.streak?.count ?? 0,
+					xpGained,
+					level,
+					levelUp: level > getLevel(oldXp),
 				};
 				transaction.set(
 					userReference,
 					{
 						shells: (userData.shells ?? 0) + shellsGained,
+						xp: oldXp + xpGained,
 						dailyActivity: daily.dailyActivity,
 						...(daily.streak && { streak: daily.streak }),
 					},

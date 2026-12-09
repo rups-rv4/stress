@@ -8,6 +8,7 @@ interface GameResultProps {
 	title: string;
 	stars: LessonStars | null;
 	shellsGained?: number;
+	xpGained?: number;
 	firstTryCorrect: number | null;
 	total: number;
 	turns?: number;
@@ -27,6 +28,7 @@ function GameResult({
 	title,
 	stars,
 	shellsGained,
+	xpGained,
 	firstTryCorrect,
 	total,
 	turns,
@@ -88,19 +90,28 @@ function GameResult({
 				</p>
 			)}
 
-			{shellsGained !== undefined && (
-				<p className="game-result__shells">
-					<RewardIcon kind="shell" />
-					<span>
-						+
-						{plural(shellsGained, [
-							"školjka",
-							"školjki",
-							"školjke",
-							"školjk",
-						])}
-					</span>
-				</p>
+			{(shellsGained !== undefined || xpGained !== undefined) && (
+				<div className="game-result__rewards">
+					{shellsGained !== undefined && (
+						<p className="game-result__shells">
+							<RewardIcon kind="shell" />
+							<span>
+								+
+								{plural(shellsGained, [
+									"školjka",
+									"školjki",
+									"školjke",
+									"školjk",
+								])}
+							</span>
+						</p>
+					)}
+					{xpGained !== undefined && (
+						<p className="game-result__shells game-result__xp">
+							+{xpGained} XP
+						</p>
+					)}
+				</div>
 			)}
 
 			<div className="game-result__actions">
