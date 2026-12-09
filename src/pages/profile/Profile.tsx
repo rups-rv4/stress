@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import AchievementList from "../../components/achievements/AchievementList";
 import { RewardIcon } from "../../components/RewardIcon";
 import { getAuthErrorMessage, logOut } from "../../auth/auth";
 import { lessons } from "../../data/lessons";
@@ -104,6 +105,8 @@ function Profile({ user, onEdit }: ProfileProps) {
 				/>
 			</div>
 			<p className="profile__percent">{percent}% poti</p>
+
+			<AchievementList user={user} />
 
 			<h2 className="profile__info-title">Moji podatki</h2>
 			<section className="profile__info">

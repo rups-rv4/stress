@@ -9,6 +9,11 @@ import {
 import type { User as AuthUser } from "firebase/auth";
 import { loadUser } from "../auth/auth";
 import { db } from "../firebase";
+import {
+	getEarnedAchievementIds,
+	getNewAchievements,
+	type Achievement,
+} from "../game/achievements";
 import type { GameResult } from "../models/game";
 import type { User } from "../models/user";
 import { saveFinishedGame } from "../services/progress";
@@ -38,6 +43,8 @@ function AccountProgressProvider({
 	}>({ user: null, loading: true, error: null });
 	const isMounted = useRef(true);
 	const refreshVersion = useRef(0);
+	const earnedAchievements = useRef<Set<string> | null>(null);
+	const [newAchievements, setNewAchievements] = useState<Achievement[]>([]);
 
 	const refresh = useCallback(async () => {
 		if (!isMounted.current) return;
@@ -49,6 +56,15 @@ function AccountProgressProvider({
 				isMounted.current &&
 				currentVersion === refreshVersion.current
 			) {
+				const previous = earnedAchievements.current;
+				if (previous) {
+					const gained = getNewAchievements(previous, loadedUser);
+					if (gained.length > 0) {
+						setNewAchievements((queue) => [...queue, ...gained]);
+					}
+				}
+				earnedAchievements.current =
+					getEarnedAchievementIds(loadedUser);
 				setState({ user: loadedUser, loading: false, error: null });
 			}
 		} catch (error) {
@@ -95,9 +111,19 @@ function AccountProgressProvider({
 		[authUser.uid, refresh],
 	);
 
+	const dismissAchievement = useCallback(() => {
+		setNewAchievements((queue) => queue.slice(1));
+	}, []);
+
 	const value = useMemo(
-		() => ({ ...state, refresh, saveGame }),
-		[state, refresh, saveGame],
+		() => ({
+			...state,
+			refresh,
+			saveGame,
+			newAchievements,
+			dismissAchievement,
+		}),
+		[state, refresh, saveGame, newAchievements, dismissAchievement],
 	);
 	return <ProgressContext value={value}>{children}</ProgressContext>;
 }

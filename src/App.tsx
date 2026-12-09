@@ -12,6 +12,7 @@ import { getAuthErrorMessage, logIn, logOut, register } from "./auth/auth";
 import { useAuth } from "./hooks/useAuth";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 import { useUiAudio } from "./hooks/useUiAudio";
+import AchievementToast from "./components/achievements/AchievementToast";
 import LessonAccess from "./components/lesson/LessonAccess";
 import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
@@ -223,6 +224,7 @@ function AppLayout() {
 			</div>
 
 			<Footer />
+			<AchievementToast />
 		</div>
 	);
 }
