@@ -16,6 +16,7 @@ import {
 import { useTobiReaction } from "../../game/useTobiReaction";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useGameSession } from "../../hooks/useGameSession";
+import { useMistakes } from "../../hooks/useMistakes";
 import type { Lesson } from "../../models/lesson";
 import "./SentenceGame.css";
 
@@ -65,6 +66,7 @@ function SentenceRound({ lesson, onReplay }: SentenceRoundProps) {
 		itemIds: questions.map((question) => question.word.id),
 	});
 	const tobi = useTobiReaction();
+	const { mistakes, addMistake } = useMistakes();
 	const [index, setIndex] = useState(0);
 
 	if (result !== null && index === questions.length) {
@@ -74,6 +76,7 @@ function SentenceRound({ lesson, onReplay }: SentenceRoundProps) {
 				className="sentences"
 				lessonId={lesson.id}
 				result={result}
+				mistakes={mistakes}
 				onReplay={onReplay}
 			/>
 		);
@@ -96,12 +99,22 @@ function SentenceRound({ lesson, onReplay }: SentenceRoundProps) {
 			<SentenceBoard
 				key={index}
 				question={questions[index]}
-				onCheck={(correct) => {
+				onCheck={(correct, given) => {
+					const question = questions[index];
 					dispatch({
 						type: "answer",
-						itemId: questions[index].word.id,
+						itemId: question.word.id,
 						correct,
 					});
+					if (!correct) {
+						addMistake({
+							id: question.word.id,
+							wordId: question.word.id,
+							prompt: `Poved z besedo ${question.word.en}`,
+							given,
+							correct: question.sentence,
+						});
+					}
 					tobi.onAnswer(correct);
 					playFeedback(correct);
 				}}
@@ -113,7 +126,7 @@ function SentenceRound({ lesson, onReplay }: SentenceRoundProps) {
 
 interface SentenceBoardProps {
 	question: SentenceQuestion;
-	onCheck: (correct: boolean) => void;
+	onCheck: (correct: boolean, given: string) => void;
 	onNext: () => void;
 }
 
@@ -229,7 +242,7 @@ function SentenceBoard({ question, onCheck, onNext }: SentenceBoardProps) {
 		const correct = isCorrectOrder(question, answer);
 		setStatus(correct ? "correct" : "wrong");
 		if (!correct) setWrongAnswer(joinTokens(answer));
-		onCheck(correct);
+		onCheck(correct, joinTokens(answer) + question.ending);
 	}
 
 	function handleClear() {
