@@ -199,6 +199,22 @@
 	color: var(--muted);
 }
 
+.game-result__rewards {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 20px;
+}
+
+.game-result__rewards .game-result__shells {
+	margin: 0;
+}
+
+.game-result__shells.game-result__xp {
+	background: var(--sea-soft);
+}
+
 .game-result__shells {
 	display: flex;
 	align-items: center;

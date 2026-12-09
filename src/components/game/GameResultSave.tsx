@@ -6,6 +6,7 @@ import type { GameResult as GameResultData } from "../../models/game";
 import type { GameMistake } from "../../models/mistake";
 import { useProgress } from "../../hooks/useProgress";
 import DailyGoalReached from "../daily/DailyGoalReached";
+import LevelUp from "../xp/LevelUp";
 import GameResult from "./GameResult";
 import MistakeReview from "./MistakeReview";
 
@@ -43,6 +44,7 @@ function GameResultSave({
 				title={title}
 				stars={getGameStars(result)}
 				shellsGained={savedResult?.shellsGained}
+				xpGained={savedResult?.xpGained}
 				firstTryCorrect={result.firstTryCorrect}
 				total={result.totalItems}
 				turns={
@@ -58,6 +60,9 @@ function GameResultSave({
 			)}
 			{savedResult?.dailyGoalReached && (
 				<DailyGoalReached streak={savedResult.streak ?? 1} />
+			)}
+			{savedResult?.levelUp && savedResult.level && (
+				<LevelUp level={savedResult.level} />
 			)}
 			{status === "saving" && (
 				<p className="game-save-status" role="status">

@@ -55,8 +55,18 @@ export interface DailyProgress {
 	streak: Streak | null;
 }
 
+// Točke izkušenj, tudi shranjeno v users/{uid}
+export interface Experience {
+	xp: number;
+}
+
 export interface User
-	extends UserProfile, ShopState, LearningPreferences, DailyProgress {
+	extends
+		UserProfile,
+		ShopState,
+		LearningPreferences,
+		DailyProgress,
+		Experience {
 	id: string;
 	email: string;
 	lessonProgress: Record<string, LessonProgress>;
