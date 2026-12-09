@@ -30,6 +30,7 @@ import Onboarding from "./pages/onboarding/Onboarding";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
+import ReviewPage from "./pages/review/ReviewPage";
 import { lessons } from "./data";
 import { maturaTopicsById } from "./data/matura";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
@@ -112,6 +113,7 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					}
 				/>
 				<Route path="/nagrade" element={<Rewards />} />
+				<Route path="/ponovi" element={<ReviewPage />} />
 				<Route path="/matura" element={<MaturaPage />} />
 				<Route path="/matura/:topicId" element={<MaturaTopicRoute />} />
 				<Route

@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { wordsById } from "../../data";
 import { useProgress } from "../../hooks/useProgress";
 import type { GameMistake } from "../../models/mistake";
-import { addWordsToReview } from "../../services/review";
+import { scheduleMistakes } from "../../services/review";
 import { plural } from "../../utils/plural";
 import "./MistakeReview.css";
 
@@ -11,19 +11,12 @@ interface MistakeReviewProps {
 	lessonId?: string;
 }
 
-type SaveStatus = "idle" | "saving" | "saved" | "error";
+type SaveStatus = "saving" | "saved" | "error";
 
 function MistakeReview({ mistakes, lessonId }: MistakeReviewProps) {
 	const { user } = useProgress();
-	const [status, setStatus] = useState<SaveStatus>("idle");
-
-	if (mistakes.length === 0) {
-		return (
-			<section className="mistakes mistakes--none">
-				<p>Brez napak. Odlično!</p>
-			</section>
-		);
-	}
+	const [status, setStatus] = useState<SaveStatus>("saving");
+	const scheduled = useRef(false);
 
 	const wordIds = [
 		...new Set(
@@ -34,16 +27,32 @@ function MistakeReview({ mistakes, lessonId }: MistakeReviewProps) {
 			),
 		),
 	];
+	const wordKey = wordIds.join(",");
+	const canSchedule = Boolean(user && lessonId && wordIds.length > 0);
 
-	async function handleAdd() {
-		if (!user || !lessonId || status === "saving") return;
+	async function schedule() {
+		if (!user || !lessonId) return;
 		setStatus("saving");
 		try {
-			await addWordsToReview(user.id, wordIds, lessonId);
+			await scheduleMistakes(user.id, wordKey.split(","), lessonId);
 			setStatus("saved");
 		} catch {
 			setStatus("error");
 		}
+	}
+
+	useEffect(() => {
+		if (!canSchedule || scheduled.current) return;
+		scheduled.current = true;
+		void schedule();
+	}, [canSchedule, wordKey]);
+
+	if (mistakes.length === 0) {
+		return (
+			<section className="mistakes mistakes--none">
+				<p>Brez napak. Odlično!</p>
+			</section>
+		);
 	}
 
 	return (
@@ -91,33 +100,36 @@ function MistakeReview({ mistakes, lessonId }: MistakeReviewProps) {
 				})}
 			</ul>
 
-			{lessonId && wordIds.length > 0 && (
-				<div className="mistakes__review">
-					{status === "saved" ? (
-						<p className="mistakes__saved" role="status">
-							Besede so dodane v ponavljanje. Najdeš jih na svojem
-							profilu.
+			{canSchedule && (
+				<div className="mistakes__review" role="status">
+					{status === "saving" && (
+						<p>Shranjujem besede za ponavljanje…</p>
+					)}
+					{status === "saved" && (
+						<p className="mistakes__saved">
+							{plural(wordIds.length, [
+								"besedo",
+								"besedi",
+								"besede",
+								"besed",
+							])}{" "}
+							boš ponovil jutri v razdelku Ponovi.
 						</p>
-					) : (
-						<button
-							type="button"
-							className="game-retry mistakes__add"
-							data-ui-sound
-							disabled={status === "saving"}
-							onClick={() => void handleAdd()}
-						>
-							{status === "saving"
-								? "Dodajanje…"
-								: `Dodaj v ponavljanje (${plural(
-										wordIds.length,
-										["beseda", "besedi", "besede", "besed"],
-									)})`}
-						</button>
 					)}
 					{status === "error" && (
-						<p className="auth-error" role="alert">
-							Besed ni bilo mogoče dodati. Poskusi znova.
-						</p>
+						<>
+							<p className="auth-error">
+								Besed ni bilo mogoče shraniti za ponavljanje.
+							</p>
+							<button
+								type="button"
+								className="game-retry"
+								data-ui-sound
+								onClick={() => void schedule()}
+							>
+								Poskusi znova
+							</button>
+						</>
 					)}
 				</div>
 			)}

@@ -8,6 +8,7 @@ import RoadmapStop from "./RoadmapStop";
 import "./Roadmap.css";
 import WeeklyWordCard from "../../components/weekly-word/WeeklyWordCard";
 import DailyGoalCard from "../../components/daily/DailyGoalCard";
+import ReviewCard from "../../components/review/ReviewCard";
 import TobiBubble from "../../components/mascot/TobiBubble";
 import { pickRoadmapMessage } from "../../data/tobi-messages";
 
@@ -124,6 +125,8 @@ function Roadmap({
 				)}
 
 				<DailyGoalCard />
+
+				<ReviewCard />
 
 				{/* Beseda tedna */}
 				<WeeklyWordCard />

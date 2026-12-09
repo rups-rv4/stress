@@ -219,12 +219,24 @@ service cloud.firestore {
       }
 
       match /review/{wordId} {
+        function validReview(data) {
+          return data.keys().hasOnly(['lessonId', 'addedAt', 'step', 'dueAt'])
+            && isLesson(data.lessonId)
+            && data.addedAt is timestamp
+            && (!('step' in data) || (data.step is int && data.step >= 0 && data.step <= 3))
+            && (!('dueAt' in data) || (data.dueAt is timestamp
+              && data.dueAt <= request.time + duration.value(15, 'd')));
+        }
+
         allow read, delete: if isOwner(userId);
-        allow create, update: if isOwner(userId)
+        allow create: if isOwner(userId)
           && wordId.matches('[a-z0-9-]{1,60}')
-          && request.resource.data.keys().hasOnly(['lessonId', 'addedAt'])
-          && isLesson(request.resource.data.lessonId)
+          && validReview(request.resource.data)
           && request.resource.data.addedAt == request.time;
+        allow update: if isOwner(userId)
+          && validReview(request.resource.data)
+          && (request.resource.data.addedAt == resource.data.addedAt
+            || request.resource.data.addedAt == request.time);
       }
 
       match /progress/{lessonId} {
