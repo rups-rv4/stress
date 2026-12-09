@@ -43,6 +43,49 @@ export interface SaveGameResult {
 	levelUp?: boolean;
 }
 
+export interface RewardUpdate {
+	data: DocumentData; // spremembe dokumenta users/{uid}
+	dailyGoalReached: boolean;
+	streak: number;
+	level: number;
+	levelUp: boolean;
+}
+
+// Po vsaki igri: nagrade, dnevni cilj, niz in zgodovina tedna
+export function getRewardUpdate(
+	userData: DocumentData,
+	shellsGained: number,
+	xpGained: number,
+	now: Date,
+): RewardUpdate {
+	const oldXp = parseXp(userData);
+	const level = getLevel(oldXp + xpGained);
+	const { dailyActivity, streak, activityWeek } =
+		parseDailyProgress(userData);
+	const today = toDateKey(now);
+	const daily = recordActivity(
+		dailyActivity,
+		streak,
+		isDailyGoal(userData.dailyGoal)
+			? userData.dailyGoal
+			: DEFAULT_DAILY_GOAL,
+		today,
+	);
+	return {
+		data: {
+			shells: (userData.shells ?? 0) + shellsGained,
+			xp: oldXp + xpGained,
+			dailyActivity: daily.dailyActivity,
+			activityWeek: recordWeek(activityWeek, dailyActivity, today),
+			...(daily.streak && { streak: daily.streak }),
+		},
+		dailyGoalReached: daily.goalReached,
+		streak: daily.streak?.count ?? 0,
+		level,
+		levelUp: level > getLevel(oldXp),
+	};
+}
+
 export async function loadLessonProgress(
 	db: Firestore,
 	userId: string,
@@ -120,19 +163,12 @@ export async function saveFinishedGame(
 					transaction.set(reference, data);
 				}
 				const shellsGained = getGameShells(attemptResult, previousBest);
-				const userData = userSnapshot.data() ?? {};
 				const xpGained = getGameXp(attemptResult, previousBest);
-				const oldXp = parseXp(userData);
-				const level = getLevel(oldXp + xpGained);
-				const { dailyActivity, streak, activityWeek } =
-					parseDailyProgress(userData);
-				const daily = recordActivity(
-					dailyActivity,
-					streak,
-					isDailyGoal(userData.dailyGoal)
-						? userData.dailyGoal
-						: DEFAULT_DAILY_GOAL,
-					toDateKey(now),
+				const reward = getRewardUpdate(
+					userSnapshot.data() ?? {},
+					shellsGained,
+					xpGained,
+					now,
 				);
 				const savedResult: SaveGameResult = {
 					attemptResult,
@@ -141,27 +177,13 @@ export async function saveFinishedGame(
 					lessonCompleted: grade.isComplete,
 					newlyCompleted: grade.newlyCompleted,
 					shellsGained,
-					dailyGoalReached: daily.goalReached,
-					streak: daily.streak?.count ?? 0,
+					dailyGoalReached: reward.dailyGoalReached,
+					streak: reward.streak,
 					xpGained,
-					level,
-					levelUp: level > getLevel(oldXp),
+					level: reward.level,
+					levelUp: reward.levelUp,
 				};
-				transaction.set(
-					userReference,
-					{
-						shells: (userData.shells ?? 0) + shellsGained,
-						xp: oldXp + xpGained,
-						dailyActivity: daily.dailyActivity,
-						activityWeek: recordWeek(
-							activityWeek,
-							dailyActivity,
-							toDateKey(now),
-						),
-						...(daily.streak && { streak: daily.streak }),
-					},
-					{ merge: true },
-				);
+				transaction.set(userReference, reward.data, { merge: true });
 				transaction.set(receiptReference, {
 					lessonId,
 					result: savedResult,

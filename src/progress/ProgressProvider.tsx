@@ -16,6 +16,7 @@ import {
 } from "../game/achievements";
 import type { GameResult } from "../models/game";
 import type { User } from "../models/user";
+import { saveTimedQuiz } from "../services/challenge";
 import { saveFinishedGame } from "../services/progress";
 import { ProgressContext } from "../hooks/useProgress";
 
@@ -111,6 +112,24 @@ function AccountProgressProvider({
 		[authUser.uid, refresh],
 	);
 
+	const saveChallenge = useCallback(
+		async (lessonId: string, score: number, attemptId: string) => {
+			if (!isMounted.current) {
+				throw new Error("This account session has ended.");
+			}
+			const savedResult = await saveTimedQuiz(
+				db,
+				authUser.uid,
+				lessonId,
+				score,
+				attemptId,
+			);
+			if (isMounted.current) await refresh();
+			return savedResult;
+		},
+		[authUser.uid, refresh],
+	);
+
 	const dismissAchievement = useCallback(() => {
 		setNewAchievements((queue) => queue.slice(1));
 	}, []);
@@ -120,10 +139,18 @@ function AccountProgressProvider({
 			...state,
 			refresh,
 			saveGame,
+			saveChallenge,
 			newAchievements,
 			dismissAchievement,
 		}),
-		[state, refresh, saveGame, newAchievements, dismissAchievement],
+		[
+			state,
+			refresh,
+			saveGame,
+			saveChallenge,
+			newAchievements,
+			dismissAchievement,
+		],
 	);
 	return <ProgressContext value={value}>{children}</ProgressContext>;
 }
