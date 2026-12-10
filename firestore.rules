@@ -264,8 +264,11 @@ service cloud.firestore {
       // Rekord izziva na čas, lahko se samo izboljša
       match /challenges/{lessonId} {
         function validChallenge(data) {
-          return data.keys().hasOnly(['best'])
-            && isCount(data.best) && data.best > 0 && data.best <= maxTimedScore();
+          return data.keys().hasOnly(['best', 'result'])
+            && isCount(data.best) && data.best > 0 && data.best <= maxTimedScore()
+            && (!('result' in data)
+              || (validGame(data.result, 'timed')
+                && data.result.firstTryCorrect == data.best));
         }
 
         allow read: if isOwner(userId);

@@ -1,4 +1,5 @@
 import { wordsById } from "../data";
+import type { GameResult } from "../models/game";
 import type { Lesson } from "../models/lesson";
 import type { Word } from "../models/word";
 import { shuffle } from "../utils/shuffle";
@@ -9,8 +10,6 @@ export const WRONG_PENALTY_SECONDS = 5;
 export const MAX_TIMED_SCORE = 100;
 
 const OPTION_COUNT = 4;
-const PLAY_XP = 5;
-const RECORD_XP = 15;
 
 export type TimedQuestionKind = "en-sl" | "sl-en" | "picture";
 
@@ -78,7 +77,26 @@ export function isTimedRecord(score: number, best?: number): boolean {
 	return score > 0 && score > (best ?? 0);
 }
 
-// Vsaka igra prinese malo XP, nov rekord pa še bonus
-export function getTimedXp(score: number, best?: number): number {
-	return PLAY_XP + (isTimedRecord(score, best) ? RECORD_XP : 0);
+// Rezultat izziva je običajen GameResult, da zanj veljajo iste zvezde,
+// školjke in XP kot za ostale igre. Če uporabnik ne odgovori na nobeno
+// vprašanje, eno štejemo kot zgrešeno, da je rezultat veljaven.
+export function createTimedResult(
+	score: number,
+	wrongCount: number,
+): GameResult {
+	if (!Number.isSafeInteger(score) || score < 0) {
+		throw new Error("Invalid timed score.");
+	}
+	if (!Number.isSafeInteger(wrongCount) || wrongCount < 0) {
+		throw new Error("Invalid wrong answer count.");
+	}
+	const errors = score === 0 && wrongCount === 0 ? 1 : wrongCount;
+	return {
+		gameType: "timed",
+		totalItems: score + errors,
+		firstTryCorrect: score,
+		firstAttemptErrorItems: errors,
+		rawIncorrectSubmissions: errors,
+		memoryMismatches: 0,
+	};
 }

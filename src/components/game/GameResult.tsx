@@ -6,6 +6,8 @@ import { plural } from "../../utils/plural";
 
 interface GameResultProps {
 	title: string;
+	heading?: string;
+	tobiMessage?: string;
 	stars: LessonStars | null;
 	shellsGained?: number;
 	xpGained?: number;
@@ -26,6 +28,8 @@ const MESSAGES: Record<LessonStars, string> = {
 // Zaslon po koncu igre
 function GameResult({
 	title,
+	heading = "Igra končana!",
+	tobiMessage,
 	stars,
 	shellsGained,
 	xpGained,
@@ -41,7 +45,7 @@ function GameResult({
 	return (
 		<section className="game-result" aria-live="polite">
 			<p className="game-result__eyebrow">{title}</p>
-			<h1 className="game-result__title">Igra končana!</h1>
+			<h1 className="game-result__title">{heading}</h1>
 
 			{isMemory ? (
 				<dl className="game-result__turns">
@@ -75,11 +79,12 @@ function GameResult({
 				<TobiBubble
 					mood={stars === 1 ? "happy" : "cheer"}
 					message={
-						isMemory
+						tobiMessage ??
+						(isMemory
 							? "Vsi pari so najdeni."
 							: stars !== null
 								? MESSAGES[stars]
-								: "Igra končana."
+								: "Igra končana.")
 					}
 				/>
 			</div>

@@ -17,7 +17,7 @@ export interface ProgressContextValue {
 	) => Promise<SaveGameResult>;
 	saveChallenge: (
 		lessonId: string,
-		score: number,
+		result: GameResult,
 		attemptId: string,
 	) => Promise<SaveChallengeResult>;
 	newAchievements: Achievement[];

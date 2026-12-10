@@ -8,6 +8,7 @@ const GAME_TYPES: readonly GameType[] = [
 	"grammar",
 	"listening",
 	"sentences",
+	"timed",
 ];
 const RESULT_KEYS = [
 	"gameType",

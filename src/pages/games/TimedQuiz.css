@@ -276,21 +276,6 @@
 	box-shadow: 0 4px 0 var(--berry);
 }
 
-/* ---------- Rezultat ---------- */
-.timed-result__score {
-	display: grid;
-	margin: 8px 0 0;
-	color: var(--muted);
-	font-size: 18px;
-	font-weight: 700;
-}
-
-.timed-result__score strong {
-	color: var(--ink);
-	font-size: 56px;
-	line-height: 1.1;
-}
-
 @media (max-width: 520px) {
 	.timed__prompt {
 		font-size: 32px;

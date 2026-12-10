@@ -98,6 +98,7 @@ export const ACHIEVEMENTS: Achievement[] = [
 			allGameResults(user).some(
 				(result) =>
 					result.gameType !== "memory" &&
+					result.gameType !== "timed" &&
 					result.firstTryCorrect === result.totalItems,
 			),
 	},
