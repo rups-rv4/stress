@@ -10,6 +10,7 @@ import {
 } from "react-router";
 import { getAuthErrorMessage, logIn, logOut, register } from "./auth/auth";
 import { useAuth } from "./hooks/useAuth";
+import { useColorMode } from "./hooks/useColorMode";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 import { useUiAudio } from "./hooks/useUiAudio";
 import AchievementToast from "./components/achievements/AchievementToast";
@@ -38,6 +39,7 @@ import { isLessonCompleted } from "./models/user";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
+import { readStoredColorMode } from "./theme/colorMode";
 import MemoryGame from "./pages/games/MemoryGame";
 
 function App() {
@@ -143,6 +145,9 @@ function AppLayout() {
 	const { user, loading, error, refresh } = useProgress();
 	const [logoutError, setLogoutError] = useState("");
 	const activeTheme = user?.activeTheme;
+	// Preden se profil naloži, upoštevamo zadnjo izbiro s te naprave
+	const colorMode = user?.colorMode ?? readStoredColorMode();
+	useColorMode(colorMode);
 
 	// Izbrana tema velja za celo aplikacijo, barve so v styles/themes.css
 	useEffect(() => {

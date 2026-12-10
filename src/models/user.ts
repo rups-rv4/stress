@@ -10,6 +10,9 @@ export function isLessonCompleted(
 	return progress !== undefined && progress.stars > 0;
 }
 
+// Svetli, temni ali sistemski videz; shranjeno v users/{uid}
+export type ColorMode = "light" | "dark" | "system";
+
 // Shranjeno v users/{uid}
 export interface UserProfile {
 	firstName: string;
@@ -17,6 +20,7 @@ export interface UserProfile {
 	displayName: string;
 	avatar: string; // id iz AVATARS
 	hideMascot: boolean; // skrije Tobija, sporočila ostanejo kot obvestila
+	colorMode: ColorMode;
 }
 
 // Trgovina, tudi shranjeno v users/{uid}

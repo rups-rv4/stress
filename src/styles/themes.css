@@ -1,8 +1,8 @@
 /* ==========================================================================
    Barvne teme iz trgovine
    ==========================================================================
-   Vsaka tema ima svetlo različico. Izbrana tema je na <html> označena
-   z data-theme="<id>".
+   Vsaka tema ima svetlo in temno različico. Temni način je na <html> označen
+   z data-mode="dark", izbrana tema pa z data-theme="<id>".
    Privzeta tema (ocean) nima data-theme; zanjo veljajo tokeni iz theme.css.
 
    Vrednosti so usklajene s paleto iz theme.css: mirne površine, en močan
@@ -142,4 +142,140 @@
 	--sea-soft: #e9e7fa;
 	--night: #221f4d;
 	--night-soft: #6f6a9b;
+}
+
+/* ---------- Temne teme ---------- */
+/* Višja specifičnost kot svetle teme, zato pravilno prepišejo površine. */
+
+:root[data-mode="dark"][data-theme="lagoon"] {
+	--bg: #07141c;
+	--paper: #0e1e29;
+	--ink: #e6edf2;
+	--muted: #a3b3bd;
+	--line: #263945;
+	--control-border: #647a87;
+	--sea: #38bdf8;
+	--sea-soft: #0a2d41;
+	--night: #040c12;
+	--night-soft: #335568;
+}
+
+:root[data-mode="dark"][data-theme="tropical"] {
+	--bg: #0a1410;
+	--paper: #112018;
+	--ink: #e7f0ea;
+	--muted: #a6b8ac;
+	--line: #293d31;
+	--control-border: #6a8273;
+	--sea: #4ade80;
+	--sea-soft: #123322;
+	--night: #050d09;
+	--night-soft: #335943;
+}
+
+:root[data-mode="dark"][data-theme="coral"] {
+	--bg: #150f0c;
+	--paper: #221813;
+	--ink: #f2e9e4;
+	--muted: #c0ada2;
+	--line: #43322a;
+	--control-border: #8e776b;
+	--sea: #fb923c;
+	--sea-soft: #3a2417;
+	--night: #0f0907;
+	--night-soft: #6b4b3c;
+}
+
+:root[data-mode="dark"][data-theme="sunset"] {
+	--bg: #161006;
+	--paper: #23190d;
+	--ink: #f4ede3;
+	--muted: #c3b39e;
+	--line: #463827;
+	--control-border: #907c62;
+	--sea: #fbbf24;
+	--sea-soft: #392d12;
+	--night: #0f0a03;
+	--night-soft: #6b573b;
+}
+
+:root[data-mode="dark"][data-theme="deep"] {
+	--bg: #0c0b18;
+	--paper: #16142a;
+	--ink: #eae8f6;
+	--muted: #b2afcc;
+	--line: #332f4d;
+	--control-border: #7c789c;
+	--sea: #a5b4fc;
+	--sea-soft: #25234a;
+	--night: #070612;
+	--night-soft: #514c7a;
+}
+
+/* ---------- Predogledi v trgovini (temni način) ---------- */
+
+:root[data-mode="dark"] [data-theme-preview="ocean"] {
+	--bg: #0b1220;
+	--paper: #121c2b;
+	--ink: #e8eef5;
+	--muted: #a9b7c5;
+	--line: #2a3a4e;
+	--sea: #5eead4;
+	--sea-soft: #123331;
+	--night: #060d17;
+}
+
+:root[data-mode="dark"] [data-theme-preview="lagoon"] {
+	--bg: #07141c;
+	--paper: #0e1e29;
+	--ink: #e6edf2;
+	--muted: #a3b3bd;
+	--line: #263945;
+	--sea: #38bdf8;
+	--sea-soft: #0a2d41;
+	--night: #040c12;
+}
+
+:root[data-mode="dark"] [data-theme-preview="tropical"] {
+	--bg: #0a1410;
+	--paper: #112018;
+	--ink: #e7f0ea;
+	--muted: #a6b8ac;
+	--line: #293d31;
+	--sea: #4ade80;
+	--sea-soft: #123322;
+	--night: #050d09;
+}
+
+:root[data-mode="dark"] [data-theme-preview="coral"] {
+	--bg: #150f0c;
+	--paper: #221813;
+	--ink: #f2e9e4;
+	--muted: #c0ada2;
+	--line: #43322a;
+	--sea: #fb923c;
+	--sea-soft: #3a2417;
+	--night: #0f0907;
+}
+
+:root[data-mode="dark"] [data-theme-preview="sunset"] {
+	--bg: #161006;
+	--paper: #23190d;
+	--ink: #f4ede3;
+	--muted: #c3b39e;
+	--line: #463827;
+	--sea: #fbbf24;
+	--sea-soft: #392d12;
+	--night: #0f0a03;
+}
+
+:root[data-mode="dark"] [data-theme-preview="deep"] {
+	--bg: #0c0b18;
+	--paper: #16142a;
+	--ink: #eae8f6;
+	--muted: #b2afcc;
+	--line: #332f4d;
+	--sea: #a5b4fc;
+	--sea-soft: #25234a;
+	--night: #070612;
 }

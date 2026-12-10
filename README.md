@@ -98,7 +98,8 @@ The settings for each recording are saved in `scripts/audio-manifest.json`.
 
 ### ✅ Checks
 
-- `npm run check` - formatting, linting, and build.
+- `npm run check` - formatting, linting, contrast, and build.
+- `npm run contrast:check` - WCAG AA contrast of the light, dark, and shop-theme tokens.
 - `npm run format` - format files.
 
 ## 🔗 Sources and acknowledgements

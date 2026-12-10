@@ -10,6 +10,8 @@
    - tipografijo (Inter za vmesnik, Lora za bralno vsebino),
    - oblike, sence in odmike.
 
+   Svetli način je privzet. Temni način se vklopi z data-mode="dark" na <html>;
+   izbiro uporabnika shrani profil (glej src/theme/colorMode.ts).
    Barvne teme iz trgovine so v styles/themes.css.
    ========================================================================== */
 
@@ -127,6 +129,36 @@
 	--space-5: 24px;
 	--space-6: 32px;
 	--space-7: 48px;
+}
+
+:root[data-mode="dark"] {
+	color-scheme: dark;
+
+	--bg: #0b1220;
+	--paper: #121c2b;
+	--ink: #e8eef5;
+	--muted: #a9b7c5;
+	--line: #2a3a4e;
+	--control-border: #64748b;
+
+	--sea: #5eead4;
+	--sea-soft: #123331;
+	--sun: #fbbf24;
+	--sun-soft: #392d12;
+	--leaf: #4ade80;
+	--leaf-soft: #12321f;
+	--berry: #f87171;
+	--berry-soft: #3b1619;
+	--night: #060d17;
+	--night-soft: #3a5169;
+
+	--on-sea: #042c27;
+	--on-leaf: #052e16;
+	--on-berry: #450a0a;
+	--on-night: #e8eef5;
+
+	--overlay: rgb(2 6 12 / 72%);
+	--shadow-color: 0 0 0;
 }
 
 html {

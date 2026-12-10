@@ -21,12 +21,13 @@ import {
 } from "../models/user";
 import { loadChallengeRecords } from "../services/challenge";
 import { loadLearningState, setOnboardingStatus } from "../services/learning";
+import { DEFAULT_COLOR_MODE, isColorMode } from "../theme/colorMode";
 import { loadLessonProgress } from "../services/progress";
 import { loadShop } from "../services/shop";
 
 export async function ensureUserProfile(
 	user: User,
-	newProfile?: UserProfile,
+	newProfile?: Omit<UserProfile, "colorMode" | "hideMascot">,
 ): Promise<UserProfile> {
 	const reference = doc(db, "users", user.uid);
 
@@ -41,15 +42,20 @@ export async function ensureUserProfile(
 				displayName: (data.displayName as string | undefined) ?? "",
 				avatar: (data.avatar as string | undefined) ?? AVATARS[0].id,
 				hideMascot: data.hideMascot === true,
+				colorMode: isColorMode(data.colorMode)
+					? data.colorMode
+					: DEFAULT_COLOR_MODE,
 			};
 		}
 
-		const profile = newProfile ?? {
+		const profile: UserProfile = {
 			firstName: "",
 			lastName: "",
 			displayName: user.displayName || "",
 			avatar: AVATARS[0].id,
+			...newProfile,
 			hideMascot: false,
+			colorMode: DEFAULT_COLOR_MODE,
 		};
 		transaction.set(reference, {
 			...profile,
@@ -78,7 +84,7 @@ export async function loadUser(user: User): Promise<AppUser> {
 }
 
 export async function register(
-	profile: Omit<UserProfile, "hideMascot">,
+	profile: Omit<UserProfile, "colorMode" | "hideMascot">,
 	email: string,
 	password: string,
 ) {
@@ -88,7 +94,7 @@ export async function register(
 		password,
 	);
 	await updateProfile(user, { displayName: profile.displayName });
-	await ensureUserProfile(user, { ...profile, hideMascot: false });
+	await ensureUserProfile(user, profile);
 	// uvod se prikaže samo novim računom
 	await setOnboardingStatus(user.uid, "pending");
 }
