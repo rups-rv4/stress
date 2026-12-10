@@ -60,8 +60,10 @@
 }
 
 .class-setup__field input {
+	min-height: 44px;
 	padding: 10px 12px;
-	border: 1px solid var(--line);
+	/* Obroba polja mora imeti vsaj 3 : 1 kontrasta (WCAG 1.4.11) */
+	border: 1px solid var(--control-border);
 	border-radius: var(--radius-sm);
 	background: var(--paper);
 	color: var(--ink);
@@ -73,11 +75,12 @@
 .class-panel__copy,
 .class-panel__refresh,
 .class-panel__leave button {
+	min-height: 44px;
 	padding: 9px 14px;
 	border: 1px solid var(--sea);
 	border-radius: var(--radius-sm);
 	background: var(--sea);
-	color: var(--paper);
+	color: var(--on-sea);
 	font-family: inherit;
 	font-size: 14px;
 	font-weight: 600;

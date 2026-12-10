@@ -49,6 +49,7 @@
 
 .sentences__token,
 .sentences__ghost {
+	min-height: 44px;
 	padding: 10px 16px;
 	border: 2px solid var(--line);
 	border-radius: 12px;

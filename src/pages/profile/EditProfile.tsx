@@ -1,9 +1,10 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import type { User as AuthUser } from "firebase/auth";
 import { ensureUserProfile, updateUser } from "../../auth/auth";
 import { AVATARS, isAvatarUnlocked } from "../../data/avatars";
 import { getTotalStars, type UserProfile } from "../../models/user";
+import { useModalFocus } from "../../hooks/useModalFocus";
 import { useProgress } from "../../hooks/useProgress";
 import "./EditProfile.css";
 
@@ -20,14 +21,8 @@ function EditProfile({ user }: { user: AuthUser }) {
 	const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
 	const [dialogOpen, setDialogOpen] = useState(false);
 
-	useEffect(() => {
-		if (!dialogOpen) return;
-		function handleKeyDown(event: KeyboardEvent) {
-			if (event.key === "Escape") setDialogOpen(false);
-		}
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [dialogOpen]);
+	const dialogRef = useRef<HTMLDivElement>(null);
+	useModalFocus(dialogRef, dialogOpen, () => setDialogOpen(false));
 
 	useEffect(() => {
 		let active = true;
@@ -256,6 +251,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 			{dialogOpen && (
 				<div className="avatar-dialog__backdrop">
 					<div
+						ref={dialogRef}
 						className="avatar-dialog"
 						role="dialog"
 						aria-modal="true"
@@ -299,7 +295,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 							type="button"
 							className="avatar-dialog__close"
 							onClick={() => setDialogOpen(false)}
-							autoFocus
+							data-autofocus
 						>
 							Zapri
 						</button>
