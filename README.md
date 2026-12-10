@@ -4,12 +4,13 @@
 
 # Stress 🐢
 
-Stress is a web application that helps Slovenian primary-school pupils,
-particularly around Grade 4, learn English through vocabulary games and
-listening activities.
+Stress is a web application that helps Slovenian learners of English from
+primary school through matura preparation. It combines vocabulary lessons and
+games with B1/B2 content and matura grammar practice.
 
-Learners explore lessons with Tobi the turtle, track their progress,
-and earn rewards to personalize their experience.
+Learners follow a five-level roadmap with Tobi the turtle, earn stars, XP and
+shells, keep a daily streak, review weak words, and can compare themselves with
+their class on a weekly leaderboard.
 
 <p align="center">
   <img src="images/roadmap.png" alt="Stress app screenshot" width="700">
@@ -17,26 +18,47 @@ and earn rewards to personalize their experience.
 
 ## ✨ Features
 
-- 🗺️ **Learning roadmap:** 12 lessons with 8 vocabulary words each.
-- 🎮 **Four activities in every lesson:**
+- 🗺️ **Learning roadmap:** 18 lessons across 5 levels — 12 primary-school
+  lessons and 6 B1/B2 lessons — with 146 vocabulary words.
+- 🎮 **Lesson activities:**
     - **Match:** connect English words with their meanings.
     - **Memory:** match words and pictures in a memory game.
     - **Listening:** listen to a word and select the matching picture.
-    - **Fill in the Blank:** complete missing words.
+    - **Fill in the Blank:** complete missing words and practise grammar.
+    - **Sentence Builder:** arrange words into a correct sentence (lessons
+      with example sentences).
+    - **Timed Quiz:** a 60-second bonus challenge unlocked after completing
+      the lesson.
 - 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
   usage examples.
-- 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary
-  used in the app.
+- 🔊 **Pronunciation audio:** AI-generated pronunciations for vocabulary and
+  grammar examples.
 - ⭐ **Results and progress:** feedback after activities and star-based lesson
   results. Match, Listening, and Fill in the Blank award 1–3 stars based on
   mistakes; these results are averaged to determine the lesson's stars.
   Memory does not contribute to the star rating. Learners can earn up to
-  36 lesson stars in total.
-- 🐾 **Profiles and avatars:** email-linked profiles with a choice of more than
-  15 animal-themed avatars. Some are available immediately, while others
-  unlock through collected stars.
+  54 lesson stars.
+- 📈 **XP and levels:** every completed game gives XP; replays give a smaller
+  reward. XP raises the learner's level.
+- 🔥 **Daily goal and streak:** choose 2, 4 or 8 activities per day and build a
+  streak by reaching the goal.
+- 🔁 **Review:** missed words are scheduled for spaced repetition after 1, 3,
+  7 and 14 days.
+- 🏆 **Achievements:** 11 badges for milestones such as the first lesson, a
+  perfect game, a streak, or completing a B2 lesson.
+- 🏫 **Class leaderboard:** create a class or join one with a 6-character code;
+  the weekly ranking uses XP and shows only display name, avatar and weekly XP.
+- 🎓 **Matura grammar:** four grammar topics with explanations and practice
+  exercises.
+- 🧭 **Onboarding:** choose B1/B2, set a daily goal, and optionally take a
+  placement test.
+- 🐾 **Profiles and avatars:** email-linked profiles with 19 animal-themed
+  avatars. Some are available immediately, while others unlock through
+  collected stars.
 - 🐚 **Rewards and store:** learners earn seashells by completing lessons and
-  can spend them on app themes and avatar decorations.
+  can spend them on app themes, avatar frames and Tobi outfits.
+- 🌗 **Appearance:** light, dark or system theme; shop themes additionally
+  change the colour palette.
 
 ## 🛠️ Technology stack
 
@@ -46,10 +68,12 @@ and earn rewards to personalize their experience.
 - CSS
 - Firebase Authentication
 - Cloud Firestore
+- Firebase Hosting
 
 ## 🚀 Development
 
-Requires Node.js 24, npm 11, and Java 21.
+Requires Node.js 22 or newer, npm, and Java 21 or newer for the Firestore
+emulator.
 
 ```sh
 npm ci       # once after cloning, or when dependencies change
@@ -66,16 +90,37 @@ the app in one terminal. Stop with Ctrl+C; emulator data is saved for next time.
 ### 🔥 Firebase environment
 
 `.env.development` selects local emulators; `.env.production` selects live
-Firebase.
+Firebase. Production values are not committed: copy `.env.production.example`
+to `.env.production` and fill in the web app configuration from the Firebase
+console.
 
-To override either, set `VITE_USE_FIREBASE_EMULATORS=true` (local) or `false`
-(live) in `.env.local`, then restart Vite or rebuild.
+To override either mode, set `VITE_USE_FIREBASE_EMULATORS=true` (local) or
+`false` (live) in `.env.local`, then restart Vite or rebuild.
 
 To run just the app without starting emulators:
 
 ```sh
 npm run dev:app
 ```
+
+### 🚢 Deployment
+
+The app is deployed with Firebase Hosting:
+
+- **Production:** https://stress-rv4.web.app
+- **Firebase project:** `stress-rv4`
+
+Build the app and deploy Hosting together with Firestore rules:
+
+```sh
+npx firebase login   # once
+npm run deploy
+```
+
+Pushes to `main` also deploy through the GitHub Actions workflow in
+`.github/workflows/firebase-deploy.yml`. The workflow needs the
+`FIREBASE_SERVICE_ACCOUNT` secret and the `VITE_FIREBASE_*` secrets listed in
+the workflow file.
 
 ### 🎧 Recorded audio
 
