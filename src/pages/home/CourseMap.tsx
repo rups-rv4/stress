@@ -46,17 +46,31 @@ function CourseMap({ levels, progress, avatar, onOpen }: CourseMapProps) {
 	const [selectedId, setSelectedId] = useState(entries[position]?.lesson.id);
 	const detailsRef = useRef<HTMLDivElement>(null);
 
-	// Na telefonu so podrobnosti pod dolgim zemljevidom, zato se pomaknemo do njih
 	function select(lessonId: string) {
 		setSelectedId(lessonId);
-		if (narrow) {
-			requestAnimationFrame(() =>
-				detailsRef.current?.scrollIntoView({
-					behavior: "smooth",
-					block: "nearest",
-				}),
-			);
-		}
+		requestAnimationFrame(() => {
+			const details = detailsRef.current;
+			if (!details) return;
+			const box = details.getBoundingClientRect();
+			const topBar =
+				document.querySelector(".app-topbar")?.getBoundingClientRect()
+					.bottom ?? 0;
+			const bottomNav = document
+				.querySelector(".app-nav")
+				?.getBoundingClientRect();
+			const bottom =
+				bottomNav && bottomNav.top > window.innerHeight / 2
+					? bottomNav.top
+					: window.innerHeight;
+			if (box.top >= Math.max(topBar, 0) && box.bottom <= bottom) return;
+			const reduceMotion = window.matchMedia(
+				"(prefers-reduced-motion: reduce)",
+			).matches;
+			details.scrollIntoView({
+				behavior: reduceMotion ? "auto" : "smooth",
+				block: "start",
+			});
+		});
 	}
 
 	const layout = getMapLayout(entries.length, narrow ? 3 : 6, position);
@@ -196,7 +210,7 @@ function CourseMap({ levels, progress, avatar, onOpen }: CourseMapProps) {
 				})}
 			</ul>
 
-			<div ref={detailsRef}>
+			<div ref={detailsRef} className="course-map__details">
 				{selected && (
 					<LessonDetails
 						entry={selected}

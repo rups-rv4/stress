@@ -80,7 +80,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 
 	if (!profile) {
 		return (
-			<section className="edit-profile">
+			<main className="edit-profile">
 				{loadError ? (
 					<p className="auth-error" role="alert">
 						Profila ni bilo mogoče naložiti. Poskusi znova.
@@ -88,7 +88,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 				) : (
 					<p role="status">Nalaganje profila…</p>
 				)}
-			</section>
+			</main>
 		);
 	}
 
@@ -116,7 +116,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 	);
 
 	return (
-		<section className="edit-profile">
+		<main className="edit-profile">
 			<h1>Uredi profil</h1>
 			<p className="edit-profile__description">
 				Spremeni svoje podatke in profilno sliko.
@@ -302,7 +302,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 					</div>
 				</div>
 			)}
-		</section>
+		</main>
 	);
 }
 
