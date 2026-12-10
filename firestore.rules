@@ -148,11 +148,17 @@ service cloud.firestore {
       return item == freeItem || item in data.get('ownedItems', []);
     }
 
+    // Koda razreda: enaka abeceda kot v src/game/class.ts (brez I, O, 0, 1).
+    function isClassCode(value) {
+      return value is string
+        && value.matches('[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}');
+    }
+
     function validUser(data) {
       return data.keys().hasOnly(['firstName', 'lastName', 'displayName', 'avatar', 'createdAt',
           'shells', 'ownedItems', 'activeTheme', 'activeFrame', 'activeOutfit',
           'learningLevel', 'dailyGoal', 'onboarding', 'colorMode', 'hideMascot',
-          'dailyActivity', 'streak', 'activityWeek', 'xp'])
+          'dailyActivity', 'streak', 'activityWeek', 'xp', 'classCode'])
         && isText(data.get('firstName', ''))
         && isText(data.get('lastName', ''))
         && isText(data.get('displayName', ''))
@@ -166,6 +172,7 @@ service cloud.firestore {
         && canUse(data, 'activeOutfit', 'no-outfit')
         && (!('colorMode' in data) || data.colorMode in ['light', 'dark', 'system'])
         && (!('hideMascot' in data) || data.hideMascot is bool)
+        && (!('classCode' in data) || isClassCode(data.classCode))
         && validLearning(data)
         && validDaily(data);
     }
@@ -214,6 +221,62 @@ service cloud.firestore {
         : newItems == oldItems.concat([bought])
           && !(bought in oldItems)
           && newShells == oldShells - prices()[bought];
+    }
+
+    // Razred se ustvari s kodo kot ID-jem. Uporabnik se pridruži s članstvom,
+    // na lestvici pa so samo uporabniško ime, avatar in XP tega tedna.
+    match /classes/{classId} {
+      function isMember() {
+        return request.auth != null
+          && exists(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid));
+      }
+
+      allow get: if request.auth != null && isClassCode(classId);
+      allow create: if request.auth != null
+        && isClassCode(classId)
+        && request.resource.data.keys().hasOnly(['name', 'createdBy', 'createdAt'])
+        && isText(request.resource.data.name)
+        && request.resource.data.name.size() > 0
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+
+      match /members/{userId} {
+        function validMember(data) {
+          return data.keys().hasOnly(['displayName', 'avatar', 'xpWeek', 'weekStart', 'joinedAt', 'updatedAt'])
+            && isText(data.displayName) && data.displayName.size() > 0
+            && isAvatar(data.avatar)
+            && isCount(data.xpWeek)
+            && isDateKey(data.weekStart)
+            && data.joinedAt is timestamp
+            && data.updatedAt is timestamp;
+        }
+
+        // XP se v istem tednu lahko samo poveča za nagrado ene igre.
+        function keepsWeek(before, after) {
+          return after.weekStart == before.weekStart
+            ? after.xpWeek >= before.xpWeek
+              && after.xpWeek - before.xpWeek <= maxGameXp()
+            : after.xpWeek <= maxGameXp();
+        }
+
+        // Vsak lahko prebere svoj članski zapis (tudi pred vstopom v razred),
+        // celotno lestvico pa samo člani razreda.
+        allow read: if isMember() || request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && validMember(request.resource.data)
+          && request.resource.data.xpWeek == 0
+          && request.resource.data.joinedAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.get('classCode', '') == classId;
+        allow update: if request.auth != null
+          && request.auth.uid == userId
+          && validMember(request.resource.data)
+          && keepsWeek(resource.data, request.resource.data)
+          && request.resource.data.joinedAt == resource.data.joinedAt;
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
     }
 
     match /users/{userId} {

@@ -3,7 +3,13 @@ import { NavLink, useLocation, useNavigate } from "react-router";
 import { getAvatar } from "../../data/avatars";
 import { useProgress } from "../../hooks/useProgress";
 import LevelBadge from "../xp/LevelBadge";
-import { BookIcon, RouteIcon, StarIcon, type IconProps } from "../icons";
+import {
+	BookIcon,
+	RouteIcon,
+	StarIcon,
+	TrophyIcon,
+	type IconProps,
+} from "../icons";
 import "./Navbar.css";
 
 const LINKS: {
@@ -13,6 +19,7 @@ const LINKS: {
 }[] = [
 	{ to: "/", label: "Učna pot", Icon: RouteIcon },
 	{ to: "/matura", label: "Matura", Icon: BookIcon },
+	{ to: "/razred", label: "Razred", Icon: TrophyIcon },
 	{ to: "/nagrade", label: "Nagrade", Icon: StarIcon },
 ];
 

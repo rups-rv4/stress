@@ -25,6 +25,7 @@ import { getGameXp, getLevel } from "../game/xp";
 import { isDailyGoal } from "../data/learning";
 import type { GameResult, GameResults } from "../models/game";
 import type { LessonProgress } from "../models/user";
+import { recordClassXp } from "./class";
 import { parseDailyProgress, parseXp } from "./learning";
 import { parseGameResult, parseLessonProgress } from "./progressValidation";
 
@@ -145,6 +146,17 @@ export async function saveFinishedGame(
 					previousBest,
 					attemptResult,
 				);
+				const shellsGained = getGameShells(attemptResult, previousBest);
+				const xpGained = getGameXp(attemptResult, previousBest);
+				// Vse transakcijske bralne operacije morajo biti pred pisanjem.
+				await recordClassXp(
+					transaction,
+					db,
+					userId,
+					userSnapshot.data() ?? {},
+					xpGained,
+					now,
+				);
 				const games: GameResults = {
 					...previous?.games,
 					[attemptResult.gameType]: bestResult,
@@ -162,8 +174,6 @@ export async function saveFinishedGame(
 				) {
 					transaction.set(reference, data);
 				}
-				const shellsGained = getGameShells(attemptResult, previousBest);
-				const xpGained = getGameXp(attemptResult, previousBest);
 				const reward = getRewardUpdate(
 					userSnapshot.data() ?? {},
 					shellsGained,
