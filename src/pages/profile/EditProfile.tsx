@@ -1,9 +1,10 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router";
 import type { User as AuthUser } from "firebase/auth";
 import { ensureUserProfile, updateUser } from "../../auth/auth";
 import { AVATARS, isAvatarUnlocked } from "../../data/avatars";
 import { getTotalStars, type UserProfile } from "../../models/user";
+import { useModalFocus } from "../../hooks/useModalFocus";
 import { useProgress } from "../../hooks/useProgress";
 import "./EditProfile.css";
 
@@ -20,14 +21,8 @@ function EditProfile({ user }: { user: AuthUser }) {
 	const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
 	const [dialogOpen, setDialogOpen] = useState(false);
 
-	useEffect(() => {
-		if (!dialogOpen) return;
-		function handleKeyDown(event: KeyboardEvent) {
-			if (event.key === "Escape") setDialogOpen(false);
-		}
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [dialogOpen]);
+	const dialogRef = useRef<HTMLDivElement>(null);
+	useModalFocus(dialogRef, dialogOpen, () => setDialogOpen(false));
 
 	useEffect(() => {
 		let active = true;
@@ -53,6 +48,9 @@ function EditProfile({ user }: { user: AuthUser }) {
 			lastName: String(data.get("lastName") ?? "").trim(),
 			displayName: String(data.get("displayName") ?? "").trim(),
 			avatar: String(data.get("avatar") ?? ""),
+			hideMascot: data.get("hideMascot") === "on",
+			// Videz se ureja na profilu, ne v tem obrazcu
+			colorMode: profile?.colorMode ?? "system",
 		};
 		if (
 			!newProfile.firstName ||
@@ -82,7 +80,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 
 	if (!profile) {
 		return (
-			<section className="edit-profile">
+			<main className="edit-profile">
 				{loadError ? (
 					<p className="auth-error" role="alert">
 						Profila ni bilo mogoče naložiti. Poskusi znova.
@@ -90,7 +88,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 				) : (
 					<p role="status">Nalaganje profila…</p>
 				)}
-			</section>
+			</main>
 		);
 	}
 
@@ -118,7 +116,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 	);
 
 	return (
-		<section className="edit-profile">
+		<main className="edit-profile">
 			<h1>Uredi profil</h1>
 			<p className="edit-profile__description">
 				Spremeni svoje podatke in profilno sliko.
@@ -204,6 +202,22 @@ function EditProfile({ user }: { user: AuthUser }) {
 						)}
 					</fieldset>
 
+					<fieldset className="edit-profile__settings">
+						<legend>Nastavitve</legend>
+						<label className="edit-profile__toggle">
+							<input
+								type="checkbox"
+								name="hideMascot"
+								defaultChecked={profile.hideMascot}
+							/>
+							Skrij maskoto Tobi
+						</label>
+						<p className="edit-profile__hint">
+							Sporočila o napredku bodo prikazana kot navadno
+							obvestilo, brez risbe maskote.
+						</p>
+					</fieldset>
+
 					<p className="edit-profile__email">
 						e-pošta: {user.email} (je ni mogoče spremeniti)
 					</p>
@@ -237,6 +251,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 			{dialogOpen && (
 				<div className="avatar-dialog__backdrop">
 					<div
+						ref={dialogRef}
 						className="avatar-dialog"
 						role="dialog"
 						aria-modal="true"
@@ -280,14 +295,14 @@ function EditProfile({ user }: { user: AuthUser }) {
 							type="button"
 							className="avatar-dialog__close"
 							onClick={() => setDialogOpen(false)}
-							autoFocus
+							data-autofocus
 						>
 							Zapri
 						</button>
 					</div>
 				</div>
 			)}
-		</section>
+		</main>
 	);
 }
 

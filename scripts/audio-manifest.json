@@ -1,6 +1,30 @@
 {
+	"accommodation": {
+		"text": "accommodation",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"ambulance": {
+		"text": "ambulance",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"announcement": {
+		"text": "announcement",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"apple": {
 		"text": "apple",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"application": {
+		"text": "application",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -19,6 +43,12 @@
 	},
 	"bacon": {
 		"text": "bacon",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"bacteria": {
+		"text": "bacteria",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -43,6 +73,12 @@
 	},
 	"bat": {
 		"text": "bat",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"battery": {
+		"text": "battery",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -89,6 +125,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"border": {
+		"text": "border",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"bread": {
 		"text": "bread",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -97,6 +139,12 @@
 	},
 	"breakfast": {
 		"text": "breakfast",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"broadcast": {
+		"text": "broadcast",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -131,6 +179,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"channel": {
+		"text": "channel",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"cheese": {
 		"text": "cheese",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -139,6 +193,18 @@
 	},
 	"christmas-tree": {
 		"text": "Christmas tree",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"contract": {
+		"text": "contract",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"cruise": {
+		"text": "cruise",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -155,8 +221,26 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"deadline": {
+		"text": "deadline",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"deer": {
 		"text": "deer",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"departure": {
+		"text": "departure",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"destination": {
+		"text": "destination",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -167,8 +251,20 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"documentary": {
+		"text": "documentary",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"dress": {
 		"text": "dress",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"drought": {
+		"text": "drought",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -181,6 +277,18 @@
 	},
 	"ears": {
 		"text": "ears",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"earthquake": {
+		"text": "earthquake",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"editor": {
+		"text": "editor",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -203,6 +311,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"explore": {
+		"text": "explore",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"eyes": {
 		"text": "eyes",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -215,14 +329,32 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"fever": {
+		"text": "fever",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"finger": {
 		"text": "finger",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"firefighter": {
+		"text": "firefighter",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"five": {
 		"text": "five",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"flood": {
+		"text": "flood",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -235,6 +367,12 @@
 	},
 	"four": {
 		"text": "four",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"fuel": {
+		"text": "fuel",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -305,6 +443,30 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"grammar/environment/environment-1": {
+		"text": "If you heat ice, it melts.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/environment/environment-2": {
+		"text": "If we don't act now, more species will disappear.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/environment/environment-3": {
+		"text": "If I were the mayor, I would close the centre to cars.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/environment/environment-4": {
+		"text": "If everyone used solar power, we would need less fuel.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"grammar/food/food-1": {
 		"text": "I like apples.",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -353,6 +515,222 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"grammar/health/health-1": {
+		"text": "She has a fever and a cough. She must be ill.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/health/health-2": {
+		"text": "He has just run ten kilometres. He can't be very ill.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/health/health-3": {
+		"text": "I'm not sure, but this pill might help you.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/health/health-4": {
+		"text": "The ambulance is outside. Someone must need help.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-1": {
+		"text": "If you heat ice, it melts.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-2": {
+		"text": "If it rains tomorrow, we will stay at home.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-3": {
+		"text": "If I were you, I would apply for the scholarship.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-4": {
+		"text": "If she had studied harder, she would have passed the exam last June.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-5": {
+		"text": "Unless you leave now, you will miss the bus.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-6": {
+		"text": "If I had more free time, I would learn a new language.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-7": {
+		"text": "If I had taken the job in London, I would live there now.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-conditionals/conditionals-8": {
+		"text": "We would have gone to the beach if the weather had been better.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-1": {
+		"text": "English is spoken in many countries.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-2": {
+		"text": "The Eiffel Tower was built in 1889.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-3": {
+		"text": "The results of the competition will be announced next week.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-4": {
+		"text": "A new bridge is being built over the river at the moment.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-5": {
+		"text": "The thief hasn't been caught yet.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-6": {
+		"text": "The application must be sent by Friday.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-7": {
+		"text": "I was given a new phone for my birthday.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-passive/passive-8": {
+		"text": "We had our house painted last summer.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-1": {
+		"text": "Eva said that she was tired that day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-2": {
+		"text": "They said that they would help us the next day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-3": {
+		"text": "Ana said that she had lost her keys the day before.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-4": {
+		"text": "He asked me where I lived.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-5": {
+		"text": "The teacher told us not to be late.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-6": {
+		"text": "She told me that she was moving to Berlin.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-7": {
+		"text": "He asked whether I liked jazz.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-reported-speech/reported-8": {
+		"text": "Luka said that he was leaving the next day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-1": {
+		"text": "I have lived in Ljubljana since 2019.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-2": {
+		"text": "We saw that film last Saturday.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-3": {
+		"text": "When we arrived at the station, the train had already left.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-4": {
+		"text": "I was studying for the exam when my phone rang.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-5": {
+		"text": "Have you ever been to London?",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-6": {
+		"text": "According to the timetable, the train leaves at 7.45 tomorrow morning.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-7": {
+		"text": "She had been studying English for six years before she moved to London.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/matura-tenses/tenses-8": {
+		"text": "By the time you get home, I will have cooked dinner.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"grammar/meal-times/meal-times-1": {
 		"text": "What do you have for breakfast?",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -373,6 +751,30 @@
 	},
 	"grammar/meal-times/meal-times-4": {
 		"text": "It's seven o'clock.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/media/media-1": {
+		"text": "The editor said that she was busy that day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/media/media-2": {
+		"text": "He asked me where I worked.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/media/media-3": {
+		"text": "She asked me if I liked podcasts.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/media/media-4": {
+		"text": "Last month Tom promised that he would finish the script by the following Friday.",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -521,6 +923,54 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"grammar/technology/technology-1": {
+		"text": "This software is used by millions of people every day.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/technology/technology-2": {
+		"text": "The first email was sent in 1971.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/technology/technology-3": {
+		"text": "The password must be changed every six months.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/technology/technology-4": {
+		"text": "Robots will be used in many factories in the future.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/travel/travel-1": {
+		"text": "If we had left earlier, we wouldn't have missed the flight.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/travel/travel-2": {
+		"text": "If I had known about the delay, I would have stayed at home.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/travel/travel-3": {
+		"text": "They would have explored the island if they had had more time.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/travel/travel-4": {
+		"text": "What would you have done if you had lost your passport?",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"grammar/wild-animals/wild-animals-1": {
 		"text": "Has it got a tail?",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -541,6 +991,30 @@
 	},
 	"grammar/wild-animals/wild-animals-4": {
 		"text": "Has it got legs? Yes, it has.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/work-and-careers/work-and-careers-1": {
+		"text": "A mechanic is a person who repairs cars.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/work-and-careers/work-and-careers-2": {
+		"text": "This is the office where my sister works.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/work-and-careers/work-and-careers-3": {
+		"text": "I met a woman whose son is a firefighter.",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"grammar/work-and-careers/work-and-careers-4": {
+		"text": "The contract which I signed is for one year.",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -581,6 +1055,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"headline": {
+		"text": "headline",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"history": {
 		"text": "History",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -599,8 +1079,50 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"hurricane": {
+		"text": "hurricane",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"income": {
+		"text": "income",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"innovation": {
+		"text": "innovation",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"jacket": {
 		"text": "jacket",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"judge": {
+		"text": "judge",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"keyboard": {
+		"text": "keyboard",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"landing": {
+		"text": "landing",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"landscape": {
+		"text": "landscape",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -625,6 +1147,12 @@
 	},
 	"maths": {
 		"text": "Maths",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"mechanic": {
+		"text": "mechanic",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -665,6 +1193,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"nutrition": {
+		"text": "nutrition",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"one": {
 		"text": "one",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -673,6 +1207,12 @@
 	},
 	"orange": {
 		"text": "orange",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"password": {
+		"text": "password",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -695,6 +1235,18 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"pill": {
+		"text": "pill",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"podcast": {
+		"text": "podcast",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"present": {
 		"text": "present",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -713,6 +1265,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"qualification": {
+		"text": "qualification",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"rabbit": {
 		"text": "rabbit",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -721,6 +1279,12 @@
 	},
 	"red": {
 		"text": "red",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"robot": {
+		"text": "robot",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -749,6 +1313,12 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"satellite": {
+		"text": "satellite",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"science": {
 		"text": "Science",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -757,6 +1327,12 @@
 	},
 	"scissors": {
 		"text": "scissors",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"script": {
+		"text": "script",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -803,6 +1379,24 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"software": {
+		"text": "software",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"solar": {
+		"text": "solar",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"species": {
+		"text": "species",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"swan": {
 		"text": "swan",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
@@ -833,8 +1427,20 @@
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
 	},
+	"therapy": {
+		"text": "therapy",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
 	"three": {
 		"text": "three",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"treatment": {
+		"text": "treatment",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"
@@ -847,6 +1453,24 @@
 	},
 	"two": {
 		"text": "two",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"vaccine": {
+		"text": "vaccine",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"virtual": {
+		"text": "virtual",
+		"voiceId": "XrExE9yKIg1WjnnlVkGX",
+		"modelId": "eleven_v4",
+		"outputFormat": "mp3_44100_128"
+	},
+	"waste": {
+		"text": "waste",
 		"voiceId": "XrExE9yKIg1WjnnlVkGX",
 		"modelId": "eleven_v4",
 		"outputFormat": "mp3_44100_128"

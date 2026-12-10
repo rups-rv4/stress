@@ -1,0 +1,57 @@
+.matura__topics {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.matura__icon {
+	background: var(--sea-soft);
+}
+
+.matura__count {
+	color: var(--muted);
+	font-weight: 700;
+}
+
+.matura__back {
+	margin: 0 0 12px;
+}
+
+.matura__start {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 14px;
+}
+
+.matura__start-button {
+	padding: 12px 28px;
+	border: 2px solid var(--sea);
+	border-radius: 999px;
+	background: var(--sea);
+	color: var(--on-sea);
+	font-size: 18px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.matura__start-button:hover {
+	filter: brightness(1.08);
+}
+
+.matura__lessons {
+	margin: 0;
+	color: var(--muted);
+}
+
+.lesson__matura {
+	margin: 12px 0 0;
+	color: var(--muted);
+}
+
+@media (max-width: 640px) {
+	.matura__topics {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -15,8 +15,18 @@ import { lessonsById } from "../data/lessons";
 import { getLessonGrade } from "../game/progression";
 import { getBestGameResult } from "../game/scoring";
 import { getGameShells } from "../game/rewards";
+import {
+	DEFAULT_DAILY_GOAL,
+	recordActivity,
+	recordWeek,
+	toDateKey,
+} from "../game/streak";
+import { getGameXp, getLevel } from "../game/xp";
+import { isDailyGoal } from "../data/learning";
 import type { GameResult, GameResults } from "../models/game";
 import type { LessonProgress } from "../models/user";
+import { recordClassXp } from "./class";
+import { parseDailyProgress, parseXp } from "./learning";
 import { parseGameResult, parseLessonProgress } from "./progressValidation";
 
 export interface SaveGameResult {
@@ -26,6 +36,55 @@ export interface SaveGameResult {
 	lessonCompleted: boolean;
 	newlyCompleted: boolean;
 	shellsGained: number;
+	dailyGoalReached?: boolean; // manjka v potrdilih, shranjenih pred dnevnim ciljem
+	streak?: number;
+	// manjkajo v potrdilih, shranjenih pred XP sistemom
+	xpGained?: number;
+	level?: number;
+	levelUp?: boolean;
+}
+
+export interface RewardUpdate {
+	data: DocumentData; // spremembe dokumenta users/{uid}
+	dailyGoalReached: boolean;
+	streak: number;
+	level: number;
+	levelUp: boolean;
+}
+
+// Po vsaki igri: nagrade, dnevni cilj, niz in zgodovina tedna
+export function getRewardUpdate(
+	userData: DocumentData,
+	shellsGained: number,
+	xpGained: number,
+	now: Date,
+): RewardUpdate {
+	const oldXp = parseXp(userData);
+	const level = getLevel(oldXp + xpGained);
+	const { dailyActivity, streak, activityWeek } =
+		parseDailyProgress(userData);
+	const today = toDateKey(now);
+	const daily = recordActivity(
+		dailyActivity,
+		streak,
+		isDailyGoal(userData.dailyGoal)
+			? userData.dailyGoal
+			: DEFAULT_DAILY_GOAL,
+		today,
+	);
+	return {
+		data: {
+			shells: (userData.shells ?? 0) + shellsGained,
+			xp: oldXp + xpGained,
+			dailyActivity: daily.dailyActivity,
+			activityWeek: recordWeek(activityWeek, dailyActivity, today),
+			...(daily.streak && { streak: daily.streak }),
+		},
+		dailyGoalReached: daily.goalReached,
+		streak: daily.streak?.count ?? 0,
+		level,
+		levelUp: level > getLevel(oldXp),
+	};
 }
 
 export async function loadLessonProgress(
@@ -49,6 +108,7 @@ export async function saveFinishedGame(
 	lessonId: string,
 	result: GameResult,
 	attemptId: string,
+	now: Date = new Date(),
 ): Promise<SaveGameResult> {
 	if (!lessonsById.has(lessonId)) throw new Error("Unknown lesson.");
 	if (!attemptId || attemptId.includes("/"))
@@ -86,6 +146,17 @@ export async function saveFinishedGame(
 					previousBest,
 					attemptResult,
 				);
+				const shellsGained = getGameShells(attemptResult, previousBest);
+				const xpGained = getGameXp(attemptResult, previousBest);
+				// Vse transakcijske bralne operacije morajo biti pred pisanjem.
+				await recordClassXp(
+					transaction,
+					db,
+					userId,
+					userSnapshot.data() ?? {},
+					xpGained,
+					now,
+				);
 				const games: GameResults = {
 					...previous?.games,
 					[attemptResult.gameType]: bestResult,
@@ -103,7 +174,12 @@ export async function saveFinishedGame(
 				) {
 					transaction.set(reference, data);
 				}
-				const shellsGained = getGameShells(attemptResult, previousBest);
+				const reward = getRewardUpdate(
+					userSnapshot.data() ?? {},
+					shellsGained,
+					xpGained,
+					now,
+				);
 				const savedResult: SaveGameResult = {
 					attemptResult,
 					bestResult,
@@ -111,15 +187,13 @@ export async function saveFinishedGame(
 					lessonCompleted: grade.isComplete,
 					newlyCompleted: grade.newlyCompleted,
 					shellsGained,
+					dailyGoalReached: reward.dailyGoalReached,
+					streak: reward.streak,
+					xpGained,
+					level: reward.level,
+					levelUp: reward.levelUp,
 				};
-				transaction.set(
-					userReference,
-					{
-						shells:
-							(userSnapshot.data()?.shells ?? 0) + shellsGained,
-					},
-					{ merge: true },
-				);
+				transaction.set(userReference, reward.data, { merge: true });
 				transaction.set(receiptReference, {
 					lessonId,
 					result: savedResult,

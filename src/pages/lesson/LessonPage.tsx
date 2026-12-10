@@ -1,12 +1,17 @@
 import type { CSSProperties } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import GrammarHintCard from "../../components/grammar/GrammarHintCard";
+import TimedQuizCard from "../../components/lesson/TimedQuizCard";
 import { wordsById } from "../../data";
 import { openmoji } from "../../data/images";
+import { getMaturaTopicsForLesson } from "../../data/matura";
+import { getTimedChallengeStars } from "../../game/progression";
 import { getGameStars } from "../../game/scoring";
+import { getLessonGames } from "../../game/achievements";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { GameType } from "../../models/game";
 import type { Lesson } from "../../models/lesson";
-import type { LessonProgress } from "../../models/user";
+import { isLessonCompleted, type LessonProgress } from "../../models/user";
 import type { Word } from "../../models/word";
 import "./LessonPage.css";
 
@@ -14,6 +19,7 @@ interface LessonPageProps {
 	lesson: Lesson;
 	number: number; // zaporedna številka lekcije na poti
 	progress?: LessonProgress;
+	record?: number; // rekord izziva na čas
 }
 
 // Štiri igre, ki so enake za vse lekcije
@@ -52,13 +58,27 @@ const GAMES: {
 		icon: openmoji("1F0CF"),
 		color: "var(--sun-soft)",
 	},
+	{
+		id: "sentences",
+		title: "Sestavi poved",
+		description: "Razvrsti besede v pravilno poved",
+		icon: openmoji("1F9E9"),
+		color: "var(--leaf-soft)",
+	},
+	{
+		id: "definitions",
+		title: "Definicije",
+		description: "Preberi angleško razlago in izberi besedo",
+		icon: openmoji("1F4D6"),
+		color: "var(--sea-soft)",
+	},
 ];
 
 // Največ kartic besed v eni vrsti
 const MAX_COLUMNS = 5;
 
 // Prva stran lekcije: besede, pravila in izbira igre
-function LessonPage({ lesson, number, progress }: LessonPageProps) {
+function LessonPage({ lesson, number, progress, record }: LessonPageProps) {
 	const navigate = useNavigate();
 
 	// Besede poiščemo po id-ju, neznane id-je izpustimo
@@ -67,6 +87,10 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 		.filter((word): word is Word => word !== undefined);
 
 	const { play, playingWordId, error } = useWordAudio();
+	const maturaTopics = getMaturaTopicsForLesson(lesson.id);
+	// Sestavi poved in Definicije sta na voljo samo, če imajo besede podatke zanju
+	const available = getLessonGames(lesson);
+	const games = GAMES.filter((game) => available.includes(game.id));
 
 	// Čim manj vrst, kartice pa enakomerno razdelimo (8 → 4 + 4, 10 → 5 + 5)
 	const rows = Math.ceil(words.length / MAX_COLUMNS);
@@ -132,40 +156,26 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 
 			{/* Nekatere lekcije nimajo pravil */}
 			{lesson.content.grammarHints.map((hint) => (
-				<section key={hint.id} className="lesson__rule">
-					<img
-						src={openmoji("1F4A1")}
-						alt=""
-						width={48}
-						height={48}
-					/>
-					<div>
-						<h2 className="lesson__rule-title">
-							Pravilo lekcije: {hint.titleSl}
-						</h2>
-						<p className="lesson__rule-text">
-							{hint.explanationSl}
-						</p>
-						{hint.rows && (
-							<table className="lesson__rule-table">
-								<tbody>
-									{hint.rows.map((row) => (
-										<tr key={row.pattern}>
-											<td>{row.label}</td>
-											<td>
-												<b>{row.pattern}</b>
-											</td>
-											<td className="lesson__rule-example">
-												{row.example}
-											</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
-						)}
-					</div>
-				</section>
+				<GrammarHintCard
+					key={hint.id}
+					hint={hint}
+					label="Pravilo lekcije"
+				/>
 			))}
+
+			{maturaTopics.length > 0 && (
+				<p className="lesson__matura">
+					Več vaj za maturo:{" "}
+					{maturaTopics.map((topic, i) => (
+						<span key={topic.id}>
+							{i > 0 && ", "}
+							<Link to={`/matura/${topic.id}`}>
+								{topic.titleSl}
+							</Link>
+						</span>
+					))}
+				</p>
+			)}
 
 			<div className="lesson__section-title">
 				<h2>Vaje</h2>
@@ -173,7 +183,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 			</div>
 
 			<section className="lesson__games">
-				{GAMES.map((game) => {
+				{games.map((game) => {
 					const result = progress?.games?.[game.id];
 					const stars =
 						game.id === "memory"
@@ -238,6 +248,13 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 					);
 				})}
 			</section>
+
+			<TimedQuizCard
+				lessonId={lesson.id}
+				unlocked={isLessonCompleted(progress)}
+				record={record}
+				stars={getTimedChallengeStars(record)}
+			/>
 		</main>
 	);
 }

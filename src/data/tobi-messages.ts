@@ -3,7 +3,7 @@ import type { Lesson } from "../models/lesson";
 import type { Word } from "../models/word";
 
 interface RoadmapMessageData {
-	name?: string; // ime otroka, ko je profil naložen
+	name?: string; // ime uporabnika, ko je profil naložen
 	lesson?: Lesson; // naslednja lekcija
 	word?: Word; // naključna beseda iz naslednje lekcije
 }
@@ -14,43 +14,42 @@ interface RoadmapMessage {
 	text: (data: RoadmapMessageData) => string | null;
 }
 
-// Novo sporočilo = nov vnos v seznamu, z razpoloženjem, ki se ujema z besedilom
+// Novo sporočilo = nov vnos v seznamu, z razpoloženjem, ki se ujema z besedilom.
 const ROADMAP_MESSAGES: RoadmapMessage[] = [
-	{ mood: "encourage", text: () => "Hi! Let's learn!" },
-	{ mood: "encourage", text: () => "Ready for new words?" },
+	{ mood: "encourage", text: () => "Nadaljuj z naslednjo lekcijo." },
+	{ mood: "encourage", text: () => "Naslednja lekcija je pripravljena." },
 	{
 		mood: "happy",
 		text: ({ name }) =>
-			name ? `Hi, ${name}! Veselim se učenja s tabo!` : null,
+			name ? `${name}, nadaljuj z naslednjo lekcijo.` : null,
 	},
 	{
 		mood: "encourage",
 		text: ({ name, lesson }) =>
 			name && lesson
-				? `Hi, ${name}! Naslednja postaja: ${lesson.title}. Greva?`
+				? `${name}, naslednja lekcija: ${lesson.title}.`
 				: null,
 	},
 	{
 		mood: "encourage",
 		text: ({ lesson }) =>
-			lesson ? `Naslednja postaja: ${lesson.title}. Greva?` : null,
+			lesson ? `Naslednja lekcija: ${lesson.title}.` : null,
 	},
 	{
 		mood: "think",
 		text: ({ word }) =>
 			word
-				? `Hm ... kako se po angleško reče »${word.sl}«? Greva pogledat!`
+				? `Kako se »${word.sl}« reče v angleščini? Preveri v lekciji.`
 				: null,
 	},
 ];
 
 // Ko so vse lekcije končane
 const ALL_DONE_MESSAGES: RoadmapMessage[] = [
-	{ mood: "cheer", text: () => "Wow! Vse lekcije so končane!" },
+	{ mood: "cheer", text: () => "Vse lekcije so končane." },
 	{
 		mood: "cheer",
-		text: ({ name }) =>
-			name ? `Bravo, ${name}! Vse lekcije so končane!` : null,
+		text: ({ name }) => (name ? `${name}, vse lekcije so končane.` : null),
 	},
 ];
 
@@ -72,12 +71,12 @@ export function pickRoadmapMessage(
 
 export type GameEvent = "start" | "correct" | "streak" | "wrong";
 
-// Sporočila med igro. Tobi nikoli ne kritizira, ob napaki samo spodbuja.
+// Sporočila med igro. Tobi nikoli ne kritizira, ob napaki samo usmeri naprej.
 const GAME_MESSAGES: Record<GameEvent, string[]> = {
-	start: ["Let's go!", "Ti to zmoreš!"],
-	correct: ["Yes!", "Pravilno!", "Well done!"],
-	streak: ["Great! Odlično ti gre!", "Super! Kar tako naprej!"],
-	wrong: ["Skoraj! Poskusi še enkrat.", "Almost! Še en poskus."],
+	start: ["Let's start.", "First task is ready."],
+	correct: ["Correct.", "That's right.", "Pravilno."],
+	streak: ["Correct again.", "Nadaljuj v istem ritmu."],
+	wrong: ["Not correct. Try again.", "Ni pravilno. Poskusi znova."],
 };
 
 // Naključno sporočilo, ki ni enako prejšnjemu

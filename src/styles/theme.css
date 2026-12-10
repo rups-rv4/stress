@@ -1,39 +1,209 @@
-/* Pisava Atkinson Hyperlegible */
-@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap");
+/* ==========================================================================
+   Stress — design system
+   ==========================================================================
+   Izhodišče za videz: STR-48 (motivacija: avtonomija, kompetentnost,
+   povezanost) in wireframe design crit. Zato mirna paleta, berljiva
+   tipografija, jasna stanja in uporabnikova izbira videza.
 
-/* Barve shranjene kot spremenljivke.
-   Uporabljajo jih vse strani. */
+   Tokeni so razdeljeni na:
+   - barve (površine, besedilo, poudarki, stanja),
+   - tipografijo (Inter za vmesnik, Lora za bralno vsebino),
+   - oblike, sence in odmike.
+
+   Svetli način je privzet. Temni način se vklopi z data-mode="dark" na <html>;
+   izbiro uporabnika shrani profil (glej src/theme/colorMode.ts).
+   Barvne teme iz trgovine so v styles/themes.css.
+   ========================================================================== */
+
+/* Pisavi sta lokalni, da izris ne visi od zunanjih zahtev. */
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../assets/fonts/inter-400.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../assets/fonts/inter-500.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../assets/fonts/inter-600.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../assets/fonts/inter-700.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Lora";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../assets/fonts/lora-400.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Lora";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../assets/fonts/lora-italic-400.ttf") format("truetype");
+}
+
 :root {
-	--bg: #e6f2f7;
+	color-scheme: light;
+
+	/* Površine in besedilo */
+	--bg: #f5f2ea; /* topla, mirna podlaga */
 	--paper: #ffffff;
-	--ink: #173042;
-	--muted: #55707f;
-	--line: #c7dce6;
-	--sea: #1c82b0;
-	--sea-soft: #d4eaf4;
-	--sun: #ffc23c;
-	--sun-soft: #fff0c7;
-	--leaf: #2f9a45;
-	--leaf-soft: #dcf1df;
-	--berry: #c93a66;
-	--berry-soft: #fadde6;
-	--night: #24466b;
-	--night-soft: #7fa3c4;
+	--ink: #16293b; /* glavno besedilo */
+	--muted: #55636f; /* sekundarno besedilo */
+	--line: #d9d3c7; /* dekorativne obrobe in ločila */
+	--control-border: #7a7468; /* obrobe vnosnih polj (WCAG 1.4.11) */
+
+	/* Poudarki */
+	--sea: #0f766e; /* primarni poudarek */
+	--sea-soft: #e6f2ef;
+	--sun: #b45309; /* sekundarni poudarek in fokus */
+	--sun-soft: #faeeda;
+	--leaf: #166534; /* uspeh */
+	--leaf-soft: #e5f3e9;
+	--berry: #b42318; /* napaka */
+	--berry-soft: #fce9e7;
+	--night: #0f2740; /* temne površine, npr. hrbtna stran spominskih kartic */
+	--night-soft: #5b7894;
+
+	/* Besedilo na močnih poudarkih */
+	--on-sea: #ffffff;
+	--on-leaf: #ffffff;
+	--on-berry: #ffffff;
+	--on-night: #ffffff;
+
+	/* Sence, prekrivke in fokus */
+	--overlay: rgb(9 20 33 / 58%);
+	--shadow-color: 15 39 64;
+	--shadow-sm:
+		0 1px 2px rgb(var(--shadow-color) / 8%),
+		0 1px 3px rgb(var(--shadow-color) / 6%);
+	--shadow-md:
+		0 6px 16px rgb(var(--shadow-color) / 8%),
+		0 2px 4px rgb(var(--shadow-color) / 6%);
+	--focus-ring: var(--sun);
+
+	/* Tipografija */
+	--font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-reading: "Lora", Georgia, "Times New Roman", serif;
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.375rem;
+	--text-2xl: 1.75rem;
+	--text-3xl: 2.25rem;
+	--leading-body: 1.55;
+	--leading-tight: 1.2;
+
+	/* Oblike in odmiki */
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-xl: 20px;
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+}
+
+:root[data-mode="dark"] {
+	color-scheme: dark;
+
+	--bg: #0b1220;
+	--paper: #121c2b;
+	--ink: #e8eef5;
+	--muted: #a9b7c5;
+	--line: #2a3a4e;
+	--control-border: #64748b;
+
+	--sea: #5eead4;
+	--sea-soft: #123331;
+	--sun: #fbbf24;
+	--sun-soft: #392d12;
+	--leaf: #4ade80;
+	--leaf-soft: #12321f;
+	--berry: #f87171;
+	--berry-soft: #3b1619;
+	--night: #060d17;
+	--night-soft: #3a5169;
+
+	--on-sea: #042c27;
+	--on-leaf: #052e16;
+	--on-berry: #450a0a;
+	--on-night: #e8eef5;
+
+	--overlay: rgb(2 6 12 / 72%);
+	--shadow-color: 0 0 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
 }
 
 body {
 	margin: 0;
 	background: var(--bg);
 	color: var(--ink);
-	font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-	font-size: 18px;
+	font-family: var(--font-ui);
+	font-size: var(--text-base);
 	font-synthesis: none;
+	line-height: var(--leading-body);
 	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	line-height: var(--leading-tight);
+	letter-spacing: -0.015em;
 }
 
 button,
-input {
+input,
+select,
+textarea {
 	font-family: inherit;
+}
+
+button {
+	font-weight: 600;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+::selection {
+	background: var(--sea-soft);
+	color: var(--ink);
 }
 
 .app-layout {
@@ -43,6 +213,37 @@ input {
 	flex-direction: column;
 }
 
+.app-layout__main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
 .app-layout__content {
 	flex: 1;
+}
+
+/* Spodnja navigacija je na telefonu fiksna, zato pustimo prostor zanjo. */
+@media (max-width: 1199px) {
+	.app-layout__main {
+		padding-bottom: calc(64px + env(safe-area-inset-bottom));
+	}
+}
+
+@media (min-width: 1200px) {
+	.app-layout {
+		flex-direction: row;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
 }

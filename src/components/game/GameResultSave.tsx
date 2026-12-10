@@ -3,14 +3,19 @@ import { useNavigate } from "react-router";
 import { getGameStars } from "../../game/scoring";
 import { useGameResultSave } from "../../hooks/useGameResultSave";
 import type { GameResult as GameResultData } from "../../models/game";
+import type { GameMistake } from "../../models/mistake";
 import { useProgress } from "../../hooks/useProgress";
+import DailyGoalReached from "../daily/DailyGoalReached";
+import LevelUp from "../xp/LevelUp";
 import GameResult from "./GameResult";
+import MistakeReview from "./MistakeReview";
 
 interface GameResultSaveProps {
 	title: string;
 	className: string;
 	lessonId: string;
 	result: GameResultData;
+	mistakes?: GameMistake[]; // Spomin nima napačnih odgovorov
 	onReplay: () => void;
 }
 
@@ -19,6 +24,7 @@ function GameResultSave({
 	className,
 	lessonId,
 	result,
+	mistakes,
 	onReplay,
 }: GameResultSaveProps) {
 	const navigate = useNavigate();
@@ -38,6 +44,7 @@ function GameResultSave({
 				title={title}
 				stars={getGameStars(result)}
 				shellsGained={savedResult?.shellsGained}
+				xpGained={savedResult?.xpGained}
 				firstTryCorrect={result.firstTryCorrect}
 				total={result.totalItems}
 				turns={
@@ -48,6 +55,15 @@ function GameResultSave({
 				onReplay={onReplay}
 				onBack={() => navigate(`/lekcija/${lessonId}`)}
 			/>
+			{mistakes && (
+				<MistakeReview mistakes={mistakes} lessonId={lessonId} />
+			)}
+			{savedResult?.dailyGoalReached && (
+				<DailyGoalReached streak={savedResult.streak ?? 1} />
+			)}
+			{savedResult?.levelUp && savedResult.level && (
+				<LevelUp level={savedResult.level} />
+			)}
 			{status === "saving" && (
 				<p className="game-save-status" role="status">
 					Shranjevanje rezultata…

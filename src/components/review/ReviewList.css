@@ -1,0 +1,81 @@
+.review {
+	margin-top: 32px;
+	text-align: left;
+}
+
+.review__title {
+	margin: 0 0 12px;
+}
+
+.review__empty {
+	color: var(--muted);
+}
+
+.review__list {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.review__item {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px;
+	border-radius: 14px;
+	background: var(--paper);
+	box-shadow: 0 4px 0 var(--line);
+}
+
+.review__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.review__example {
+	color: var(--muted);
+	font-size: 15px;
+}
+
+.review__remove {
+	flex: none;
+	min-height: 44px;
+	padding: 6px 14px;
+	border: 2px solid var(--leaf);
+	border-radius: 999px;
+	background: var(--leaf-soft);
+	color: var(--ink);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.review__due {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+/* ---------- Kartica na začetni strani ---------- */
+.review-card__count {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 4px 0 14px;
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.review-card__start {
+	display: block;
+	box-sizing: border-box;
+	text-align: center;
+	text-decoration: none;
+}
+
+.review-card__empty {
+	margin: 4px 0 0;
+	color: var(--muted);
+}

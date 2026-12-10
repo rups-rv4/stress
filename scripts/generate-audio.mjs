@@ -22,20 +22,37 @@ const sourceImports = registerHooks({
 		return nextResolve(specifier, context);
 	},
 });
-let words, lessons;
+let words, lessons, maturaTopics;
 try {
 	({ words } = await import("../src/data/words.ts"));
 	({ lessons } = await import("../src/data/lessons/index.ts"));
+	({ maturaTopics } = await import("../src/data/matura.ts"));
 } finally {
 	sourceImports.deregister();
 }
 
+function grammarText(question) {
+	const sentence = question.sentence.replace("___", question.correctAnswer);
+	return sentence.split("→").at(-1).trim();
+}
+
+const grammarSets = [
+	...lessons.map((lesson) => ({
+		id: lesson.id,
+		questions: lesson.content.grammar,
+	})),
+	...maturaTopics.map((topic) => ({
+		id: topic.id,
+		questions: topic.practice,
+	})),
+];
+
 const recordings = [
 	...words.map((word) => ({ id: word.id, text: word.en })),
-	...lessons.flatMap((lesson) =>
-		lesson.content.grammar.map((question) => ({
-			id: getGrammarAudioId(lesson.id, question.id),
-			text: question.sentence.replace("___", question.correctAnswer),
+	...grammarSets.flatMap((set) =>
+		set.questions.map((question) => ({
+			id: getGrammarAudioId(set.id, question.id),
+			text: grammarText(question),
 		})),
 	),
 ];

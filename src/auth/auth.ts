@@ -14,18 +14,24 @@ import {
 } from "firebase/firestore";
 import { AVATARS, isAvatarUnlocked } from "../data/avatars";
 import { auth, db } from "../firebase";
+import { parseClassCode } from "../game/class";
 import {
 	getTotalStars,
+	type LoadedUserProfile,
 	type User as AppUser,
 	type UserProfile,
 } from "../models/user";
+import { loadChallengeRecords } from "../services/challenge";
+import { syncClassMemberProfile } from "../services/class";
+import { loadLearningState, setOnboardingStatus } from "../services/learning";
+import { DEFAULT_COLOR_MODE, isColorMode } from "../theme/colorMode";
 import { loadLessonProgress } from "../services/progress";
 import { loadShop } from "../services/shop";
 
 export async function ensureUserProfile(
 	user: User,
-	newProfile?: UserProfile,
-): Promise<UserProfile> {
+	newProfile?: Omit<UserProfile, "colorMode" | "hideMascot">,
+): Promise<LoadedUserProfile> {
 	const reference = doc(db, "users", user.uid);
 
 	return runTransaction(db, async (transaction) => {
@@ -38,17 +44,31 @@ export async function ensureUserProfile(
 				lastName: (data.lastName as string | undefined) ?? "",
 				displayName: (data.displayName as string | undefined) ?? "",
 				avatar: (data.avatar as string | undefined) ?? AVATARS[0].id,
+				hideMascot: data.hideMascot === true,
+				colorMode: isColorMode(data.colorMode)
+					? data.colorMode
+					: DEFAULT_COLOR_MODE,
+				classCode: parseClassCode(data.classCode),
 			};
 		}
 
-		const profile = newProfile ?? {
+		const profile: LoadedUserProfile = {
 			firstName: "",
 			lastName: "",
 			displayName: user.displayName || "",
 			avatar: AVATARS[0].id,
+			...newProfile,
+			hideMascot: false,
+			colorMode: DEFAULT_COLOR_MODE,
+			classCode: null,
 		};
 		transaction.set(reference, {
-			...profile,
+			firstName: profile.firstName,
+			lastName: profile.lastName,
+			displayName: profile.displayName,
+			avatar: profile.avatar,
+			hideMascot: profile.hideMascot,
+			colorMode: profile.colorMode,
 			createdAt: serverTimestamp(),
 		});
 		return profile;
@@ -59,18 +79,22 @@ export async function loadUser(user: User): Promise<AppUser> {
 	const profile = await ensureUserProfile(user);
 	const lessonProgress = await loadLessonProgress(db, user.uid);
 	const shop = await loadShop(user.uid);
+	const learning = await loadLearningState(user.uid);
+	const challengeRecords = await loadChallengeRecords(db, user.uid);
 
 	return {
 		...profile,
 		...shop,
+		...learning,
 		id: user.uid,
 		email: user.email ?? "",
 		lessonProgress,
+		challengeRecords,
 	};
 }
 
 export async function register(
-	profile: UserProfile,
+	profile: Omit<UserProfile, "colorMode" | "hideMascot">,
 	email: string,
 	password: string,
 ) {
@@ -81,6 +105,8 @@ export async function register(
 	);
 	await updateProfile(user, { displayName: profile.displayName });
 	await ensureUserProfile(user, profile);
+	// uvod se prikaže samo novim računom
+	await setOnboardingStatus(user.uid, "pending");
 }
 
 export async function updateUser(user: User, profile: UserProfile) {
@@ -99,6 +125,19 @@ export async function updateUser(user: User, profile: UserProfile) {
 	// uporabniško ime je shranjeno tudi v Firebase Auth
 	if (user.displayName !== profile.displayName) {
 		await updateProfile(user, { displayName: profile.displayName });
+	}
+	// Ime in avatar na lestvici razreda sta samo prikazna; ne blokirata shranjevanja.
+	if (current.classCode) {
+		try {
+			await syncClassMemberProfile(
+				db,
+				user.uid,
+				current.classCode,
+				profile,
+			);
+		} catch {
+			// Lestvica se osveži ob naslednji igri.
+		}
 	}
 }
 

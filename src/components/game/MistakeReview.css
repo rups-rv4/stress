@@ -1,0 +1,77 @@
+.mistakes {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 520px;
+	margin: 0 auto 32px;
+	padding: 20px;
+	border-radius: 20px;
+	background: var(--paper);
+	box-shadow: 0 4px 0 var(--line);
+}
+
+.mistakes--none {
+	max-width: 400px;
+	color: var(--leaf);
+	font-weight: 700;
+	text-align: center;
+}
+
+.mistakes--none p {
+	margin: 0;
+}
+
+.mistakes__title {
+	margin: 0 0 12px;
+	font-size: 22px;
+}
+
+.mistakes__list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mistake {
+	padding: 12px 14px;
+	border-left: 4px solid var(--berry);
+	border-radius: 10px;
+	background: var(--berry-soft);
+}
+
+.mistake p {
+	margin: 2px 0;
+	overflow-wrap: anywhere;
+}
+
+.mistake__prompt {
+	font-weight: 700;
+}
+
+.mistake__label {
+	color: var(--muted);
+}
+
+.mistake__given {
+	color: var(--berry);
+}
+
+.mistake__correct {
+	color: var(--leaf);
+}
+
+.mistake__example i {
+	color: var(--ink);
+}
+
+.mistakes__review {
+	margin-top: 16px;
+	text-align: center;
+}
+
+.mistakes__saved {
+	margin: 0;
+	color: var(--leaf);
+	font-weight: 700;
+}

@@ -1,6 +1,6 @@
 import type { GrammarHint, GrammarPractice } from "./grammar";
 
-export type LevelId = 1 | 2 | 3;
+export type LevelId = 1 | 2 | 3 | 4 | 5;
 
 export interface Level {
 	id: LevelId;

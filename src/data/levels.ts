@@ -19,4 +19,15 @@ export const levels: Level[] = [
 		descriptionSl:
 			"Spoznaj šolske predmete, obroke, živali in praznike. Postavljaj vprašanja ter govori o dnevih, mesecih in času.",
 	},
+	{
+		id: 4,
+		titleSl: "Jaz in svet",
+		descriptionSl:
+			"Govori o potovanjih, medijih in zdravju na ravni B1–B2.",
+	},
+	{
+		id: 5,
+		titleSl: "Družba in prihodnost",
+		descriptionSl: "Govori o tehnologiji, okolju in delu na ravni B1–B2.",
+	},
 ];

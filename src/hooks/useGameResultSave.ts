@@ -1,24 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { GameResult } from "../models/game";
-import type { SaveGameResult } from "../services/progress";
 
-interface GameSaveState {
+interface GameSaveState<Saved> {
 	status: "idle" | "saving" | "saved" | "error";
-	savedResult: SaveGameResult | null;
+	savedResult: Saved | null;
 	error: unknown;
 }
 
-export function useGameResultSave(
-	initialResult: GameResult,
-	initialSaveResult: (
-		attempt: GameResult,
-		attemptId: string,
-	) => Promise<SaveGameResult>,
+// Attempt je rezultat igre, Saved pa to, kar vrne shranjevanje
+export function useGameResultSave<Attempt, Saved>(
+	initialResult: Attempt,
+	initialSaveResult: (attempt: Attempt, attemptId: string) => Promise<Saved>,
 ) {
-	const [attemptResult] = useState<GameResult>(() => ({ ...initialResult }));
+	const [attemptResult] = useState(() => structuredClone(initialResult));
 	const [saveAttempt] = useState(() => initialSaveResult);
 	const [attemptId] = useState(() => crypto.randomUUID());
-	const [state, setState] = useState<GameSaveState>({
+	const [state, setState] = useState<GameSaveState<Saved>>({
 		status: "idle",
 		savedResult: null,
 		error: null,

@@ -6,6 +6,7 @@ import TobiBubble from "../../components/mascot/TobiBubble";
 import { useTobiReaction } from "../../game/useTobiReaction";
 import { wordsById } from "../../data";
 import { useGameSession } from "../../hooks/useGameSession";
+import { useMistakes } from "../../hooks/useMistakes";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { Lesson } from "../../models/lesson";
@@ -49,6 +50,7 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 	});
 
 	const tobi = useTobiReaction();
+	const { mistakes, addMistake } = useMistakes();
 
 	const [enWords] = useState(() => shuffle(words));
 	const [slWords] = useState(() => shuffle(words));
@@ -107,6 +109,17 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 		} else {
 			playFeedback(false);
 			dispatch({ type: "answer", itemId: en, correct: false });
+			const enWord = wordsById.get(en);
+			const slWord = wordsById.get(sl);
+			if (enWord && slWord) {
+				addMistake({
+					id: en,
+					wordId: en,
+					prompt: enWord.en,
+					given: slWord.sl,
+					correct: enWord.sl,
+				});
+			}
 			setWrong({ en, sl });
 		}
 		setSelectedEn(null);
@@ -143,6 +156,7 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 				className="match"
 				lessonId={lesson.id}
 				result={result}
+				mistakes={mistakes}
 				onReplay={onReplay}
 			/>
 		);

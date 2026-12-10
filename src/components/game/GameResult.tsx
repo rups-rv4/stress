@@ -1,43 +1,51 @@
 import "./Game.css";
 import type { LessonStars } from "../../models/game";
 import TobiBubble from "../mascot/TobiBubble";
-import { RewardIcon } from "../RewardIcon";
+import { RewardIcon } from "../icons";
 import { plural } from "../../utils/plural";
 
 interface GameResultProps {
 	title: string;
+	heading?: string;
+	tobiMessage?: string;
 	stars: LessonStars | null;
 	shellsGained?: number;
+	xpGained?: number;
 	firstTryCorrect: number | null;
 	total: number;
 	turns?: number;
 	onReplay: () => void;
 	onBack: () => void;
+	backLabel?: string;
 }
 
 const MESSAGES: Record<LessonStars, string> = {
-	1: "Dobro! Z vajo bo še bolje.",
-	2: "Zelo dobro!",
-	3: "Odlično!",
+	1: "Dobro. Z vajo bo še bolje.",
+	2: "Zelo dobro.",
+	3: "Odlično.",
 };
 
 // Zaslon po koncu igre
 function GameResult({
 	title,
+	heading = "Igra končana!",
+	tobiMessage,
 	stars,
 	shellsGained,
+	xpGained,
 	firstTryCorrect,
 	total,
 	turns,
 	onReplay,
 	onBack,
+	backLabel = "Nazaj na lekcijo",
 }: GameResultProps) {
 	const isMemory = turns !== undefined;
 
 	return (
 		<section className="game-result" aria-live="polite">
 			<p className="game-result__eyebrow">{title}</p>
-			<h1 className="game-result__title">Igra končana!</h1>
+			<h1 className="game-result__title">{heading}</h1>
 
 			{isMemory ? (
 				<dl className="game-result__turns">
@@ -71,11 +79,12 @@ function GameResult({
 				<TobiBubble
 					mood={stars === 1 ? "happy" : "cheer"}
 					message={
-						isMemory
-							? "Našel si vse pare!"
+						tobiMessage ??
+						(isMemory
+							? "Vsi pari so najdeni."
 							: stars !== null
 								? MESSAGES[stars]
-								: "Igra končana!"
+								: "Igra končana.")
 					}
 				/>
 			</div>
@@ -86,19 +95,28 @@ function GameResult({
 				</p>
 			)}
 
-			{shellsGained !== undefined && (
-				<p className="game-result__shells">
-					<RewardIcon kind="shell" />
-					<span>
-						+
-						{plural(shellsGained, [
-							"školjka",
-							"školjki",
-							"školjke",
-							"školjk",
-						])}
-					</span>
-				</p>
+			{(shellsGained !== undefined || xpGained !== undefined) && (
+				<div className="game-result__rewards">
+					{shellsGained !== undefined && (
+						<p className="game-result__shells">
+							<RewardIcon kind="shell" />
+							<span>
+								+
+								{plural(shellsGained, [
+									"školjka",
+									"školjki",
+									"školjke",
+									"školjk",
+								])}
+							</span>
+						</p>
+					)}
+					{xpGained !== undefined && (
+						<p className="game-result__shells game-result__xp">
+							+{xpGained} XP
+						</p>
+					)}
+				</div>
 			)}
 
 			<div className="game-result__actions">
@@ -116,7 +134,7 @@ function GameResult({
 					data-ui-sound
 					onClick={onBack}
 				>
-					Nazaj na lekcijo
+					{backLabel}
 				</button>
 			</div>
 		</section>
