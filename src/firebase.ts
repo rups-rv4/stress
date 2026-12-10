@@ -9,13 +9,31 @@ if (emulatorSetting !== "true" && emulatorSetting !== "false") {
 const useEmulators = emulatorSetting === "true";
 
 const firebaseConfig = {
-	apiKey: "AIzaSyALjnXhJKt4gSstATFubTjPuii-RD5gQMw",
-	authDomain: "stress-2ec0b.firebaseapp.com",
-	projectId: "stress-2ec0b",
-	storageBucket: "stress-2ec0b.firebasestorage.app",
-	messagingSenderId: "448806278228",
-	appId: "1:448806278228:web:d24a3ec72584d4f4af09c1",
+	apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+	authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+	projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+	storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+	messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+	appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
+
+if (!useEmulators) {
+	const missing = [
+		["VITE_FIREBASE_API_KEY", firebaseConfig.apiKey],
+		["VITE_FIREBASE_AUTH_DOMAIN", firebaseConfig.authDomain],
+		["VITE_FIREBASE_PROJECT_ID", firebaseConfig.projectId],
+		["VITE_FIREBASE_STORAGE_BUCKET", firebaseConfig.storageBucket],
+		["VITE_FIREBASE_MESSAGING_SENDER_ID", firebaseConfig.messagingSenderId],
+		["VITE_FIREBASE_APP_ID", firebaseConfig.appId],
+	]
+		.filter(([, value]) => !value)
+		.map(([name]) => name);
+	if (missing.length > 0) {
+		throw new Error(
+			`Manjkajoče Firebase nastavitve: ${missing.join(", ")}`,
+		);
+	}
+}
 
 export const app = initializeApp(
 	useEmulators

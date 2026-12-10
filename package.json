@@ -12,6 +12,7 @@
 		"audio:check": "node scripts/generate-audio.mjs --check",
 		"audio:feedback": "node scripts/generate-feedback-audio.mjs",
 		"build": "tsc -b && vite build",
+		"deploy": "npm run build && firebase deploy --only hosting,firestore:rules",
 		"format": "prettier --write .",
 		"contrast:check": "node scripts/check-contrast.mjs",
 		"check": "prettier --check . && eslint . --max-warnings 0 && npm run contrast:check && npm run build"
