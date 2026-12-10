@@ -35,7 +35,7 @@ function Overview() {
 	const openLesson = (id: string) => navigate(`/lekcija/${id}`);
 
 	return (
-		<div className="overview">
+		<main className="overview">
 			<section className="card overview__hero">
 				<div className="overview__hero-top">
 					<div>
@@ -86,7 +86,7 @@ function Overview() {
 					<WeeklyWordCard />
 				</aside>
 			</div>
-		</div>
+		</main>
 	);
 }
 

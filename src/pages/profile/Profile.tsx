@@ -113,7 +113,7 @@ function Profile({ user, onEdit }: ProfileProps) {
 	const avatar = getAvatar(user.avatar);
 
 	return (
-		<section className="profile">
+		<main className="profile">
 			{/* Okvir je na ovoju, img ne podpira ::before/::after */}
 			<span
 				className={`profile__avatar-frame frame--${user.activeFrame}`}
@@ -258,7 +258,7 @@ function Profile({ user, onEdit }: ProfileProps) {
 			)}
 
 			{logoutButton}
-		</section>
+		</main>
 	);
 }
 

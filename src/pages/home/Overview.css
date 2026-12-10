@@ -805,3 +805,7 @@
 		animation: none;
 	}
 }
+
+.course-map__details {
+	scroll-margin-top: 72px;
+}

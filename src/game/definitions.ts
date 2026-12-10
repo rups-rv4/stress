@@ -11,7 +11,6 @@ export interface DefinitionQuestion {
 	options: Word[];
 }
 
-
 const SIMILAR_WORDS: readonly (readonly string[])[] = [
 	["treatment", "therapy"],
 	["broadcast", "channel"],
