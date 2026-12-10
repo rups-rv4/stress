@@ -1,6 +1,7 @@
-import { useState, type ComponentType, type MouseEvent } from "react";
+import { useRef, useState, type ComponentType, type MouseEvent } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { getAvatar } from "../../data/avatars";
+import { useModalFocus } from "../../hooks/useModalFocus";
 import { useProgress } from "../../hooks/useProgress";
 import LevelBadge from "../xp/LevelBadge";
 import {
@@ -37,6 +38,11 @@ function Navbar() {
 	const inLesson = pathname.startsWith("/lekcija/");
 	// Kam želi uporabnik, dokler ne potrdi odhoda iz igre
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
+	const leaveDialogRef = useRef<HTMLDivElement>(null);
+	// Escape pomeni »Ostani«
+	useModalFocus(leaveDialogRef, pendingPath !== null, () =>
+		setPendingPath(null),
+	);
 
 	function handleClick(event: MouseEvent, to: string) {
 		if (!inGame) return;
@@ -136,6 +142,7 @@ function Navbar() {
 			{pendingPath !== null && (
 				<div className="leave-dialog__backdrop">
 					<div
+						ref={leaveDialogRef}
 						className="leave-dialog"
 						role="alertdialog"
 						aria-modal="true"
@@ -148,7 +155,7 @@ function Navbar() {
 								className="leave-dialog__stay"
 								data-ui-sound
 								onClick={() => setPendingPath(null)}
-								autoFocus
+								data-autofocus
 							>
 								Ostani
 							</button>

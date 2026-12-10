@@ -181,7 +181,11 @@
 	margin: 28px 0 0;
 }
 
+/* Besedilna povezava ima vsaj 44 px visoko območje za dotik */
 .auth-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	padding: 0;
 	border: 0;
 	background: none;

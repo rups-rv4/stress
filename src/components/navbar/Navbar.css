@@ -15,6 +15,9 @@
 }
 
 .app-topbar__brand {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	color: var(--ink);
 	font-size: 18px;
 	font-weight: 700;
@@ -201,6 +204,14 @@
 .leave-dialog button:focus-visible {
 	outline: 2px solid var(--sun);
 	outline-offset: 2px;
+}
+
+/* Profil v spodnjem meniju vzame samo svoj prostor, da imajo ostale
+   povezave dovolj širine (vsaj 44 px) in se napis ne prelomi */
+@media (max-width: 1199px) {
+	.app-nav__profile {
+		flex: 0 0 64px;
+	}
 }
 
 @media (min-width: 1200px) {

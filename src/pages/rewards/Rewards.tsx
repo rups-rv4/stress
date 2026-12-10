@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import Tobi from "../../components/mascot/Tobi";
 import { RewardIcon } from "../../components/icons";
@@ -17,6 +17,7 @@ import {
 	type ShopItem,
 } from "../../data/shop";
 import { getTotalStars, type User } from "../../models/user";
+import { useModalFocus } from "../../hooks/useModalFocus";
 import { useProgress } from "../../hooks/useProgress";
 import { applyItem, buyItem } from "../../services/shop";
 import { plural } from "../../utils/plural";
@@ -257,17 +258,8 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 	}
 
 	// Escape zapre okno, med nakupom pa ne
-	useEffect(() => {
-		if (!buyOpen || saving) return;
-		function handleKeyDown(event: KeyboardEvent) {
-			if (event.key === "Escape") {
-				setBuyOpen(false);
-				setError("");
-			}
-		}
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [buyOpen, saving]);
+	const buyDialogRef = useRef<HTMLDivElement>(null);
+	useModalFocus(buyDialogRef, buyOpen, saving ? undefined : closeBuy);
 
 	const isActive = item.id === user[ACTIVE_FIELD[item.type]];
 	const owned = isOwned(item, user.ownedItems);
@@ -375,6 +367,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 			{buyOpen && (
 				<div className="buy-dialog__backdrop">
 					<div
+						ref={buyDialogRef}
 						className="buy-dialog"
 						role="dialog"
 						aria-modal="true"
@@ -413,7 +406,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 								className="buy-dialog__no"
 								disabled={saving}
 								onClick={closeBuy}
-								autoFocus
+								data-autofocus
 							>
 								{saving ? "…" : "Ne"}
 							</button>

@@ -219,6 +219,7 @@
 
 .edit-profile__toggle {
 	display: flex;
+	min-height: 44px;
 	align-items: center;
 	gap: 12px;
 	font-weight: 700;
@@ -253,6 +254,7 @@
 }
 
 .edit-profile__actions button {
+	min-height: 44px;
 	padding: 10px 22px;
 	border-radius: var(--radius-md);
 	font-family: inherit;
