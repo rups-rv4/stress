@@ -113,7 +113,7 @@ function AccountProgressProvider({
 	);
 
 	const saveChallenge = useCallback(
-		async (lessonId: string, score: number, attemptId: string) => {
+		async (lessonId: string, result: GameResult, attemptId: string) => {
 			if (!isMounted.current) {
 				throw new Error("This account session has ended.");
 			}
@@ -121,7 +121,7 @@ function AccountProgressProvider({
 				db,
 				authUser.uid,
 				lessonId,
-				score,
+				result,
 				attemptId,
 			);
 			if (isMounted.current) await refresh();

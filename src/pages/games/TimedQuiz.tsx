@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import "../../components/game/Game.css";
 import DailyGoalReached from "../../components/daily/DailyGoalReached";
+import GameResult from "../../components/game/GameResult";
 import MistakeReview from "../../components/game/MistakeReview";
-import TobiBubble from "../../components/mascot/TobiBubble";
 import LevelUp from "../../components/xp/LevelUp";
 import { openmoji } from "../../data/images";
+import { getGameStars } from "../../game/scoring";
 import {
 	TIMED_QUIZ_SECONDS,
 	WRONG_PENALTY_SECONDS,
 	createQuestionStream,
+	createTimedResult,
 	getOptionLabel,
 	getTimedQuizWords,
 	isTimedRecord,
@@ -132,6 +134,7 @@ function TimedRound({ lesson, record, onReplay }: TimedRoundProps) {
 	);
 	const [now, setNow] = useState(() => Date.now());
 	const [score, setScore] = useState(0);
+	const [wrongCount, setWrongCount] = useState(0);
 	const [picked, setPicked] = useState<Word | null>(null);
 	const { mistakes, addMistake } = useMistakes();
 	const { play: playFeedback } = useFeedbackAudio();
@@ -158,6 +161,7 @@ function TimedRound({ lesson, record, onReplay }: TimedRoundProps) {
 			<TimedResult
 				lessonId={lesson.id}
 				score={score}
+				wrongCount={wrongCount}
 				record={startRecord}
 				mistakes={mistakes}
 				onReplay={onReplay}
@@ -175,6 +179,7 @@ function TimedRound({ lesson, record, onReplay }: TimedRoundProps) {
 		if (correct) {
 			setScore((value) => value + 1);
 		} else {
+			setWrongCount((value) => value + 1);
 			setDeadline((value) => value - WRONG_PENALTY_SECONDS * 1000);
 			addMistake({
 				id: question.word.id,
@@ -286,6 +291,7 @@ function TimedRound({ lesson, record, onReplay }: TimedRoundProps) {
 interface TimedResultProps {
 	lessonId: string;
 	score: number;
+	wrongCount: number;
 	record?: number;
 	mistakes: GameMistake[];
 	onReplay: () => void;
@@ -305,17 +311,19 @@ function getComparison(score: number, record?: number): string {
 function TimedResult({
 	lessonId,
 	score,
+	wrongCount,
 	record,
 	mistakes,
 	onReplay,
 }: TimedResultProps) {
 	const navigate = useNavigate();
 	const { saveChallenge } = useProgress();
+	const [attempt] = useState(() => createTimedResult(score, wrongCount));
 	const { status, savedResult, save, retry } = useGameResultSave(
-		score,
-		(attempt, attemptId) => saveChallenge(lessonId, attempt, attemptId),
+		attempt,
+		(result, attemptId) => saveChallenge(lessonId, result, attemptId),
 	);
-	const newRecord = isTimedRecord(score, record);
+	const newRecord = savedResult?.newRecord ?? isTimedRecord(score, record);
 
 	useEffect(() => {
 		void save();
@@ -323,47 +331,18 @@ function TimedResult({
 
 	return (
 		<main className="game-screen timed">
-			<section className="game-result" aria-live="polite">
-				<p className="game-result__eyebrow">Izziv na čas</p>
-				<h1 className="game-result__title">
-					{newRecord ? "Nov rekord!" : "Čas je potekel!"}
-				</h1>
-				<p className="timed-result__score">
-					Pravilni odgovori
-					<strong>{score}</strong>
-				</p>
-				<div className="game-result__tobi">
-					<TobiBubble
-						mood={newRecord ? "cheer" : "happy"}
-						message={getComparison(score, record)}
-					/>
-				</div>
-				{savedResult && (
-					<div className="game-result__rewards">
-						<p className="game-result__shells game-result__xp">
-							+{savedResult.xpGained} XP
-						</p>
-					</div>
-				)}
-				<div className="game-result__actions">
-					<button
-						type="button"
-						className="game-result__replay"
-						data-ui-sound
-						onClick={onReplay}
-					>
-						Poskusi znova
-					</button>
-					<button
-						type="button"
-						className="game-result__back"
-						data-ui-sound
-						onClick={() => navigate(`/lekcija/${lessonId}`)}
-					>
-						Nazaj na lekcijo
-					</button>
-				</div>
-			</section>
+			<GameResult
+				title="Izziv na čas"
+				heading={newRecord ? "Nov rekord!" : "Čas je potekel!"}
+				tobiMessage={getComparison(score, record)}
+				stars={getGameStars(attempt)}
+				shellsGained={savedResult?.shellsGained}
+				xpGained={savedResult?.xpGained}
+				firstTryCorrect={attempt.firstTryCorrect}
+				total={attempt.totalItems}
+				onReplay={onReplay}
+				onBack={() => navigate(`/lekcija/${lessonId}`)}
+			/>
 			{mistakes.length > 0 && (
 				<MistakeReview mistakes={mistakes} lessonId={lessonId} />
 			)}

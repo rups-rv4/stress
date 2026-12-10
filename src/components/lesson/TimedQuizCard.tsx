@@ -1,16 +1,23 @@
 import { useNavigate } from "react-router";
 import { openmoji } from "../../data/images";
 import { TIMED_QUIZ_SECONDS } from "../../game/timedQuiz";
+import type { LessonStars } from "../../models/game";
 import "./TimedQuizCard.css";
 
 interface TimedQuizCardProps {
 	lessonId: string;
 	unlocked: boolean;
 	record?: number;
+	stars?: LessonStars | null;
 }
 
 // Bonus izziv na strani lekcije, odklene se po končani lekciji
-function TimedQuizCard({ lessonId, unlocked, record }: TimedQuizCardProps) {
+function TimedQuizCard({
+	lessonId,
+	unlocked,
+	record,
+	stars,
+}: TimedQuizCardProps) {
 	const navigate = useNavigate();
 
 	return (
@@ -45,6 +52,26 @@ function TimedQuizCard({ lessonId, unlocked, record }: TimedQuizCardProps) {
 								? `Rekord: ${record}`
 								: "Še brez rekorda"}
 						</p>
+						{stars !== null && stars !== undefined && (
+							<span
+								className="challenge-card__stars"
+								aria-label={`${stars} od 3 zvezdic`}
+							>
+								{[1, 2, 3].map((n) => (
+									<span
+										key={n}
+										aria-hidden="true"
+										className={
+											n <= stars
+												? "challenge-card__star--earned"
+												: undefined
+										}
+									>
+										★
+									</span>
+								))}
+							</span>
+						)}
 						<button
 							type="button"
 							className="challenge-card__play"

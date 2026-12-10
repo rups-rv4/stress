@@ -83,6 +83,16 @@
 	height: 26px;
 }
 
+.challenge-card__stars {
+	color: var(--line);
+	font-size: 18px;
+	letter-spacing: 2px;
+}
+
+.challenge-card__star--earned {
+	color: var(--sun);
+}
+
 .challenge-card__play {
 	padding: 10px 20px;
 	border: 2px solid var(--leaf);

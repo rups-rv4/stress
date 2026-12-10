@@ -5,6 +5,7 @@ import TimedQuizCard from "../../components/lesson/TimedQuizCard";
 import { wordsById } from "../../data";
 import { openmoji } from "../../data/images";
 import { getMaturaTopicsForLesson } from "../../data/matura";
+import { getTimedChallengeStars } from "../../game/progression";
 import { getGameStars } from "../../game/scoring";
 import { getSentenceWords } from "../../game/sentences";
 import { useWordAudio } from "../../hooks/useWordAudio";
@@ -247,6 +248,7 @@ function LessonPage({ lesson, number, progress, record }: LessonPageProps) {
 				lessonId={lesson.id}
 				unlocked={isLessonCompleted(progress)}
 				record={record}
+				stars={getTimedChallengeStars(record)}
 			/>
 		</main>
 	);

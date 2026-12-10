@@ -1,7 +1,11 @@
-import { REQUIRED_GAMES, type GameResults } from "../models/game";
+import {
+	REQUIRED_GAMES,
+	type GameResults,
+	type LessonStars,
+} from "../models/game";
 import type { Lesson } from "../models/lesson";
 import { isLessonCompleted, type LessonProgress } from "../models/user";
-import { getGameAccuracy, getStarsForAccuracy } from "./scoring";
+import { getGameAccuracy, getStarsForAccuracy, getTimedStars } from "./scoring";
 
 export function getLessonGrade(games: GameResults, previous?: LessonProgress) {
 	const allRequiredFinished = REQUIRED_GAMES.every(
@@ -28,6 +32,13 @@ export function getLessonGrade(games: GameResults, previous?: LessonProgress) {
 		stars,
 		newlyCompleted: previousStars === 0 && stars > 0,
 	};
+}
+
+// Zvezde izziva na čas so bonus in ne vplivajo na oceno lekcije.
+export function getTimedChallengeStars(
+	record: number | undefined,
+): LessonStars | null {
+	return record === undefined ? null : getTimedStars(record);
 }
 
 type LessonAvailability = "locked" | "current" | "done";

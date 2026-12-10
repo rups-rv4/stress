@@ -6,14 +6,21 @@ import {
 	type Firestore,
 } from "firebase/firestore";
 import { lessonsById } from "../data/lessons";
-import { getTimedXp, isTimedRecord, isTimedScore } from "../game/timedQuiz";
+import { getGameShells } from "../game/rewards";
+import { getBestGameResult, getTimedStars } from "../game/scoring";
+import { isTimedRecord, isTimedScore } from "../game/timedQuiz";
+import { getGameXp } from "../game/xp";
+import type { GameResult, LessonStars } from "../models/game";
 import { getRewardUpdate } from "./progress";
+import { parseGameResult } from "./progressValidation";
 
 export interface SaveChallengeResult {
 	score: number;
 	best: number; // rekord po tej igri
 	previousBest: number | null;
 	newRecord: boolean;
+	stars: LessonStars;
+	shellsGained: number;
 	xpGained: number;
 	dailyGoalReached: boolean;
 	streak: number;
@@ -39,20 +46,37 @@ export async function loadChallengeRecords(
 	);
 }
 
+function parseStoredTimedResult(value: unknown): GameResult | undefined {
+	if (value === undefined) return undefined;
+	try {
+		const parsed = parseGameResult(value);
+		return parsed.gameType === "timed" ? parsed : undefined;
+	} catch {
+		// Starejši ali poškodovani zapisi ne smejo blokirati nove igre.
+		return undefined;
+	}
+}
+
 export async function saveTimedQuiz(
 	db: Firestore,
 	userId: string,
 	lessonId: string,
-	score: number,
+	result: GameResult,
 	attemptId: string,
 	now: Date = new Date(),
 ): Promise<SaveChallengeResult> {
 	if (!lessonsById.has(lessonId)) throw new Error("Unknown lesson.");
+	const attemptResult = parseGameResult(result);
+	if (attemptResult.gameType !== "timed") {
+		throw new Error("Not a timed quiz result.");
+	}
+	const score = attemptResult.firstTryCorrect;
 	if (!isTimedScore(score)) throw new Error("Invalid score.");
 	if (!attemptId || attemptId.includes("/"))
 		throw new Error("Invalid attempt ID.");
+
 	const userReference = doc(db, "users", userId);
-	const reference = doc(db, "users", userId, "challenges", lessonId);
+	const challengeReference = doc(db, "users", userId, "challenges", lessonId);
 	const receiptReference = doc(db, "users", userId, "attempts", attemptId);
 
 	return runTransaction(db, async (transaction) => {
@@ -60,37 +84,70 @@ export async function saveTimedQuiz(
 		const receipt = await transaction.get(receiptReference);
 		if (receipt.exists()) {
 			const saved = receipt.data();
-			if (saved.lessonId !== lessonId || saved.result?.score !== score) {
+			const savedResult = saved.result as
+				(SaveChallengeResult & { attemptResult?: unknown }) | undefined;
+			if (!savedResult) throw new Error("Invalid attempt receipt.");
+			if (
+				saved.lessonId !== lessonId ||
+				(savedResult.attemptResult !== undefined &&
+					JSON.stringify(
+						parseGameResult(savedResult.attemptResult),
+					) !== JSON.stringify(attemptResult))
+			) {
 				throw new Error("Attempt ID already used.");
 			}
-			return saved.result as SaveChallengeResult;
+			return savedResult;
 		}
 		const userSnapshot = await transaction.get(userReference);
-		const snapshot = await transaction.get(reference);
-		const stored: unknown = snapshot.data()?.best;
+		const challengeSnapshot = await transaction.get(challengeReference);
+
+		const stored: unknown = challengeSnapshot.data()?.best;
 		const previousBest = isTimedScore(stored) ? stored : null;
-		const newRecord = isTimedRecord(score, previousBest ?? undefined);
-		const xpGained = getTimedXp(score, previousBest ?? undefined);
+		const previousTimed = parseStoredTimedResult(
+			challengeSnapshot.data()?.result,
+		);
+		const previousKnownBest = Math.max(
+			previousBest ?? 0,
+			previousTimed?.firstTryCorrect ?? 0,
+		);
+		const newRecord = isTimedRecord(score, previousKnownBest);
+		const best = Math.max(previousKnownBest, score);
+		const bestResult = getBestGameResult(previousTimed, attemptResult);
+		const stars = getTimedStars(score);
+		const shellsGained = getGameShells(attemptResult, previousTimed);
+		const xpGained = getGameXp(attemptResult, previousTimed);
 		const reward = getRewardUpdate(
 			userSnapshot.data() ?? {},
-			0,
+			shellsGained,
 			xpGained,
 			now,
 		);
-		const result: SaveChallengeResult = {
+
+		if (best > 0 && (previousBest === null || best > previousBest)) {
+			transaction.set(challengeReference, {
+				best,
+				result: bestResult,
+			});
+		}
+		transaction.set(userReference, reward.data, { merge: true });
+
+		const savedResult: SaveChallengeResult = {
 			score,
-			best: newRecord ? score : (previousBest ?? 0),
+			best,
 			previousBest,
 			newRecord,
+			stars,
+			shellsGained,
 			xpGained,
 			dailyGoalReached: reward.dailyGoalReached,
 			streak: reward.streak,
 			level: reward.level,
 			levelUp: reward.levelUp,
 		};
-		if (newRecord) transaction.set(reference, { best: score });
-		transaction.set(userReference, reward.data, { merge: true });
-		transaction.set(receiptReference, { lessonId, result });
-		return result;
+		transaction.set(receiptReference, {
+			lessonId,
+			result: { ...savedResult, attemptResult },
+		});
+		return savedResult;
 	});
 }

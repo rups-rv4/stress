@@ -1,9 +1,10 @@
 export type GameType =
-	"memory" | "matching" | "grammar" | "listening" | "sentences";
+	"memory" | "matching" | "grammar" | "listening" | "sentences" | "timed";
 export type ScoredGameType = Exclude<GameType, "memory">;
 export type LessonStars = 1 | 2 | 3;
 
-// Sentence Builder ni obvezen, ker nimajo vse lekcije primerov povedi
+// Sentence Builder ni obvezen, ker nimajo vse lekcije primerov povedi.
+// Izziv na čas je bonus in se odklene šele po končani lekciji.
 export const REQUIRED_GAMES: readonly GameType[] = [
 	"memory",
 	"matching",
