@@ -24,6 +24,7 @@ import FillGame from "./pages/games/FillGame";
 import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
 import SentenceGame from "./pages/games/SentenceGame";
+import DefinitionGame from "./pages/games/DefinitionGame";
 import TimedQuiz from "./pages/games/TimedQuiz";
 import Overview from "./pages/home/Overview";
 import MaturaPage from "./pages/matura/MaturaPage";
@@ -299,6 +300,10 @@ function GameRoute() {
 
 	if (gameId === "sentences") {
 		return <SentenceGame key={lesson.id} lesson={lesson} />;
+	}
+
+	if (gameId === "definitions") {
+		return <DefinitionGame key={lesson.id} lesson={lesson} />;
 	}
 
 	if (gameId === "memory") {

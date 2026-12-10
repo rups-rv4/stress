@@ -3,6 +3,7 @@ import { openmoji } from "../data/images";
 import type { Lesson } from "../models/lesson";
 import { REQUIRED_GAMES, type GameType } from "../models/game";
 import { getTotalStars, isLessonCompleted, type User } from "../models/user";
+import { getDefinitionWords } from "./definitions";
 import { getSentenceWords } from "./sentences";
 
 export interface Achievement {
@@ -35,10 +36,13 @@ export function isB2Lesson(lesson: Lesson): boolean {
 	return b2 > lesson.content.wordIds.length / 2;
 }
 
+// Igre, ki jih lekcija ponuja. Sestavi poved potrebuje primere povedi,
+// Definicije pa angleške definicije besed.
 export function getLessonGames(lesson: Lesson): GameType[] {
-	return getSentenceWords(lesson).length > 0
-		? [...REQUIRED_GAMES, "sentences"]
-		: [...REQUIRED_GAMES];
+	const games: GameType[] = [...REQUIRED_GAMES];
+	if (getSentenceWords(lesson).length > 0) games.push("sentences");
+	if (getDefinitionWords(lesson).length > 0) games.push("definitions");
+	return games;
 }
 
 function allGameResults(user: AchievementUser) {
