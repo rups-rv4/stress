@@ -16,6 +16,7 @@ export interface UserProfile {
 	lastName: string;
 	displayName: string;
 	avatar: string; // id iz AVATARS
+	hideMascot: boolean; // skrije Tobija, sporočila ostanejo kot obvestila
 }
 
 // Trgovina, tudi shranjeno v users/{uid}

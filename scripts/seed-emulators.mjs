@@ -48,6 +48,7 @@ try {
 			lastName: "User",
 			displayName: "Test User",
 			avatar: "owl",
+			hideMascot: false,
 			createdAt: serverTimestamp(),
 		});
 	}

@@ -53,6 +53,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 			lastName: String(data.get("lastName") ?? "").trim(),
 			displayName: String(data.get("displayName") ?? "").trim(),
 			avatar: String(data.get("avatar") ?? ""),
+			hideMascot: data.get("hideMascot") === "on",
 		};
 		if (
 			!newProfile.firstName ||
@@ -202,6 +203,22 @@ function EditProfile({ user }: { user: AuthUser }) {
 								</button>
 							)
 						)}
+					</fieldset>
+
+					<fieldset className="edit-profile__settings">
+						<legend>Nastavitve</legend>
+						<label className="edit-profile__toggle">
+							<input
+								type="checkbox"
+								name="hideMascot"
+								defaultChecked={profile.hideMascot}
+							/>
+							Skrij maskoto Tobi
+						</label>
+						<p className="edit-profile__hint">
+							Sporočila o napredku bodo prikazana kot navadno
+							obvestilo, brez risbe maskote.
+						</p>
 					</fieldset>
 
 					<p className="edit-profile__email">

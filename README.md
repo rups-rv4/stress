@@ -19,10 +19,10 @@ and earn rewards to personalize their experience.
 
 - 🗺️ **Learning roadmap:** 12 lessons with 8 vocabulary words each.
 - 🎮 **Four activities in every lesson:**
-  - **Match:** connect English words with their meanings.
-  - **Memory:** match words and pictures in a memory game.
-  - **Listening:** listen to a word and select the matching picture.
-  - **Fill in the Blank:** complete missing words.
+    - **Match:** connect English words with their meanings.
+    - **Memory:** match words and pictures in a memory game.
+    - **Listening:** listen to a word and select the matching picture.
+    - **Fill in the Blank:** complete missing words.
 - 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
   usage examples.
 - 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary

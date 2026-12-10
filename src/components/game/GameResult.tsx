@@ -18,9 +18,9 @@ interface GameResultProps {
 }
 
 const MESSAGES: Record<LessonStars, string> = {
-	1: "Dobro! Z vajo bo še bolje.",
-	2: "Zelo dobro!",
-	3: "Odlično!",
+	1: "Dobro. Z vajo bo še bolje.",
+	2: "Zelo dobro.",
+	3: "Odlično.",
 };
 
 // Zaslon po koncu igre
@@ -76,10 +76,10 @@ function GameResult({
 					mood={stars === 1 ? "happy" : "cheer"}
 					message={
 						isMemory
-							? "Našel si vse pare!"
+							? "Vsi pari so najdeni."
 							: stars !== null
 								? MESSAGES[stars]
-								: "Igra končana!"
+								: "Igra končana."
 					}
 				/>
 			</div>

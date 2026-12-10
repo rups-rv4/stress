@@ -6,7 +6,7 @@ const MOODS: Record<GameEvent, TobiMood> = {
 	start: "happy",
 	correct: "happy",
 	streak: "cheer",
-	wrong: "encourage", // nikoli "sad": otrok ne sme dobiti občutka, da je Tobi razočaran
+	wrong: "encourage", // nikoli "sad": uporabnik naj ne dobi občutka, da je Tobi razočaran
 };
 
 // Pohvala po vsakih toliko pravilnih odgovorih zapored

@@ -122,6 +122,8 @@ function Profile({ user, onEdit }: ProfileProps) {
 					<dd>{user.displayName}</dd>
 					<dt>E-pošta</dt>
 					<dd>{user.email}</dd>
+					<dt>Maskota Tobi</dt>
+					<dd>{user.hideMascot ? "skrita" : "prikazana"}</dd>
 				</dl>
 			</section>
 
