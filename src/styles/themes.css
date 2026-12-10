@@ -1,82 +1,281 @@
-/* Teme iz trgovine prepišejo barve iz theme.css.
-   Ocean je privzeta tema, zato nima data-theme
-   data-theme-preview je za mali predogled teme v trgovini */
+/* ==========================================================================
+   Barvne teme iz trgovine
+   ==========================================================================
+   Vsaka tema ima svetlo in temno različico. Temni način je na <html> označen
+   z data-mode="dark", izbrana tema pa z data-theme="<id>".
+   Privzeta tema (ocean) nima data-theme; zanjo veljajo tokeni iz theme.css.
 
-/* Barve iz theme.css, da predogled deluje tudi, ko je vklopljena druga tema */
+   Vrednosti so usklajene s paleto iz theme.css: mirne površine, en močan
+   poudarek in enaki semantični tokeni za uspeh, napako in fokus.
+   ========================================================================== */
+
+/* ---------- Predogledi v trgovini (svetli način) ---------- */
+
 [data-theme-preview="ocean"] {
-	--bg: #e6f2f7;
+	--bg: #f5f2ea;
 	--paper: #ffffff;
-	--ink: #173042;
-	--nav: #173042;
-	--muted: #55707f;
-	--line: #c7dce6;
-	--sea: #1c82b0;
-	--sea-soft: #d4eaf4;
-	--sun: #ffc23c;
-	--sun-soft: #fff0c7;
+	--ink: #16293b;
+	--muted: #55636f;
+	--line: #d9d3c7;
+	--sea: #0f766e;
+	--sea-soft: #e6f2ef;
+	--night: #0f2740;
 }
 
-:root[data-theme="lagoon"],
 [data-theme-preview="lagoon"] {
-	--bg: #e0f6f4;
-	--ink: #0f3b3d;
-	--nav: #0f3b3d;
-	--muted: #4f7573;
-	--line: #bfe6e2;
-	--sea: #14a3a0;
-	--sea-soft: #cdeeec;
-	--sun: #ffb547;
-	--sun-soft: #ffefd6;
+	--bg: #edf3f6;
+	--paper: #ffffff;
+	--ink: #122a38;
+	--muted: #506570;
+	--line: #d3dee4;
+	--sea: #0369a1;
+	--sea-soft: #e0eff9;
+	--night: #0b2a3d;
 }
 
-:root[data-theme="tropical"],
 [data-theme-preview="tropical"] {
-	--bg: #e8f3e4;
-	--ink: #1f3a24;
-	--nav: #1f3a24;
-	--muted: #56705a;
-	--line: #c9dfc4;
-	--sea: #2f8a4a;
-	--sea-soft: #d5ecd3;
-	--sun: #f2b632;
-	--sun-soft: #fdf0c8;
+	--bg: #f0f4ee;
+	--paper: #ffffff;
+	--ink: #182b1d;
+	--muted: #52645a;
+	--line: #d5dfd2;
+	--sea: #146b34;
+	--sea-soft: #e3f1e6;
+	--night: #13301d;
 }
 
-:root[data-theme="coral"],
 [data-theme-preview="coral"] {
-	--bg: #fdeceb;
-	--ink: #3a1e2a;
-	--nav: #3a1e2a;
-	--muted: #7d5862;
-	--line: #f3cfd0;
-	--sea: #e8577a;
-	--sea-soft: #fbd9e0;
-	--sun: #ffb347;
-	--sun-soft: #fff0d9;
+	--bg: #f8f1ec;
+	--paper: #ffffff;
+	--ink: #33241d;
+	--muted: #6b5a51;
+	--line: #e2d5cc;
+	--sea: #a64b2a;
+	--sea-soft: #f6e5dc;
+	--night: #3d1e13;
 }
 
-:root[data-theme="sunset"],
 [data-theme-preview="sunset"] {
-	--bg: #fdebe1;
-	--ink: #3d1f2b;
-	--nav: #3d1f2b;
-	--muted: #7d5a55;
-	--line: #f0cfc0;
-	--sea: #e0663f;
-	--sea-soft: #fbdccd;
-	--sun: #ffc23c;
-	--sun-soft: #fff0c7;
+	--bg: #faf2e6;
+	--paper: #ffffff;
+	--ink: #322619;
+	--muted: #6a5b48;
+	--line: #e4d8c5;
+	--sea: #9a4707;
+	--sea-soft: #f8ead5;
+	--night: #3d2a0c;
 }
 
-:root[data-theme="deep"],
 [data-theme-preview="deep"] {
-	--bg: #eceaf8;
-	--ink: #241f4d;
-	--nav: #241f4d;
-	--muted: #625c8a;
-	--line: #d6d2ef;
-	--sea: #5b4fc4;
-	--sea-soft: #e0dcf7;
-	--sun: #ffc23c;
-	--sun-soft: #fff0c7;
+	--bg: #f1f1f8;
+	--paper: #ffffff;
+	--ink: #211f3b;
+	--muted: #5b5976;
+	--line: #dad9e8;
+	--sea: #4f46e5;
+	--sea-soft: #e9e7fa;
+	--night: #221f4d;
+}
+
+/* ---------- Svetle teme ---------- */
+
+:root[data-theme="lagoon"] {
+	--bg: #edf3f6;
+	--paper: #ffffff;
+	--ink: #122a38;
+	--muted: #506570;
+	--line: #d3dee4;
+	--control-border: #6f7f88;
+	--sea: #0369a1;
+	--sea-soft: #e0eff9;
+	--night: #0b2a3d;
+	--night-soft: #527088;
+}
+
+:root[data-theme="tropical"] {
+	--bg: #f0f4ee;
+	--paper: #ffffff;
+	--ink: #182b1d;
+	--muted: #52645a;
+	--line: #d5dfd2;
+	--control-border: #727f75;
+	--sea: #146b34;
+	--sea-soft: #e3f1e6;
+	--night: #13301d;
+	--night-soft: #5a7a63;
+}
+
+:root[data-theme="coral"] {
+	--bg: #f8f1ec;
+	--paper: #ffffff;
+	--ink: #33241d;
+	--muted: #6b5a51;
+	--line: #e2d5cc;
+	--control-border: #857168;
+	--sea: #a64b2a;
+	--sea-soft: #f6e5dc;
+	--night: #3d1e13;
+	--night-soft: #8c6655;
+}
+
+:root[data-theme="sunset"] {
+	--bg: #faf2e6;
+	--paper: #ffffff;
+	--ink: #322619;
+	--muted: #6a5b48;
+	--line: #e4d8c5;
+	--control-border: #85745e;
+	--sea: #9a4707;
+	--sea-soft: #f8ead5;
+	--night: #3d2a0c;
+	--night-soft: #8d7350;
+}
+
+:root[data-theme="deep"] {
+	--bg: #f1f1f8;
+	--paper: #ffffff;
+	--ink: #211f3b;
+	--muted: #5b5976;
+	--line: #dad9e8;
+	--control-border: #76748f;
+	--sea: #4f46e5;
+	--sea-soft: #e9e7fa;
+	--night: #221f4d;
+	--night-soft: #6f6a9b;
+}
+
+/* ---------- Temne teme ---------- */
+/* Višja specifičnost kot svetle teme, zato pravilno prepišejo površine. */
+
+:root[data-mode="dark"][data-theme="lagoon"] {
+	--bg: #07141c;
+	--paper: #0e1e29;
+	--ink: #e6edf2;
+	--muted: #a3b3bd;
+	--line: #263945;
+	--control-border: #647a87;
+	--sea: #38bdf8;
+	--sea-soft: #0a2d41;
+	--night: #040c12;
+	--night-soft: #335568;
+}
+
+:root[data-mode="dark"][data-theme="tropical"] {
+	--bg: #0a1410;
+	--paper: #112018;
+	--ink: #e7f0ea;
+	--muted: #a6b8ac;
+	--line: #293d31;
+	--control-border: #6a8273;
+	--sea: #4ade80;
+	--sea-soft: #123322;
+	--night: #050d09;
+	--night-soft: #335943;
+}
+
+:root[data-mode="dark"][data-theme="coral"] {
+	--bg: #150f0c;
+	--paper: #221813;
+	--ink: #f2e9e4;
+	--muted: #c0ada2;
+	--line: #43322a;
+	--control-border: #8e776b;
+	--sea: #fb923c;
+	--sea-soft: #3a2417;
+	--night: #0f0907;
+	--night-soft: #6b4b3c;
+}
+
+:root[data-mode="dark"][data-theme="sunset"] {
+	--bg: #161006;
+	--paper: #23190d;
+	--ink: #f4ede3;
+	--muted: #c3b39e;
+	--line: #463827;
+	--control-border: #907c62;
+	--sea: #fbbf24;
+	--sea-soft: #392d12;
+	--night: #0f0a03;
+	--night-soft: #6b573b;
+}
+
+:root[data-mode="dark"][data-theme="deep"] {
+	--bg: #0c0b18;
+	--paper: #16142a;
+	--ink: #eae8f6;
+	--muted: #b2afcc;
+	--line: #332f4d;
+	--control-border: #7c789c;
+	--sea: #a5b4fc;
+	--sea-soft: #25234a;
+	--night: #070612;
+	--night-soft: #514c7a;
+}
+
+/* ---------- Predogledi v trgovini (temni način) ---------- */
+
+:root[data-mode="dark"] [data-theme-preview="ocean"] {
+	--bg: #0b1220;
+	--paper: #121c2b;
+	--ink: #e8eef5;
+	--muted: #a9b7c5;
+	--line: #2a3a4e;
+	--sea: #5eead4;
+	--sea-soft: #123331;
+	--night: #060d17;
+}
+
+:root[data-mode="dark"] [data-theme-preview="lagoon"] {
+	--bg: #07141c;
+	--paper: #0e1e29;
+	--ink: #e6edf2;
+	--muted: #a3b3bd;
+	--line: #263945;
+	--sea: #38bdf8;
+	--sea-soft: #0a2d41;
+	--night: #040c12;
+}
+
+:root[data-mode="dark"] [data-theme-preview="tropical"] {
+	--bg: #0a1410;
+	--paper: #112018;
+	--ink: #e7f0ea;
+	--muted: #a6b8ac;
+	--line: #293d31;
+	--sea: #4ade80;
+	--sea-soft: #123322;
+	--night: #050d09;
+}
+
+:root[data-mode="dark"] [data-theme-preview="coral"] {
+	--bg: #150f0c;
+	--paper: #221813;
+	--ink: #f2e9e4;
+	--muted: #c0ada2;
+	--line: #43322a;
+	--sea: #fb923c;
+	--sea-soft: #3a2417;
+	--night: #0f0907;
+}
+
+:root[data-mode="dark"] [data-theme-preview="sunset"] {
+	--bg: #161006;
+	--paper: #23190d;
+	--ink: #f4ede3;
+	--muted: #c3b39e;
+	--line: #463827;
+	--sea: #fbbf24;
+	--sea-soft: #392d12;
+	--night: #0f0a03;
+}
+
+:root[data-mode="dark"] [data-theme-preview="deep"] {
+	--bg: #0c0b18;
+	--paper: #16142a;
+	--ink: #eae8f6;
+	--muted: #b2afcc;
+	--line: #332f4d;
+	--sea: #a5b4fc;
+	--sea-soft: #25234a;
+	--night: #070612;
 }

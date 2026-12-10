@@ -10,6 +10,7 @@ import {
 } from "react-router";
 import { getAuthErrorMessage, logIn, logOut, register } from "./auth/auth";
 import { useAuth } from "./hooks/useAuth";
+import { useColorMode } from "./hooks/useColorMode";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 import { useUiAudio } from "./hooks/useUiAudio";
 import AchievementToast from "./components/achievements/AchievementToast";
@@ -38,6 +39,7 @@ import { isLessonCompleted } from "./models/user";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
+import { readStoredColorMode } from "./theme/colorMode";
 import MemoryGame from "./pages/games/MemoryGame";
 
 function App() {
@@ -143,6 +145,9 @@ function AppLayout() {
 	const { user, loading, error, refresh } = useProgress();
 	const [logoutError, setLogoutError] = useState("");
 	const activeTheme = user?.activeTheme;
+	// Preden se profil naloži, upoštevamo zadnjo izbiro s te naprave
+	const colorMode = user?.colorMode ?? readStoredColorMode();
+	useColorMode(colorMode);
 
 	// Izbrana tema velja za celo aplikacijo, barve so v styles/themes.css
 	useEffect(() => {
@@ -170,16 +175,41 @@ function AppLayout() {
 		<div className="app-layout">
 			<Navbar />
 
-			<div className="app-layout__content">
-				{!user ? (
-					<main className="auth-layout">
-						<section className="auth-card">
-							{loading ? (
-								<p role="status">Nalaganje napredka…</p>
-							) : (
-								<>
+			<div className="app-layout__main">
+				<div className="app-layout__content">
+					{!user ? (
+						<main className="auth-layout">
+							<section className="auth-card">
+								{loading ? (
+									<p role="status">Nalaganje napredka…</p>
+								) : (
+									<>
+										<p className="auth-error" role="alert">
+											Podatkov ni bilo mogoče naložiti.
+										</p>
+										<button
+											data-ui-sound
+											onClick={() => void refresh()}
+										>
+											Poskusi znova
+										</button>
+									</>
+								)}
+								{logoutError && (
+									<p role="alert">{logoutError}</p>
+								)}
+								<button data-ui-sound onClick={handleLogOut}>
+									Odjavi se
+								</button>
+							</section>
+						</main>
+					) : (
+						<>
+							{error && (
+								<section>
 									<p className="auth-error" role="alert">
-										Podatkov ni bilo mogoče naložiti.
+										Napredka ni bilo mogoče osvežiti.
+										Prikazani so zadnji naloženi podatki.
 									</p>
 									<button
 										data-ui-sound
@@ -187,38 +217,19 @@ function AppLayout() {
 									>
 										Poskusi znova
 									</button>
-								</>
+								</section>
 							)}
-							{logoutError && <p role="alert">{logoutError}</p>}
-							<button data-ui-sound onClick={handleLogOut}>
-								Odjavi se
-							</button>
-						</section>
-					</main>
-				) : (
-					<>
-						{error && (
-							<section>
-								<p className="auth-error" role="alert">
-									Napredka ni bilo mogoče osvežiti. Prikazani
-									so zadnji naloženi podatki.
-								</p>
-								<button
-									data-ui-sound
-									onClick={() => void refresh()}
-								>
-									Poskusi znova
-								</button>
-							</section>
-						)}
-						{loading && <p role="status">Osveževanje napredka…</p>}
-						<Outlet />
-					</>
-				)}
-			</div>
+							{loading && (
+								<p role="status">Osveževanje napredka…</p>
+							)}
+							<Outlet />
+						</>
+					)}
+				</div>
 
-			<Footer />
-			<AchievementToast />
+				<Footer />
+				<AchievementToast />
+			</div>
 		</div>
 	);
 }

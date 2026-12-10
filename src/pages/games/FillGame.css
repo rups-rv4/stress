@@ -2,8 +2,8 @@
 	margin: 32px 0 24px;
 	text-align: center;
 	color: var(--ink);
-	font-size: 28px;
-	font-weight: 700;
+	font-size: 26px;
+	font-weight: 600;
 	line-height: 1.6;
 	overflow-wrap: anywhere;
 }
@@ -13,13 +13,13 @@
 	min-width: 3em;
 	margin: 0 6px;
 	padding: 0 8px;
-	border-bottom: 3px solid var(--line);
+	border-bottom: 2px solid var(--control-border);
 	color: var(--muted);
 }
 
 .fill__blank--done {
 	border-color: var(--leaf);
-	border-radius: 8px 8px 0 0;
+	border-radius: 6px 6px 0 0;
 	color: var(--leaf);
 }
 
@@ -33,18 +33,18 @@
 
 .fill__option {
 	min-width: 120px;
-	padding: 18px 26px;
-	border: 2px solid var(--line);
-	border-radius: 14px;
+	padding: 16px 24px;
+	border: 1px solid var(--control-border);
+	border-radius: var(--radius-md);
 	background: var(--paper);
 	color: var(--ink);
-	font-size: 20px;
-	font-weight: 700;
+	font-size: 18px;
+	font-weight: 600;
 	cursor: pointer;
-	box-shadow: 0 4px 0 var(--line);
+	box-shadow: var(--shadow-sm);
 	transition:
-		transform 0.1s,
-		box-shadow 0.1s;
+		border-color 0.15s,
+		background-color 0.15s;
 }
 
 .fill__option:hover:not(:disabled) {
@@ -59,12 +59,10 @@
 	border-color: var(--leaf);
 	background: var(--leaf-soft);
 	color: var(--leaf);
-	box-shadow: 0 4px 0 var(--leaf);
 }
 
 .fill__option--wrong {
 	border-color: var(--berry);
 	background: var(--berry-soft);
 	color: var(--berry);
-	box-shadow: 0 4px 0 var(--berry);
 }

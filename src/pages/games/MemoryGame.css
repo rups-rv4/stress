@@ -2,8 +2,8 @@
 	margin: 16px 0 20px;
 	color: var(--ink);
 	text-align: center;
-	font-size: 22px;
-	font-weight: 700;
+	font-size: 20px;
+	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -26,7 +26,7 @@
 	aspect-ratio: 1;
 	padding: 0;
 	border: 0;
-	border-radius: 18px;
+	border-radius: var(--radius-md);
 	background: transparent;
 	color: var(--ink);
 	font: inherit;
@@ -64,9 +64,9 @@
 	justify-content: center;
 	box-sizing: border-box;
 	padding: 10px;
-	border: 2px solid var(--line);
+	border: 1px solid var(--line);
 	border-radius: inherit;
-	box-shadow: 0 4px 0 var(--line);
+	box-shadow: var(--shadow-sm);
 	-webkit-backface-visibility: hidden;
 	backface-visibility: hidden;
 	user-select: none;
@@ -78,6 +78,7 @@
 
 .memory__back {
 	background: var(--night);
+	border-color: var(--night);
 }
 
 .memory__back img {
@@ -99,7 +100,6 @@
 .memory__card--solved .memory__front {
 	border-color: var(--leaf);
 	background: var(--leaf-soft);
-	box-shadow: 0 4px 0 var(--leaf);
 }
 
 .memory__word {
@@ -107,7 +107,7 @@
 	max-width: 100%;
 	color: var(--ink);
 	font-size: clamp(16px, 1.8vw, 22px);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.2;
 	text-align: center;
 	overflow-wrap: anywhere;
@@ -126,7 +126,7 @@
 @media (hover: hover) {
 	.memory__card:hover:not([aria-disabled="true"]) .memory__back {
 		border-color: var(--night-soft);
-		box-shadow: 0 4px 0 var(--night-soft);
+		box-shadow: 0 0 0 2px var(--night-soft);
 	}
 }
 

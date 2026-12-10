@@ -39,8 +39,9 @@
 .weekly-word-card .weekly-word-card__word {
 	max-width: 100%;
 	margin: 0;
-	font-size: 30px;
-	font-weight: 600;
+	font-family: var(--font-reading);
+	font-size: 28px;
+	font-weight: 400;
 	line-height: 1.15;
 	overflow-wrap: anywhere;
 }
@@ -60,14 +61,14 @@
 	overscroll-behavior: contain;
 	color: var(--ink);
 	background: var(--paper);
-	border: 2px solid var(--line);
-	border-radius: 28px;
-	box-shadow: 0 20px 60px rgb(23 48 66 / 20%);
-	font-size: 18px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-md);
+	font-size: 16px;
 }
 
 .weekly-word-modal::backdrop {
-	background: rgb(23 48 66 / 45%);
+	background: var(--overlay);
 }
 
 .weekly-word-detail {
@@ -88,7 +89,7 @@
 .weekly-word-detail__title {
 	margin: 0;
 	color: var(--ink);
-	font-size: 28px;
+	font-size: 26px;
 	font-weight: 600;
 	line-height: 1.2;
 }
@@ -97,7 +98,7 @@
 	margin: 8px 0 0;
 	color: var(--muted);
 	font-family: inherit;
-	font-size: 15px;
+	font-size: 14px;
 	font-style: normal;
 	font-weight: 400;
 	line-height: 1.4;
@@ -113,7 +114,7 @@
 	color: var(--muted);
 	background: transparent;
 	border: 0;
-	border-radius: 12px;
+	border-radius: var(--radius-sm);
 	cursor: pointer;
 	transition:
 		background-color 0.15s,
@@ -127,7 +128,7 @@
 
 .weekly-word-modal__close:focus-visible {
 	outline: 3px solid var(--sun);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
 
 .weekly-word-detail__hero {
@@ -156,8 +157,9 @@
 .weekly-word-detail__word {
 	margin: 0 0 8px;
 	color: var(--sea);
-	font-size: clamp(36px, 6vw, 52px);
-	font-weight: 600;
+	font-family: var(--font-reading);
+	font-size: clamp(36px, 6vw, 50px);
+	font-weight: 400;
 	line-height: 1.1;
 	overflow-wrap: anywhere;
 }
@@ -165,7 +167,7 @@
 .weekly-word-detail__translation {
 	margin: 0;
 	color: var(--ink);
-	font-size: 30px;
+	font-size: 28px;
 	font-weight: 600;
 	line-height: 1.2;
 	overflow-wrap: anywhere;
@@ -178,8 +180,9 @@
 
 .weekly-word-examples h2 {
 	margin: 0 0 4px;
-	font-size: 23px;
+	font-size: 21px;
 	font-weight: 600;
+	padding-left: 1%;
 }
 
 .weekly-word-example {
@@ -187,23 +190,21 @@
 	gap: 10px;
 	padding: 18px 20px;
 	background: var(--sea-soft);
-	border-radius: 18px;
-}
-
-.weekly-word-examples h2 {
-	padding-left: 1%;
+	border-radius: var(--radius-md);
 }
 
 .weekly-word-example p {
 	margin: 0;
-	font-size: 22px;
+	font-size: 20px;
 	line-height: 1.4;
 	overflow-wrap: anywhere;
 }
 
 .weekly-word-example__en {
 	color: var(--sea);
-	font-weight: 600;
+	font-family: var(--font-reading);
+	font-style: italic;
+	font-weight: 400;
 }
 
 .weekly-word-example__sl {
@@ -233,14 +234,14 @@
 	}
 
 	.weekly-word-detail__word {
-		font-size: 36px;
+		font-size: 34px;
 	}
 
 	.weekly-word-detail__translation {
-		font-size: 24px;
+		font-size: 23px;
 	}
 
 	.weekly-word-example p {
-		font-size: 20px;
+		font-size: 18px;
 	}
 }

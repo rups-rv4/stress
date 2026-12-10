@@ -54,6 +54,8 @@ function EditProfile({ user }: { user: AuthUser }) {
 			displayName: String(data.get("displayName") ?? "").trim(),
 			avatar: String(data.get("avatar") ?? ""),
 			hideMascot: data.get("hideMascot") === "on",
+			// Videz se ureja na profilu, ne v tem obrazcu
+			colorMode: profile?.colorMode ?? "system",
 		};
 		if (
 			!newProfile.firstName ||

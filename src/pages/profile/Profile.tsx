@@ -1,12 +1,26 @@
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
 import { Link } from "react-router";
 import AchievementList from "../../components/achievements/AchievementList";
 import ReviewList from "../../components/review/ReviewList";
-import { RewardIcon } from "../../components/RewardIcon";
+import {
+	MoonIcon,
+	MonitorIcon,
+	RewardIcon,
+	SunIcon,
+	type IconProps,
+} from "../../components/icons";
 import { getAuthErrorMessage, logOut } from "../../auth/auth";
 import { lessons } from "../../data/lessons";
 import { getAvatar } from "../../data/avatars";
-import { getCompletedCount, getTotalStars, type User } from "../../models/user";
+import {
+	getCompletedCount,
+	getTotalStars,
+	type ColorMode,
+	type User,
+} from "../../models/user";
+import { useProgress } from "../../hooks/useProgress";
+import { saveColorMode } from "../../services/preferences";
+import { applyColorMode, writeStoredColorMode } from "../../theme/colorMode";
 import LearningSettings from "./LearningSettings";
 import "./Profile.css";
 
@@ -15,9 +29,51 @@ interface ProfileProps {
 	onEdit?: () => void;
 }
 
+const COLOR_MODES: {
+	id: ColorMode;
+	label: string;
+	Icon: ComponentType<IconProps>;
+}[] = [
+	{ id: "light", label: "Svetlo", Icon: SunIcon },
+	{ id: "dark", label: "Temno", Icon: MoonIcon },
+	{ id: "system", label: "Sistem", Icon: MonitorIcon },
+];
+
 function Profile({ user, onEdit }: ProfileProps) {
+	const { refresh } = useProgress();
 	const [logoutError, setLogoutError] = useState("");
 	const [signingOut, setSigningOut] = useState(false);
+	const [colorMode, setColorMode] = useState<ColorMode>(user.colorMode);
+	const [savingColorMode, setSavingColorMode] = useState(false);
+	const [colorModeStatus, setColorModeStatus] = useState("");
+	const [colorModeError, setColorModeError] = useState("");
+
+	async function handleColorModeChange(next: ColorMode) {
+		if (next === colorMode || savingColorMode) return;
+
+		const previous = colorMode;
+		// Videz zamenjamo takoj; ob napaki ga vrnemo na prejšnjo vrednost.
+		setColorMode(next);
+		setColorModeError("");
+		setColorModeStatus("Shranjujem…");
+		applyColorMode(next);
+		writeStoredColorMode(next);
+		setSavingColorMode(true);
+
+		try {
+			await saveColorMode(user.id, next);
+			await refresh();
+			setColorModeStatus("Izbira je shranjena.");
+		} catch {
+			setColorMode(previous);
+			applyColorMode(previous);
+			writeStoredColorMode(previous);
+			setColorModeStatus("");
+			setColorModeError("Izbire ni bilo mogoče shraniti. Poskusi znova.");
+		} finally {
+			setSavingColorMode(false);
+		}
+	}
 
 	async function handleLogOut() {
 		setSigningOut(true);
@@ -128,6 +184,63 @@ function Profile({ user, onEdit }: ProfileProps) {
 			</section>
 
 			<LearningSettings user={user} />
+
+			<section
+				className="profile__appearance"
+				aria-labelledby="profile-appearance-title"
+			>
+				<h2
+					id="profile-appearance-title"
+					className="profile__info-title"
+				>
+					Videz
+				</h2>
+				<p className="profile__appearance-description">
+					Izberi svetlo ali temno shemo. »Sistem« sledi nastavitvi
+					naprave.
+				</p>
+				<div
+					className="profile__mode"
+					role="group"
+					aria-labelledby="profile-appearance-title"
+				>
+					{COLOR_MODES.map(({ Icon, ...option }) => (
+						<button
+							key={option.id}
+							type="button"
+							data-ui-sound
+							className={
+								colorMode === option.id
+									? "profile__mode-button profile__mode-button--active"
+									: "profile__mode-button"
+							}
+							aria-pressed={colorMode === option.id}
+							disabled={savingColorMode}
+							onClick={() =>
+								void handleColorModeChange(option.id)
+							}
+						>
+							<Icon />
+							<span>{option.label}</span>
+						</button>
+					))}
+				</div>
+				<p
+					className={
+						colorModeError
+							? "profile__appearance-status profile__appearance-status--error"
+							: "profile__appearance-status"
+					}
+					role={colorModeError ? "alert" : "status"}
+					aria-live="polite"
+				>
+					{colorModeError ||
+						(savingColorMode
+							? "Shranjujem…"
+							: colorModeStatus ||
+								"Izbira se shrani v tvoj profil.")}
+				</p>
+			</section>
 
 			{onEdit && (
 				<button

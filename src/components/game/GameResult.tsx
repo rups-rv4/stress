@@ -1,7 +1,7 @@
 import "./Game.css";
 import type { LessonStars } from "../../models/game";
 import TobiBubble from "../mascot/TobiBubble";
-import { RewardIcon } from "../RewardIcon";
+import { RewardIcon } from "../icons";
 import { plural } from "../../utils/plural";
 
 interface GameResultProps {

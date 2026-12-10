@@ -30,7 +30,7 @@
 	border: 2px solid var(--sea);
 	border-radius: 999px;
 	background: var(--sea);
-	color: var(--paper);
+	color: var(--on-sea);
 	font-size: 18px;
 	font-weight: 700;
 	cursor: pointer;

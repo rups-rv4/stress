@@ -35,7 +35,7 @@
 	border: 0;
 	border-radius: 18px;
 	background: var(--leaf);
-	color: var(--paper);
+	color: var(--on-leaf);
 	font-family: inherit;
 	font-size: 22px;
 	font-weight: 700;
@@ -158,7 +158,7 @@
 	border: 3px solid var(--paper);
 	border-radius: 10px;
 	background: var(--night);
-	color: var(--paper);
+	color: var(--on-night);
 	font-size: 15px;
 	font-weight: 700;
 	transform: translate(-50%, -50%) rotate(-6deg);
@@ -367,7 +367,7 @@
 	height: 26px;
 	border-radius: 8px;
 	background: var(--night);
-	color: var(--paper);
+	color: var(--on-night);
 	font-size: 14px;
 	font-weight: 700;
 }

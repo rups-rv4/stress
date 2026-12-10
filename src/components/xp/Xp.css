@@ -5,18 +5,18 @@
 	column-gap: 10px;
 	row-gap: 2px;
 	width: 170px;
-	color: var(--bg);
+	color: var(--ink);
 }
 
 .level-badge__level {
-	color: var(--sun);
+	color: var(--ink);
 	font-weight: 700;
 }
 
 .level-badge__bar {
 	height: 8px;
 	border-radius: 4px;
-	background: rgb(255 255 255 / 0.2);
+	background: var(--line);
 	overflow: hidden;
 }
 
@@ -24,14 +24,14 @@
 	display: block;
 	height: 100%;
 	border-radius: 4px;
-	background: var(--sun);
+	background: var(--sea);
 	transition: width 0.3s;
 }
 
 .level-badge__xp {
 	grid-column: 2;
+	color: var(--muted);
 	font-size: 13px;
-	opacity: 0.75;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -51,20 +51,6 @@
 
 .level-up p {
 	margin: 0;
-}
-
-@media (max-width: 620px) {
-	.level-badge {
-		position: absolute;
-		top: 12px;
-		left: 16px;
-		width: 90px;
-		font-size: 15px;
-	}
-
-	.level-badge__xp {
-		display: none;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {

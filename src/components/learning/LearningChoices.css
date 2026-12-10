@@ -70,7 +70,7 @@
 	+ .learning-choice__body
 	.learning-choice__badge {
 	background: var(--sea);
-	color: #fff;
+	color: var(--on-sea);
 }
 
 .learning-choice input:focus-visible + .learning-choice__body {

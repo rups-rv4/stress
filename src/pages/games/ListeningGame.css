@@ -13,13 +13,13 @@
 	max-width: 100%;
 	min-height: 80px;
 	padding: 10px 20px;
-	border: 2px solid var(--sea);
-	border-radius: 20px;
+	border: 1px solid var(--sea);
+	border-radius: var(--radius-md);
 	background: var(--paper);
 	color: var(--sea);
-	font-size: 20px;
-	font-weight: 700;
-	box-shadow: 0 4px 0 var(--sea);
+	font-size: 18px;
+	font-weight: 600;
+	box-shadow: var(--shadow-sm);
 	cursor: pointer;
 }
 
@@ -81,7 +81,7 @@
 .listening__audio {
 	margin: 20px 0 0;
 	color: var(--muted);
-	font-size: 16px;
+	font-size: 14px;
 }
 
 .listening__options {
@@ -97,11 +97,14 @@
 	place-items: center;
 	min-height: 136px;
 	padding: 14px;
-	border: 2px solid var(--line);
-	border-radius: 20px;
+	border: 1px solid var(--control-border);
+	border-radius: var(--radius-md);
 	background: var(--paper);
-	box-shadow: 0 5px 0 var(--line);
+	box-shadow: var(--shadow-sm);
 	cursor: pointer;
+	transition:
+		border-color 0.15s,
+		background-color 0.15s;
 }
 
 .listening__option img {
@@ -121,26 +124,24 @@
 	border-color: var(--leaf);
 	background: var(--leaf-soft);
 	color: var(--leaf);
-	box-shadow: 0 5px 0 var(--leaf);
 }
 
 .listening__option--wrong {
 	border-color: var(--berry);
 	background: var(--berry-soft);
 	color: var(--berry);
-	box-shadow: 0 5px 0 var(--berry);
 }
 
 .listening__mark {
 	position: absolute;
 	top: 8px;
 	right: 12px;
-	font-size: 28px;
+	font-size: 26px;
 	font-weight: 700;
 }
 
 .listening .game-message strong {
-	font-size: 28px;
+	font-size: 26px;
 }
 
 @media (max-width: 480px) {
@@ -155,10 +156,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.listening button {
-		transition: none;
-	}
-
 	.listening__sound--playing .listening__sound-waves span {
 		animation: none;
 	}

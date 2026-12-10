@@ -148,7 +148,7 @@
 	padding: 2px 8px;
 	border-radius: 999px;
 	background: var(--berry);
-	color: var(--paper);
+	color: var(--on-berry);
 	font-size: 15px;
 	font-weight: 700;
 	animation: timed-penalty 0.9s ease-out forwards;

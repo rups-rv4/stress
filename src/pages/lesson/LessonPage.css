@@ -1,7 +1,7 @@
 .lesson {
-	max-width: 1000px;
+	max-width: 1040px;
 	margin: 0 auto;
-	padding: 20px 16px 40px;
+	padding: 32px 24px 48px;
 }
 
 /* ---------- Glava ---------- */
@@ -9,21 +9,21 @@
 	display: flex;
 	gap: 16px;
 	align-items: center;
-	margin-bottom: 20px;
+	margin-bottom: 24px;
 }
 
 .lesson__eyebrow {
 	margin: 0;
 	color: var(--muted);
-	font-size: 14px;
-	font-weight: 700;
-	letter-spacing: 0.06em;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
 
 .lesson__title {
-	margin: 2px 0;
-	font-size: 34px;
+	margin: 4px 0;
+	font-size: 32px;
 }
 
 .lesson__subtitle {
@@ -45,22 +45,23 @@
 	align-items: center;
 	justify-content: center;
 	gap: 2px;
-	padding: 14px;
-	border: 2px solid var(--line);
-	border-radius: 20px;
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--paper);
+	box-shadow: var(--shadow-sm);
 	text-align: center;
 }
 
 .word-card__en {
-	color: var(--sea);
-	font-size: 24px;
-	font-weight: 700;
+	color: var(--ink);
+	font-size: 21px;
+	font-weight: 600;
 }
 
 .word-card__sl {
 	color: var(--muted);
-	font-size: 15px;
+	font-size: 14px;
 }
 
 .word-card__say {
@@ -68,17 +69,22 @@
 	place-items: center;
 	width: 44px;
 	height: 44px;
-	margin-top: 6px;
+	margin-top: 8px;
 	padding: 0;
-	border: 2px solid var(--line);
+	border: 1px solid var(--control-border);
 	border-radius: 50%;
-	background: var(--sea-soft);
+	background: var(--paper);
 	cursor: pointer;
+}
+
+.word-card__say:hover {
+	border-color: var(--sea);
+	background: var(--sea-soft);
 }
 
 .word-card__say--playing {
 	border-color: var(--sea);
-	background: var(--sea);
+	background: var(--sea-soft);
 }
 
 .word-card__say--playing img {
@@ -100,10 +106,10 @@
 .lesson__audio-error {
 	margin: 14px 0 0;
 	padding: 12px;
-	border: 1px solid #efc4bd;
-	border-radius: 12px;
-	background: #fff0ed;
-	color: #942c27;
+	border: 1px solid var(--berry);
+	border-radius: var(--radius-md);
+	background: var(--berry-soft);
+	color: var(--berry);
 }
 
 /* ---------- Pravilo ---------- */
@@ -112,15 +118,16 @@
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: 16px;
 	align-items: start;
-	margin-top: 20px;
-	padding: 18px 20px;
-	border-radius: 20px;
+	margin-top: 24px;
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--sun-soft);
 }
 
 .lesson__rule-title {
 	margin: 0;
-	font-size: 22px;
+	font-size: 20px;
 }
 
 .lesson__rule-text {
@@ -129,9 +136,9 @@
 }
 
 .lesson__rule-table {
-	margin-top: 8px;
+	margin-top: 10px;
 	border-collapse: collapse;
-	font-size: 17px;
+	font-size: 15px;
 }
 
 .lesson__rule-table td {
@@ -153,33 +160,36 @@
 	justify-content: space-between;
 	align-items: baseline;
 	gap: 12px;
-	margin-top: 30px;
+	margin-top: 36px;
 }
 
 .lesson__section-title h2 {
 	margin: 0;
-	font-size: 26px;
+	font-size: 22px;
 }
 
 .lesson__section-title span {
 	color: var(--muted);
+	font-size: 14px;
 }
 
 .lesson__games {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 16px;
-	margin-top: 14px;
+	margin-top: 16px;
 }
 
 .game-card {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
-	padding: 18px;
-	border: 2px solid var(--line);
-	border-radius: 22px;
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-md);
 	background: var(--paper);
+	box-shadow: var(--shadow-sm);
+	transition: border-color 0.15s;
 }
 
 .game-card:hover {
@@ -189,19 +199,20 @@
 .game-card__icon {
 	display: grid;
 	place-items: center;
-	width: 56px;
-	height: 56px;
-	border-radius: 16px;
+	width: 48px;
+	height: 48px;
+	border-radius: var(--radius-sm);
 }
 
 .game-card__title {
 	margin: 0;
-	font-size: 22px;
+	font-size: 18px;
 }
 
 .game-card__description {
 	margin: 0;
 	color: var(--muted);
+	font-size: 14px;
 }
 
 .game-card__meta {
@@ -209,11 +220,12 @@
 	justify-content: space-between;
 	align-items: center;
 	margin-top: auto;
+	padding-top: 6px;
 }
 
 .game-card__stars {
 	color: var(--line);
-	font-size: 20px;
+	font-size: 18px;
 }
 
 .game-card__star--earned {
@@ -221,16 +233,19 @@
 }
 
 .game-card__play {
-	padding: 6px 16px;
-	border: 2px solid var(--line);
+	padding: 6px 14px;
+	border: 1px solid var(--control-border);
 	border-radius: 999px;
 	background: var(--paper);
-	font-weight: 700;
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 600;
 	cursor: pointer;
 }
 
 .game-card__play:hover {
 	border-color: var(--sea);
+	background: var(--sea-soft);
 }
 
 @media (max-width: 820px) {
@@ -252,7 +267,11 @@
 		grid-template-columns: 1fr;
 	}
 
+	.lesson {
+		padding: 24px 16px 40px;
+	}
+
 	.lesson__title {
-		font-size: 28px;
+		font-size: 26px;
 	}
 }

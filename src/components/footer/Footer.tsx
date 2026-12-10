@@ -10,15 +10,15 @@ function Footer() {
 
 			<ul className="footer__credits" aria-label="Viri in zahvale">
 				<li>
-					Ilustracije:{" "}
+					Ilustracije:
 					<a
 						href="https://openmoji.org/"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
 						OpenMoji
-					</a>{" "}
-					(OpenMoji contributors) ·{" "}
+					</a>
+					(OpenMoji contributors) ·
 					<a
 						href="https://creativecommons.org/licenses/by-sa/4.0/"
 						target="_blank"
@@ -29,7 +29,7 @@ function Footer() {
 				</li>
 
 				<li>
-					Glasovni posnetki:{" "}
+					Glasovni posnetki:
 					<a
 						href="https://elevenlabs.io/"
 						target="_blank"
@@ -40,17 +40,25 @@ function Footer() {
 				</li>
 
 				<li>
-					Pisava:{" "}
+					Pisavi:
 					<a
-						href="https://fonts.google.com/specimen/Atkinson+Hyperlegible"
+						href="https://fonts.google.com/specimen/Inter"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						Atkinson Hyperlegible
-					</a>{" "}
-					(Braille Institute) ·{" "}
+						Inter
+					</a>
+					in
 					<a
-						href="https://github.com/googlefonts/atkinson-hyperlegible/blob/main/OFL.txt"
+						href="https://fonts.google.com/specimen/Lora"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Lora
+					</a>
+					·
+					<a
+						href="https://openfontlicense.org/"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
