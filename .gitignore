@@ -15,7 +15,7 @@ dist-ssr
 .env.*
 !.env.example
 !.env.development
-!.env.production
+!.env.production.example
 
 # Local Firebase emulator data
 .firebase/
