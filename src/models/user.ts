@@ -23,6 +23,11 @@ export interface UserProfile {
 	colorMode: ColorMode;
 }
 
+// Profil skupaj s kodo razreda, ki ni del obrazca za urejanje.
+export interface LoadedUserProfile extends UserProfile {
+	classCode: string | null;
+}
+
 // Trgovina, tudi shranjeno v users/{uid}
 export interface ShopState {
 	shells: number; // školjke za nakupe
@@ -75,6 +80,7 @@ export interface User
 		Experience {
 	id: string;
 	email: string;
+	classCode: string | null; // razred, ki se mu je uporabnik pridružil
 	lessonProgress: Record<string, LessonProgress>;
 	challengeRecords: Record<string, number>; // rekordi izziva na čas po lekcijah
 }

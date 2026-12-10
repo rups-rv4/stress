@@ -11,6 +11,7 @@ import { getBestGameResult, getTimedStars } from "../game/scoring";
 import { isTimedRecord, isTimedScore } from "../game/timedQuiz";
 import { getGameXp } from "../game/xp";
 import type { GameResult, LessonStars } from "../models/game";
+import { recordClassXp } from "./class";
 import { getRewardUpdate } from "./progress";
 import { parseGameResult } from "./progressValidation";
 
@@ -119,6 +120,14 @@ export async function saveTimedQuiz(
 		const reward = getRewardUpdate(
 			userSnapshot.data() ?? {},
 			shellsGained,
+			xpGained,
+			now,
+		);
+		await recordClassXp(
+			transaction,
+			db,
+			userId,
+			userSnapshot.data() ?? {},
 			xpGained,
 			now,
 		);

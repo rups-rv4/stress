@@ -154,6 +154,11 @@ function Profile({ user, onEdit }: ProfileProps) {
 			>
 				Okrasi svoj profil z okvirji in temami →
 			</Link>
+			<Link data-ui-sound className="profile__shop-link" to="/razred">
+				{user.classCode
+					? "Lestvica razreda →"
+					: "Ustvari ali se pridruži razredu →"}
+			</Link>
 
 			<div className="profile__progress">
 				<div

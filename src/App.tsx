@@ -19,6 +19,7 @@ import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
+import ClassPage from "./pages/class/ClassPage";
 import FillGame from "./pages/games/FillGame";
 import ListeningGame from "./pages/games/ListeningGame";
 import MatchGame from "./pages/games/MatchGame";
@@ -106,6 +107,7 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 		<Routes>
 			<Route element={<AppLayout />}>
 				<Route path="/" element={<Overview />} />
+				<Route path="/razred" element={<ClassPage />} />
 				<Route path="/nagrade" element={<Rewards />} />
 				<Route path="/ponovi" element={<ReviewPage />} />
 				<Route path="/matura" element={<MaturaPage />} />
