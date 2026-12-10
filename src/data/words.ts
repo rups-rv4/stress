@@ -622,6 +622,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the place you are travelling to",
 		exampleEn: "Rome is a popular destination for school trips.",
+		synonyms: ["journey's end", "terminus"],
 		imageSrc: openmoji("1F4CD"),
 	},
 	{
@@ -631,6 +632,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a place to stay or live",
 		exampleEn: "We booked cheap accommodation near the beach.",
+		synonyms: ["lodging", "housing", "place to stay"],
 		imageSrc: openmoji("1F3E8"),
 	},
 	{
@@ -640,6 +642,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the act of leaving a place",
 		exampleEn: "Our departure was delayed by two hours.",
+		synonyms: ["leaving", "exit"],
 		imageSrc: openmoji("1F6EB"),
 	},
 	{
@@ -649,6 +652,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "when a plane comes down to the ground",
 		exampleEn: "The pilot made a smooth landing.",
+		synonyms: ["touchdown", "arrival"],
 		imageSrc: openmoji("1F6EC"),
 	},
 	{
@@ -658,6 +662,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the line between two countries",
 		exampleEn: "We showed our passports at the border.",
+		synonyms: ["boundary", "frontier"],
 		imageSrc: openmoji("1F6C2"),
 	},
 	{
@@ -667,6 +672,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "to travel around a place to learn about it",
 		exampleEn: "We explored the old town on foot.",
+		synonyms: ["discover", "investigate"],
 		imageSrc: openmoji("1F9ED"),
 	},
 	{
@@ -676,6 +682,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "everything you can see across an area of land",
 		exampleEn: "The mountain landscape was amazing.",
+		synonyms: ["scenery", "terrain", "countryside"],
 		imageSrc: openmoji("1F3DE"),
 	},
 	{
@@ -685,6 +692,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a holiday on a large ship",
 		exampleEn: "They went on a cruise around Greece.",
+		synonyms: ["voyage", "boat trip"],
 		imageSrc: openmoji("1F6F3"),
 	},
 
@@ -696,6 +704,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the title of a news story",
 		exampleEn: "The headline made me read the article.",
+		synonyms: ["title", "heading"],
 		imageSrc: openmoji("1F4F0"),
 	},
 	{
@@ -705,6 +714,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a person who prepares texts for publication",
 		exampleEn: "The editor corrected my article.",
+		synonyms: ["copy editor", "text editor"],
 		imageSrc: openmoji("270F"),
 	},
 	{
@@ -714,6 +724,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a radio or television programme",
 		exampleEn: "Millions watched the live broadcast.",
+		synonyms: ["programme", "transmission", "show"],
 		imageSrc: openmoji("1F4E1"),
 	},
 	{
@@ -723,6 +734,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a series of audio recordings you can listen to online",
 		exampleEn: "I listen to a podcast on the bus.",
+		synonyms: ["audio show", "webcast"],
 		imageSrc: openmoji("1F399"),
 	},
 	{
@@ -732,6 +744,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a television station",
 		exampleEn: "Which channel is the match on?",
+		synonyms: ["station", "network"],
 		imageSrc: openmoji("1F4FA"),
 	},
 	{
@@ -741,6 +754,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a film about real events or facts",
 		exampleEn: "We watched a documentary about sharks.",
+		synonyms: ["factual film", "documentary film"],
 		imageSrc: openmoji("1F3A5"),
 	},
 	{
@@ -750,6 +764,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a public statement giving information",
 		exampleEn: "The head teacher made an announcement.",
+		synonyms: ["notice", "declaration", "statement"],
 		imageSrc: openmoji("1F4E2"),
 	},
 	{
@@ -759,6 +774,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the written text of a film or play",
 		exampleEn: "She wrote the script for a short film.",
+		synonyms: ["screenplay", "text"],
 		imageSrc: openmoji("1F4C4"),
 	},
 
@@ -770,6 +786,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "something done to cure an illness or injury",
 		exampleEn: "The treatment lasted three weeks.",
+		synonyms: ["therapy", "medical care"],
 		imageSrc: openmoji("1FA79"),
 	},
 	{
@@ -779,6 +796,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a small piece of medicine that you swallow",
 		exampleEn: "Take one pill after breakfast.",
+		synonyms: ["tablet", "capsule", "medicine"],
 		imageSrc: openmoji("1F48A"),
 	},
 	{
@@ -788,6 +806,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a substance that protects you from a disease",
 		exampleEn: "The vaccine protects children from measles.",
+		synonyms: ["immunisation", "inoculation", "jab"],
 		imageSrc: openmoji("1F489"),
 	},
 	{
@@ -797,6 +816,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "very small living things, some of which cause disease",
 		exampleEn: "Washing your hands removes bacteria.",
+		synonyms: ["germs", "microbes"],
 		imageSrc: openmoji("1F9A0"),
 	},
 	{
@@ -806,6 +826,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a vehicle that takes ill people to hospital",
 		exampleEn: "The ambulance arrived in five minutes.",
+		synonyms: ["emergency vehicle", "rescue vehicle"],
 		imageSrc: openmoji("1F691"),
 	},
 	{
@@ -815,6 +836,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a very high body temperature caused by illness",
 		exampleEn: "He stayed in bed with a fever.",
+		synonyms: ["high temperature", "temperature"],
 		imageSrc: openmoji("1F912"),
 	},
 	{
@@ -824,6 +846,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "the treatment of a physical or mental problem",
 		exampleEn: "Therapy helped her deal with stress.",
+		synonyms: ["treatment", "counselling"],
 		imageSrc: openmoji("1F6CB"),
 	},
 	{
@@ -833,6 +856,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "the food your body needs to be healthy",
 		exampleEn: "Good nutrition is important for athletes.",
+		synonyms: ["diet", "nourishment", "food"],
 		imageSrc: openmoji("1F957"),
 	},
 
@@ -844,6 +868,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the programs used by a computer",
 		exampleEn: "You need to update your software.",
+		synonyms: ["programs", "applications"],
 		imageSrc: openmoji("1F4BE"),
 	},
 	{
@@ -853,6 +878,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a secret word that lets you log in",
 		exampleEn: "Never share your password with anyone.",
+		synonyms: ["passcode", "code", "PIN"],
 		imageSrc: openmoji("1F510"),
 	},
 	{
@@ -862,6 +888,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "the set of keys you use to type",
 		exampleEn: "I spilled water on my keyboard.",
+		synonyms: ["keypad"],
 		imageSrc: openmoji("2328"),
 	},
 	{
@@ -871,6 +898,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "an object that stores electricity for a device",
 		exampleEn: "My phone battery is almost empty.",
+		synonyms: ["cell", "power pack"],
 		imageSrc: openmoji("1F50B"),
 	},
 	{
@@ -880,6 +908,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a machine sent into space to move around the Earth",
 		exampleEn: "The satellite sends weather data to Earth.",
+		synonyms: ["spacecraft", "orbiter"],
 		imageSrc: openmoji("1F6F0"),
 	},
 	{
@@ -889,6 +918,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a machine that can do tasks automatically",
 		exampleEn: "The robot helps workers lift heavy boxes.",
+		synonyms: ["machine", "automaton", "bot"],
 		imageSrc: openmoji("1F916"),
 	},
 	{
@@ -898,6 +928,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "made or done by computer, not in the real world",
 		exampleEn: "We took a virtual tour of the museum.",
+		synonyms: ["online", "simulated", "digital"],
 		imageSrc: openmoji("E1CA"),
 	},
 	{
@@ -907,6 +938,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a new idea or way of doing something",
 		exampleEn: "Electric cars were an important innovation.",
+		synonyms: ["invention", "new idea", "novelty"],
 		imageSrc: openmoji("1F4A1"),
 	},
 
@@ -918,6 +950,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a long period with little or no rain",
 		exampleEn: "The drought destroyed the crops.",
+		synonyms: ["dry spell", "water shortage"],
 		imageSrc: openmoji("1F3DC"),
 	},
 	{
@@ -927,6 +960,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a large amount of water covering dry land",
 		exampleEn: "The flood damaged hundreds of homes.",
+		synonyms: ["deluge", "overflow", "inundation"],
 		imageSrc: openmoji("E09F"),
 	},
 	{
@@ -936,6 +970,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a violent storm with very strong winds",
 		exampleEn: "The hurricane hit the coast at night.",
+		synonyms: ["storm", "cyclone", "typhoon"],
 		imageSrc: openmoji("1F300"),
 	},
 	{
@@ -945,6 +980,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a sudden shaking of the ground",
 		exampleEn: "The earthquake lasted ten seconds.",
+		synonyms: ["tremor", "quake", "seismic shock"],
 		imageSrc: openmoji("E09C"),
 	},
 	{
@@ -954,6 +990,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "materials that are no longer needed",
 		exampleEn: "We should produce less plastic waste.",
+		synonyms: ["rubbish", "garbage", "trash"],
 		imageSrc: openmoji("1F5D1"),
 	},
 	{
@@ -963,6 +1000,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "material burned to produce heat or power",
 		exampleEn: "The price of fuel has gone up.",
+		synonyms: ["energy source", "power source"],
 		imageSrc: openmoji("26FD"),
 	},
 	{
@@ -972,6 +1010,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "using or connected with energy from the sun",
 		exampleEn: "Solar panels cover the school roof.",
+		synonyms: ["sun-powered", "photovoltaic"],
 		imageSrc: openmoji("E2CD"),
 	},
 	{
@@ -982,6 +1021,7 @@ export const words: Word[] = [
 		definitionEn:
 			"a group of similar animals or plants that can produce young together",
 		exampleEn: "Many species are in danger.",
+		synonyms: ["kind", "type", "breed"],
 		imageSrc: openmoji("1F9A4"),
 	},
 
@@ -993,6 +1033,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a formal written request, for example for a job",
 		exampleEn: "I sent my application for a summer job.",
+		synonyms: ["request", "form", "submission"],
 		imageSrc: openmoji("1F4DD"),
 	},
 	{
@@ -1002,6 +1043,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "an official written agreement",
 		exampleEn: "Read the contract before you sign it.",
+		synonyms: ["agreement", "deal"],
 		imageSrc: openmoji("1F58B"),
 	},
 	{
@@ -1011,6 +1053,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "an exam you have passed or a skill you need for a job",
 		exampleEn: "You need a qualification to teach.",
+		synonyms: ["certificate", "degree", "credential"],
 		imageSrc: openmoji("1F4DC"),
 	},
 	{
@@ -1020,6 +1063,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "the time by which something must be finished",
 		exampleEn: "The deadline for the project is Friday.",
+		synonyms: ["due date", "time limit"],
 		imageSrc: openmoji("23F0"),
 	},
 	{
@@ -1029,6 +1073,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "the money a person earns",
 		exampleEn: "Her monthly income is quite high.",
+		synonyms: ["earnings", "salary", "revenue"],
 		imageSrc: openmoji("1F4B0"),
 	},
 	{
@@ -1038,6 +1083,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a person whose job is to put out fires",
 		exampleEn: "The firefighter saved two children.",
+		synonyms: ["fireman", "firewoman"],
 		imageSrc: openmoji("1F9D1-200D-1F692"),
 	},
 	{
@@ -1047,6 +1093,7 @@ export const words: Word[] = [
 		cefr: "B2",
 		definitionEn: "a person who repairs machines or vehicles",
 		exampleEn: "The mechanic fixed our car.",
+		synonyms: ["technician", "repairer"],
 		imageSrc: openmoji("1F9D1-200D-1F527"),
 	},
 	{
@@ -1056,6 +1103,7 @@ export const words: Word[] = [
 		cefr: "B1",
 		definitionEn: "a person who makes decisions in a court",
 		exampleEn: "The judge listened to both sides.",
+		synonyms: ["magistrate", "justice"],
 		imageSrc: openmoji("1F9D1-200D-2696-FE0F"),
 	},
 ];
