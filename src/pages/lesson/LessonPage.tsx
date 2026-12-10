@@ -7,7 +7,7 @@ import { openmoji } from "../../data/images";
 import { getMaturaTopicsForLesson } from "../../data/matura";
 import { getTimedChallengeStars } from "../../game/progression";
 import { getGameStars } from "../../game/scoring";
-import { getSentenceWords } from "../../game/sentences";
+import { getLessonGames } from "../../game/achievements";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { GameType } from "../../models/game";
 import type { Lesson } from "../../models/lesson";
@@ -65,6 +65,13 @@ const GAMES: {
 		icon: openmoji("1F9E9"),
 		color: "var(--leaf-soft)",
 	},
+	{
+		id: "definitions",
+		title: "Definicije",
+		description: "Preberi angleško razlago in izberi besedo",
+		icon: openmoji("1F4D6"),
+		color: "var(--sea-soft)",
+	},
 ];
 
 // Največ kartic besed v eni vrsti
@@ -81,11 +88,9 @@ function LessonPage({ lesson, number, progress, record }: LessonPageProps) {
 
 	const { play, playingWordId, error } = useWordAudio();
 	const maturaTopics = getMaturaTopicsForLesson(lesson.id);
-	// Sestavi poved je na voljo samo, če imajo besede primere povedi
-	const games = GAMES.filter(
-		(game) =>
-			game.id !== "sentences" || getSentenceWords(lesson).length > 0,
-	);
+	// Sestavi poved in Definicije sta na voljo samo, če imajo besede podatke zanju
+	const available = getLessonGames(lesson);
+	const games = GAMES.filter((game) => available.includes(game.id));
 
 	// Čim manj vrst, kartice pa enakomerno razdelimo (8 → 4 + 4, 10 → 5 + 5)
 	const rows = Math.ceil(words.length / MAX_COLUMNS);
